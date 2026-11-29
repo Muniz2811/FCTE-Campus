@@ -1,0 +1,5 @@
+caso,status_http,campos_acertos,campos_total,locais_com_fonte_acertos,locais_total,pendencias_acertos,pendencias_total,turmas_retornadas,resposta_status,origem,erro
+grade_texto.pdf,200,31,36,6,6,6,6,5,respondida,pdf_visual,
+grade_visual.pdf,,,,,,,,,,,[WinError 10053] Uma conexão estabelecida foi anulada pelo software no computador host
+print_completo.png,200,31,36,6,6,6,6,5,respondida,imagem,
+print_incompleto.png,200,26,31,6,6,11,11,5,insuficiente,imagem,
