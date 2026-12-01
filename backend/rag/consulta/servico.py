@@ -4,6 +4,7 @@ from copy import deepcopy
 from datetime import datetime, timezone
 from uuid import uuid4
 
+from rag import telemetria
 from rag.consulta.busca import buscar
 from rag.config import caminho_projeto
 from rag.consulta.geracao import GeradorGemini, FalhaGeracao, fonte_publica, PROMPT
@@ -44,6 +45,21 @@ class ServicoRAG:
         if not self.vaga.acquire(blocking=False):
             raise FalhaGeracao('Já há uma consulta em andamento. Aguarde a resposta antes de enviar outra.', 429)
         request_id = str(uuid4())
+        try:
+            with telemetria.span('rag_convencional', 'CHAIN', entradas={'pergunta': telemetria.texto(texto)},
+                                 atributos={'rag.modo': 'convencional', 'rag.perfil': self.info['retrievalProfile'],
+                                            'rag.max_trechos': max_trechos}) as raiz:
+                telemetria.marcar_trace(request_id=request_id, previous_request_id=previous_request_id, modo='convencional',
+                                        tags={'baseVersion': self.info['baseVersion']}, pergunta=texto)
+                resposta = self._perguntar(texto, place_id, previous_request_id, max_trechos, request_id)
+                raiz.atributos({'rag.status': resposta.get('status'), 'rag.evidencias.entregues': len(resposta.get('retrieved', []))})
+                raiz.saidas({'status': resposta.get('status'), 'claims': len(resposta.get('claims', [])),
+                             'mensagem': telemetria.texto(resposta.get('message'))})
+                return resposta
+        finally:
+            self.vaga.release()
+
+    def _perguntar(self, texto, place_id, previous_request_id, max_trechos, request_id):
         registro = {'requestId': request_id, 'executado_em': datetime.now(timezone.utc).isoformat(),
                     'pergunta': texto, 'placeId': place_id, 'geracao': self.config['geracao'],
                     'previousRequestId': previous_request_id,
@@ -69,11 +85,11 @@ class ServicoRAG:
                         'rerankerEnabled': self.info['rerankerEnabled'],
                         'retrieved': [fonte_publica(t) for t in recuperacao['trechos']]}
             registro['resposta'] = resposta
+            registro['traceId'] = telemetria.trace_atual()
             gravar_json(caminho_projeto(self.config['caminhos']['execucoes']) / f'chat-{request_id}.json', registro)
             return resposta
         except FalhaGeracao as erro:
             registro['erro'] = {'status': erro.status, 'message': str(erro)}
+            registro['traceId'] = telemetria.trace_atual()
             gravar_json(caminho_projeto(self.config['caminhos']['execucoes']) / f'chat-{request_id}.json', registro)
             raise
-        finally:
-            self.vaga.release()

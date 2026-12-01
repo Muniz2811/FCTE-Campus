@@ -18,6 +18,7 @@ from typing import Literal
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from rag import telemetria
 from rag.armazenamento.manifesto import gravar_json
 from rag.config import caminho_projeto
 from rag.consulta.busca import buscar
@@ -77,12 +78,50 @@ class Limites:
     duracao_s: float = 240.0
     chunks: int = 5
     max_por_fonte: int = 2
+    por_subconsulta: int = 0   # 0 = desligado (comportamento atual: `chunks` no total)
 
     def __post_init__(self):
         if not (1 <= self.buscas <= 5 and 1 <= self.chamadas <= 8 and
                 5 <= self.duracao_s <= 600 and 1 <= self.chunks <= 10 and
-                1 <= self.max_por_fonte <= 5):
+                1 <= self.max_por_fonte <= 5 and 0 <= self.por_subconsulta <= 5):
             raise ValueError('Orcamento multiagente invalido')
+
+
+def limite_de_evidencias(limites: 'Limites', buscas: int) -> int:
+    """Total de trechos para o Redator. Com por_subconsulta, cada subconsulta garante sua cota
+    (pergunta composta não perde a segunda parte), até 8 trechos."""
+    if not limites.por_subconsulta:
+        return limites.chunks
+    return max(limites.chunks, min(8, limites.por_subconsulta * max(1, buscas)))
+
+
+def selecionar_evidencias(candidatos_por_busca: list[list[dict]], limites: 'Limites') -> tuple[list[dict], list[dict]]:
+    """Intercala as buscas por posição (1º de cada, 2º de cada...), sem repetir trecho e
+    respeitando o limite por fonte. Devolve os escolhidos na ordem e cada descarte com o motivo."""
+    limite = limite_de_evidencias(limites, len(candidatos_por_busca))
+    trechos, contagem, ids, descartes = [], {}, set(), []
+    for posicao in range(max((len(itens) for itens in candidatos_por_busca), default=0)):
+        for itens in candidatos_por_busca:
+            if posicao >= len(itens) or len(trechos) >= limite:
+                continue
+            trecho = itens[posicao]
+            cid, source = trecho['chunk_id'], trecho['source_id']
+            if cid in ids:
+                descartes.append({'chunkId': cid, 'motivo': 'duplicado'})
+                continue
+            if contagem.get(source, 0) >= limites.max_por_fonte:
+                descartes.append({'chunkId': cid, 'motivo': 'limite_por_fonte'})
+                continue
+            trechos.append(trecho)
+            ids.add(cid)
+            contagem[source] = contagem.get(source, 0) + 1
+    vistos = ids | {d['chunkId'] for d in descartes}
+    for itens in candidatos_por_busca:
+        for x in itens:
+            if x['chunk_id'] not in vistos:
+                descartes.append({'chunkId': x['chunk_id'], 'motivo': 'limite_de_chunks'})
+                vistos.add(x['chunk_id'])
+    return trechos, descartes
 
 
 class OrquestradorMultiagente:
@@ -91,7 +130,8 @@ class OrquestradorMultiagente:
         busca_cfg = servico.config.get('busca', {})
         self.limites = limites or Limites(
             chunks=busca_cfg.get('top_k', 5),
-            max_por_fonte=busca_cfg.get('max_por_fonte', 2))
+            max_por_fonte=busca_cfg.get('max_por_fonte', 2),
+            por_subconsulta=servico.config.get('multiagente', {}).get('por_subconsulta', 0))
         self.pesquisar = pesquisar or self._buscar
         self.invocar = invocar or self._gemini
 
@@ -148,7 +188,10 @@ class OrquestradorMultiagente:
             raise FalhaGeracao('Ja ha uma consulta em andamento.', 429)
         # Nada pode ocorrer entre adquirir a vaga e o try: qualquer excecao prenderia a trava.
         try:
-            return self._executar(pergunta, previous_request_id)
+            # Um trace por tentativa: spans dos agentes, das buscas e das chamadas ao Gemini ficam embaixo.
+            with telemetria.span('multiagente', 'AGENT', entradas={'pergunta': telemetria.texto(pergunta)},
+                                 atributos={'rag.modo': 'multiagente'}) as raiz:
+                return self._executar(pergunta, previous_request_id, raiz)
         finally:
             self.servico.vaga.release()
 
@@ -168,18 +211,28 @@ class OrquestradorMultiagente:
             logging.getLogger(__name__).warning('Log multiagente %s nao gravado: %s', request_id, type(erro).__name__)
             return False
 
-    def _executar(self, pergunta, previous_request_id):
+    def _executar(self, pergunta, previous_request_id, raiz=None):
+        raiz = raiz or telemetria._Span()
         inicio = time.monotonic()
         request_id = str(uuid4())
+        telemetria.marcar_trace(request_id=request_id, previous_request_id=previous_request_id, modo='multiagente',
+                                tags={'baseVersion': self.servico.info.get('baseVersion', '')}, pergunta=pergunta)
         log = {'requestId': request_id, 'executado_em': datetime.now(timezone.utc).isoformat(),
                'pergunta': pergunta, 'previousRequestId': previous_request_id}
         usado = {'promptTokenCount': 0, 'candidatesTokenCount': 0, 'thoughtsTokenCount': 0, 'totalTokenCount': 0}
         def restante():
             return self.limites.duracao_s - (time.monotonic() - inicio)
-        def etapa(nome, acao, fn):
+        def etapa(nome, acao, fn, *, entradas=None, resumo=None):
             if restante() <= 0:
                 raise FalhaGeracao('Limite global de tempo atingido.', 504)
             t = time.monotonic()
+            with telemetria.span(f'{nome}.{acao}', 'TASK' if acao == 'contexto' else 'AGENT',
+                                 atributos={'rag.agente': nome, 'rag.acao': acao}, entradas=entradas) as sp:
+                resultado = _etapa_medida(nome, acao, fn, t)
+                if resumo is not None:
+                    sp.saidas(resumo(resultado))
+                return resultado
+        def _etapa_medida(nome, acao, fn, t):
             try:
                 resultado = fn()
                 if restante() <= 0:
@@ -199,17 +252,29 @@ class OrquestradorMultiagente:
             if restante() <= 0:
                 raise FalhaGeracao('Limite global de tempo atingido.', 504)
             log['llmCalls'] += 1  # Conta inclusive uma chamada que falhe.
-            try:
-                resultado, uso = self.invocar(nome, prompt, modelo, dados,
-                                              min(float(self.servico.config['geracao']['timeout_s']), restante()))
-                uso = uso or {}
-                log['uso'].append({'agent': nome, 'usage': uso})
-                for campo in usado:
-                    usado[campo] += int(uso.get(campo, 0))
-                return resultado
-            except Exception as e:
-                log['uso'].append({'agent': nome, 'errorType': type(e).__name__, 'usage': None})
-                raise
+            cfg = self.servico.config['geracao']
+            with telemetria.span(f'gemini.{nome}', 'LLM', atributos={
+                    'gen_ai.system': 'gemini', 'gen_ai.operation.name': 'generate_content',
+                    'gen_ai.request.model': cfg['modelo'], 'gen_ai.request.temperature': cfg.get('temperatura'),
+                    'gen_ai.request.max_tokens': cfg.get('max_output_tokens'), 'rag.agente': nome,
+                    'rag.chamada': log['llmCalls'], 'rag.prompt_sha256': hashlib.sha256(prompt.encode('utf-8')).hexdigest()[:16]},
+                    entradas=dados if telemetria.conteudo_ativo() else {'chaves': sorted(dados)}) as sp:
+                try:
+                    resultado, uso = self.invocar(nome, prompt, modelo, dados,
+                                                  min(float(cfg['timeout_s']), restante()))
+                    uso = uso or {}
+                    log['uso'].append({'agent': nome, 'usage': uso})
+                    for campo in usado:
+                        usado[campo] += int(uso.get(campo, 0))
+                    sp.atributos(telemetria.uso_tokens(uso))
+                    sp.saidas(resultado.model_dump() if telemetria.conteudo_ativo() else {'tipo': type(resultado).__name__})
+                    return resultado
+                except Exception as e:
+                    log['uso'].append({'agent': nome, 'errorType': type(e).__name__, 'usage': None})
+                    # Falha do provedor: uso desconhecido fica nulo, não zero.
+                    sp.atributos({'gen_ai.usage.reportado': False, 'error.type': type(e).__name__,
+                                  'http.response.status_code': getattr(e, 'status', None)})
+                    raise
         try:
             log.update({
                 'baseVersion': self.servico.info['baseVersion'], 'model': self.servico.info['model'],
@@ -223,14 +288,24 @@ class OrquestradorMultiagente:
                 self.servico.info['baseVersion'], self.servico.entidades))
             consulta = consulta_contextualizada(pergunta, contexto)
             plano = etapa('pesquisador', 'planejar', lambda: chamada('pesquisador', PROMPT_PESQUISADOR, Plano,
-                                                                    {'pergunta': consulta, 'contexto': contexto}))
+                                                                    {'pergunta': consulta, 'contexto': contexto}),
+                          entradas={'pergunta_contextualizada': telemetria.texto(consulta), 'turno_anterior': bool(contexto)},
+                          resumo=lambda p: {'artefato': 'plano-1', 'subconsultas': [telemetria.texto(x) for x in p.subconsultas],
+                                            'reformulacao': telemetria.texto(p.reformulacao) if p.reformulacao else None})
             log['plano'] = plano.model_dump()
-            consultas = list(dict.fromkeys(s.strip() for s in plano.subconsultas if s.strip()))[:self.limites.buscas]
+            propostas = list(dict.fromkeys(s.strip() for s in plano.subconsultas if s.strip()))
+            consultas = propostas[:self.limites.buscas]
             if not consultas:
                 consultas = [consulta]
+            # Plano proposto x executado: uma subconsulta cortada pelo orçamento fica visível aqui.
+            raiz.atributos({'rag.plano.subconsultas_propostas': len(propostas),
+                            'rag.plano.subconsultas_executadas': len(consultas),
+                            'rag.plano.cortadas_por_orcamento': max(0, len(propostas) - len(consultas))})
             candidatos_por_busca = []
             for query in consultas:
-                result = etapa('pesquisador', 'recuperar', lambda q=query: self.pesquisar(q))
+                result = etapa('pesquisador', 'recuperar', lambda q=query: self.pesquisar(q),
+                               entradas={'consome': 'plano-1', 'subconsulta': telemetria.texto(query)},
+                               resumo=lambda r: {'chunkIds': [x['chunk_id'] for x in r['trechos']]})
                 if result['assinatura_indice'] != log['baseVersion']:
                     raise FalhaGeracao('Base documental mudou durante a consulta.', 503)
                 encontrados = result['trechos']
@@ -239,32 +314,28 @@ class OrquestradorMultiagente:
                                      'candidatosAvaliados': len(result.get('candidatos_avaliados', []))})
             if all(not x for x in candidatos_por_busca) and plano.reformulacao.strip() and len(consultas) < self.limites.buscas:
                 q = plano.reformulacao.strip()
-                result = etapa('pesquisador', 'reformular_e_recuperar', lambda: self.pesquisar(q))
+                result = etapa('pesquisador', 'reformular_e_recuperar', lambda: self.pesquisar(q),
+                               entradas={'consome': 'plano-1', 'reformulacao': telemetria.texto(q)},
+                               resumo=lambda r: {'chunkIds': [x['chunk_id'] for x in r['trechos']]})
                 if result['assinatura_indice'] != log['baseVersion']:
                     raise FalhaGeracao('Base documental mudou durante a consulta.', 503)
                 candidatos_por_busca.append(result['trechos'])
                 log['buscas'].append({'query': q, 'chunkIds': [x['chunk_id'] for x in result['trechos']],
                                      'reformulacao': True})
             # Combina buscas por rodadas para nao descartar evidencia da segunda subpergunta.
-            trechos, contagem, ids = [], {}, set()
-            for posicao in range(max((len(itens) for itens in candidatos_por_busca), default=0)):
-                for itens in candidatos_por_busca:
-                    if posicao >= len(itens):
-                        continue
-                    trecho = itens[posicao]
-                    cid, source = trecho['chunk_id'], trecho['source_id']
-                    if cid in ids or contagem.get(source, 0) >= self.limites.max_por_fonte:
-                        continue
-                    trechos.append(trecho)
-                    ids.add(cid)
-                    contagem[source] = contagem.get(source, 0) + 1
-                    if len(trechos) >= self.limites.chunks:
-                        break
-                if len(trechos) >= self.limites.chunks:
-                    break
+            trechos, descartes = selecionar_evidencias(candidatos_por_busca, self.limites)
             log['trechos'] = [t['chunk_id'] for t in trechos]
             log['retrieved'] = [fonte_publica(t) for t in trechos]
+            with telemetria.span('orquestrador.selecionar_evidencias', 'TASK', atributos={
+                    'rag.evidencias.entregues': len(trechos),
+                    'rag.evidencias.limite': limite_de_evidencias(self.limites, len(candidatos_por_busca))}) as sel:
+                sel.entradas({'por_busca': [[x['chunk_id'] for x in itens] for itens in candidatos_por_busca]})
+                sel.saidas({'artefato': 'evidencias-1', 'ordem_enviada_ao_redator': log['trechos'],
+                            'descartes': descartes})
             if not trechos:
+                with telemetria.span('revisor.insuficiente', 'TASK', atributos={
+                        'rag.decisao_programada': True, 'rag.llm_calls_revisao': 0}) as sp:
+                    sp.saidas({'decisao': 'insuficiente', 'motivo': 'sem_evidencias'})
                 log['trace'].extend([
                     {'agent': 'redator', 'action': 'sem_evidencias', 'status': 'skipped', 'durationMs': 0},
                     {'agent': 'revisor', 'action': 'insuficiente', 'status': 'ok', 'durationMs': 0}])
@@ -278,9 +349,18 @@ class OrquestradorMultiagente:
                 def redigir(feedback='', problematicas=()):
                     dados = {**entrada, 'feedback_revisor': feedback,
                              'claims_problematicas': list(problematicas)}
+                    rascunho_id = f"rascunho-{len(log['rascunhos']) + 1}"
                     bruto = etapa('redator', 'redigir' if not feedback else 'corrigir',
-                                  lambda: chamada('redator', PROMPT_REDATOR, SaidaGerador, dados))
+                                  lambda: chamada('redator', PROMPT_REDATOR, SaidaGerador, dados),
+                                  entradas={'consome': ['evidencias-1'] + ([f"parecer-{len(log['rascunhos'])}"] if feedback else []),
+                                            'evidencias': log['trechos'], 'feedback': telemetria.texto(feedback) if feedback else None,
+                                            'claims_problematicas': list(problematicas)})
                     resultado = resolver_resposta(bruto.model_dump(), trechos)
+                    with telemetria.span('redator.resolver_citacoes', 'PARSER') as sp:
+                        sp.saidas({'artefato': rascunho_id, 'status': resultado.get('status'),
+                                   'claims': [{'chunkIds': c.get('chunk_ids') or c.get('chunkIds'),
+                                               'texto': telemetria.texto(c.get('text'))} for c in resultado.get('claims', [])],
+                                   'mensagem': telemetria.texto(resultado.get('message'))})
                     log['rascunhos'].append({'round':len(log['rascunhos']), 'response':deepcopy(resultado)})
                     return resultado
                 resposta = redigir()
@@ -288,7 +368,11 @@ class OrquestradorMultiagente:
                 for rodada in range(2):
                     parecer = etapa('revisor', 'revisar' if rodada == 0 else 'revisar_correcao',
                                     lambda: chamada('revisor', PROMPT_REVISOR, Parecer,
-                                                    {**entrada, 'resposta': resposta}))
+                                                    {**entrada, 'resposta': resposta}),
+                                    entradas={'consome': [f"rascunho-{len(log['rascunhos'])}", 'evidencias-1']},
+                                    resumo=lambda p: {'artefato': f'parecer-{rodada + 1}', 'decisao': p.decisao,
+                                                      'claims_problematicas': p.claims_problematicas,
+                                                      'feedback': telemetria.texto(p.feedback)})
                     pareceres.append(parecer.model_dump())
                     log['trace'][-1]['decision'] = parecer.decisao
                     log['trace'][-1]['feedback'] = parecer.feedback
@@ -326,9 +410,20 @@ class OrquestradorMultiagente:
                 'correctionRounds': log['rodadasCorrecao'], 'multiagent': True,
                 'decision': log['decisaoFinal']})
             log['resposta'] = resposta
+            raiz.atributos({'rag.decisao': log['decisaoFinal'], 'rag.status': resposta.get('status'),
+                            'rag.llm_calls': log['llmCalls'], 'rag.rodadas_correcao': log['rodadasCorrecao'],
+                            'rag.buscas': len(log['buscas']), 'rag.indice.assinatura': log['baseVersion'],
+                            **{f'gen_ai.usage.{k}': v for k, v in (('input_tokens', usado['promptTokenCount']),
+                               ('output_tokens', usado['candidatesTokenCount']), ('total_tokens', usado['totalTokenCount'])) },
+                            'rag.uso.chamadas_com_uso': resposta['usageCoverage']['callsWithUsage']})
+            raiz.saidas({'artefato': 'resposta-1', 'decisao': log['decisaoFinal'], 'status': resposta.get('status'),
+                         'claims': len(resposta.get('claims', [])), 'mensagem': telemetria.texto(resposta.get('message'))})
+            log['traceId'] = telemetria.trace_atual()
             return resposta
         except FalhaGeracao as e:
             log['erro'] = {'status': e.status, 'message': str(e)}
+            raiz.atributos({'rag.erro.status': e.status, 'rag.llm_calls': log.get('llmCalls')})
+            log['traceId'] = telemetria.trace_atual()
             raise
         except (ValueError, OSError, KeyError, TypeError) as e:
             log['erro'] = {'status': 503, 'errorType': type(e).__name__}

@@ -3,6 +3,9 @@ data/originais/
 data/fichas/
 data/index/
 data/execucoes/
+# MLflow local (metadados SQLite, artefatos e o ambiente do servidor)
+data/mlflow/
+.venv-mlflow/
 
 # Segredos
 .env

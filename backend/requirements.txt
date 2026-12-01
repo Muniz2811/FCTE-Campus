@@ -32,3 +32,6 @@ pymupdf==1.26.6
 # Leitura visual da grade (imagens): recorte e reencode
 pillow==13.0.0
 python-multipart==0.0.34
+
+# Observabilidade opcional: traces, runs e métricas no MLflow local (só liga com MLFLOW_TRACKING_URI)
+mlflow-skinny==3.17.2

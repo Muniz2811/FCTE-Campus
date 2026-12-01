@@ -161,6 +161,11 @@ busca:
     max_tokens: 512
     limiar: -4.0
     rrf_k: 60
+  # Grafo de conhecimento (rag/consulta/grafo.py): propõe candidatos ao reranker e expande
+  # siglas na parte lexical. Desligado até a avaliação mostrar ganho (scripts/experimento_busca.py).
+  grafo:
+    ativo: false
+    max_candidatos: 12
 geracao:
   provedor: gemini
   modelo: gemini-3.5-flash-lite

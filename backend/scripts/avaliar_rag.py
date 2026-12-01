@@ -129,6 +129,88 @@ def executar(args):
     registro['concluida'] = len(registro['execucoes']) == len(gabarito['perguntas']) and all(
         e.get('http_status') == 200 for e in registro['execucoes'])
     gravar(pasta / 'execucoes.json', registro)
+    if args.mlflow:
+        registrar_execucao_mlflow(pasta, registro)
+
+
+def _mlflow():
+    """MLflow só quando pedido (--mlflow) e configurado; a rodada nunca depende dele."""
+    uri = os.environ.get('MLFLOW_TRACKING_URI')
+    if not uri:
+        print('--mlflow ignorado: defina MLFLOW_TRACKING_URI (ex.: http://127.0.0.1:5001)')
+        return None
+    os.environ.setdefault('MLFLOW_DISABLE_AGENT_HINT', '1')
+    import mlflow
+    mlflow.set_tracking_uri(uri)
+    mlflow.set_experiment(os.environ.get('RAG_MLFLOW_AVALIACAO', 'fcte-campus-avaliacao'))
+    return mlflow
+
+
+def _percentil(valores, p):
+    valores = sorted(valores)
+    if not valores:
+        return None
+    k = (len(valores) - 1) * p
+    i = int(k)
+    return valores[i] + (valores[min(i + 1, len(valores) - 1)] - valores[i]) * (k - i)
+
+
+def registrar_execucao_mlflow(pasta, registro):
+    """Métricas técnicas que não dependem de julgamento: sucesso, latência, tokens, abstenção.
+    Cada trace da API (log_backend.traceId) recebe a tag do run, para abrir a pergunta pelo run."""
+    mlflow = _mlflow()
+    if mlflow is None:
+        return
+    from mlflow.tracking import MlflowClient
+    execucoes, tentativas = registro['execucoes'], registro.get('tentativas', registro['execucoes'])
+    validas = [e for e in execucoes if e.get('http_status') == 200]
+    duracoes = [e['duracao_s'] for e in validas]
+    usos = [(e.get('resposta') or {}).get('usage') or {} for e in validas]
+    com_uso = [u for u in usos if 'totalTokenCount' in u]
+    metricas = {
+        'tarefas': len(execucoes), 'tentativas': len(tentativas), 'falhas_tecnicas': sum(t.get('http_status') != 200 for t in tentativas),
+        'sucesso_eventual': len(validas) / len(execucoes) if execucoes else 0,
+        'abstencoes': sum((e.get('resposta') or {}).get('status') == 'insufficient' for e in validas),
+        'latencia_mediana_s': _percentil(duracoes, .5), 'latencia_p95_s': _percentil(duracoes, .95),
+        'tokens_total': sum(u['totalTokenCount'] for u in com_uso), 'chamadas_com_uso': len(com_uso),
+        'tokens_por_resposta': (sum(u['totalTokenCount'] for u in com_uso) / len(com_uso)) if com_uso else None,
+    }
+    with mlflow.start_run(run_name=pasta.name, tags={'rodada': pasta.name, 'tipo': 'execucao', 'endpoint': registro['endpoint'],
+                                                     'configuracao_preservada': str(registro.get('configuracao_preservada'))}) as run:
+        mlflow.log_params({f'sha256.{Path(k).name}': v[:16] for k, v in registro['hashes_antes'].items()})
+        mlflow.log_param('baseVersion', registro['manifesto']['assinatura'][:32])
+        mlflow.log_metrics({k: float(v) for k, v in metricas.items() if v is not None})
+        mlflow.log_artifact(str(pasta / 'execucoes.json'))
+        cliente, ligados = MlflowClient(), 0
+        for e in execucoes:
+            trace_id = (e.get('log_backend') or {}).get('traceId')
+            if trace_id:
+                try:
+                    cliente.set_trace_tag(trace_id, 'avaliacao.run_id', run.info.run_id)
+                    cliente.set_trace_tag(trace_id, 'avaliacao.caso', e['id'])
+                    ligados += 1
+                except Exception:
+                    pass
+        mlflow.set_tag('traces_ligados', ligados)
+    print(f'MLflow: run {run.info.run_id} ({ligados} traces ligados)')
+
+
+def registrar_metricas_mlflow(pasta, resultados):
+    """Métricas julgadas (hit@5, precisão, fundamentação...) no mesmo experimento da rodada."""
+    mlflow = _mlflow()
+    if mlflow is None:
+        return
+    planas = {}
+    for nome, valor in resultados.items():
+        if isinstance(valor, dict) and valor.get('valor') is not None:
+            planas[nome] = float(valor['valor'])
+            if 'numerador' in valor:
+                planas[f'{nome}.numerador'], planas[f'{nome}.denominador'] = float(valor['numerador']), float(valor['denominador'])
+    with mlflow.start_run(run_name=f'{pasta.name} · julgada', tags={'rodada': pasta.name, 'tipo': 'julgamento',
+                                                                     'avaliador': str(resultados.get('avaliador', ''))[:250]}):
+        mlflow.log_metrics(planas)
+        mlflow.log_dict(resultados.get('por_pergunta', []), 'por_pergunta.json')
+        mlflow.log_artifact(str(pasta / 'metricas.json'))
 
 
 def razao(n, d, meta=None):
@@ -235,6 +317,8 @@ def calcular(args):
         'tentativas_por_pergunta': {qid: sum(t['id'] == qid for t in tentativas) for qid in questoes}}
     gravar(pasta / 'metricas.json', resultados)
     print(json.dumps(resultados, ensure_ascii=False, indent=2))
+    if args.mlflow:
+        registrar_metricas_mlflow(pasta, resultados)
 
 
 if __name__ == '__main__':
@@ -245,8 +329,10 @@ if __name__ == '__main__':
     rodar.add_argument('--max-tentativas', type=int, default=1)
     rodar.add_argument('--intervalo', type=float, default=3)
     rodar.add_argument('--retomar', help='Retoma somente falhas técnicas da mesma rodada e configuração')
+    rodar.add_argument('--mlflow', action='store_true', help='Registra a rodada no MLflow (MLFLOW_TRACKING_URI)')
     contas = comandos.add_parser('calcular', help='Agrega julgamentos já preenchidos, sem chamar API')
     contas.add_argument('pasta')
+    contas.add_argument('--mlflow', action='store_true', help='Registra as métricas julgadas no MLflow')
     conferir = comandos.add_parser('persistencia', help='Reabre o banco em processos novos, sem rede e sem ingestão')
     conferir.add_argument('pasta')
     argumentos = parser.parse_args()

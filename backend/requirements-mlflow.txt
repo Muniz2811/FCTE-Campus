@@ -1,0 +1,5 @@
+# Servidor MLflow local, em ambiente separado do RAG (.venv-mlflow).
+# Mesma versão do cliente mlflow-skinny do requirements.txt.
+mlflow==3.17.2
+# Metadados e traces no Postgres do Supabase (schema mlflow), opcional.
+psycopg2-binary==2.9.10

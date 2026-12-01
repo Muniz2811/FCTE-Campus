@@ -12,6 +12,7 @@ import httpx
 
 from rag.config import caminho_projeto
 from rag.consulta.geracao import FalhaGeracao, PROMPT
+from rag import telemetria
 from rag.consulta.llm_isolada import livre, PROMPT_LIVRE
 from rag.consulta.multiagente import OrquestradorMultiagente, PROMPT_PESQUISADOR, PROMPT_REDATOR, PROMPT_REVISOR
 from rag.armazenamento.manifesto import gravar_json, hash_json
@@ -110,8 +111,17 @@ class Comparador:
                 if not self.vaga_llm.acquire(blocking=False):
                     raise FalhaGeracao('Já há uma comparação Gemini em andamento.', 429)
                 try:
-                    with httpx.Client(timeout=gerador.config['timeout_s']) as cliente:
-                        saida = livre(cliente, gerador.chave, gerador.config, texto)
+                    # Braço de controle: o mesmo Gemini sem recuperação (traço próprio no MLflow).
+                    with telemetria.span('gemini_isolado', 'CHAIN', entradas={'pergunta': telemetria.texto(texto)},
+                                         atributos={'rag.modo': 'gemini_isolado'}):
+                        telemetria.marcar_trace(request_id=registro['id'], modo='gemini_isolado', pergunta=texto)
+                        with telemetria.span('gemini.livre', 'LLM', atributos={
+                                'gen_ai.system': 'gemini', 'gen_ai.operation.name': 'generate_content',
+                                'gen_ai.request.model': gerador.config['modelo']}) as sp:
+                            with httpx.Client(timeout=gerador.config['timeout_s']) as cliente:
+                                saida = livre(cliente, gerador.chave, gerador.config, texto)
+                            sp.atributos({**telemetria.uso_tokens((saida.get('resposta') or saida).get('usage')),
+                                          'http.response.status_code': saida['status_tecnico']})
                     if saida['status_tecnico'] != 200:
                         raise FalhaGeracao(saida['erro'], saida['status_tecnico'])
                     resposta = saida['resposta']

@@ -119,6 +119,59 @@ O coleta-fcte valida o contrato e os IDs contra suas plantas. No navegador, o mo
 
 Para publicar: primeiro atualize o FCTE-Campus (o Dockerfile passa a incluir as fichas JSON) e depois o coleta-fcte. Os mesmos `G09_API_URL`, `G09_API_TOKEN` e `RAG_API_TOKEN` continuam válidos. Não há novo SQL, migração de banco ou reindexação de embeddings para essa integração. Perguntas normais e o contrato do RUmo permanecem compatíveis.
 
+## Traces e avaliação no MLflow (local)
+
+Cada pergunta vira um trace: um span por agente (Pesquisador, Redator, Revisor), um por busca
+(IDs em cada estágio: candidatos, reranking, limiar, seleção) e um por chamada ao Gemini, com
+tokens. As entregas entre agentes têm ID (`plano-1`, `evidencias-1`, `rascunho-N`, `parecer-N`)
+e o motivo de cada trecho descartado. O trace leva o `requestId` da API.
+
+```bash
+# uma vez: servidor em ambiente próprio (fora do Git: .venv-mlflow e data/mlflow)
+python -m venv .venv-mlflow && .venv-mlflow/Scripts/pip install -r requirements-mlflow.txt
+# subir (UI em http://127.0.0.1:5001). Com MLFLOW_BACKEND_STORE_URI no .env, guarda no Postgres
+# do Supabase (schema `mlflow`, separado das tabelas fcte_rag_*); sem ela, SQLite local.
+.venv-mlflow/Scripts/python scripts/servir_mlflow.py
+# no RAG
+MLFLOW_TRACKING_URI=http://127.0.0.1:5001 npm run dev:rag
+# importar uma rodada de avaliação e conferir as contagens com o metricas.json
+.venv-mlflow/Scripts/python scripts/exportar_mlflow.py avaliacao/resultados/semana3-llm-rag-20261112-v1
+```
+
+Postgres do Supabase: o pooler ignora `search_path` na URL, então o MLflow usa um usuário
+próprio preso ao schema `mlflow` (rodar uma vez no SQL Editor; o `servir_mlflow.py` recusa
+subir se a conexão não cair nesse schema):
+
+```sql
+create schema if not exists mlflow;
+create role mlflow_app login password '<senha>';
+grant usage, create on schema mlflow to mlflow_app;
+alter role mlflow_app set search_path = mlflow;
+revoke all on schema mlflow from anon, authenticated;
+```
+
+`MLFLOW_BACKEND_STORE_URI=postgresql://mlflow_app.<ref-do-projeto>:<senha>@<host-do-pooler>:5432/postgres`
+(caracteres especiais da senha codificados, ex.: `@` → `%40`).
+
+Avaliação e experimentos no mesmo MLflow:
+
+```bash
+# rodada oficial (15 perguntas pela API) com métricas técnicas e traces ligados ao run
+python scripts/avaliar_rag.py executar --mlflow
+python scripts/avaliar_rag.py calcular avaliacao/resultados/<pasta> --mlflow   # após o julgamento humano
+# recuperação: braços convencional/multiagente/grafo nas perguntas com evidência anotada
+python scripts/experimento_busca.py            # --planos <pasta>/planos.json reusa os planos sem Gemini
+```
+
+Experimentos: `fcte-campus-rag` (traces do uso), `fcte-campus-avaliacao` (rodadas) e
+`fcte-campus-experimentos` (braços de busca). O grafo (`rag/consulta/grafo.py`, `busca.grafo.ativo`)
+e o limite por subconsulta (`multiagente.por_subconsulta`) ficam desligados até a avaliação justificar.
+
+Sem `MLFLOW_TRACKING_URI`, sem o pacote ou com o servidor desligado, a telemetria vira no-op
+e a API responde normalmente (testado). Pergunta, trechos, rascunhos e pareceres só entram no
+trace com `RAG_TRACE_CONTEUDO=1`; sem isso ficam IDs, contagens, decisões, tempos e tokens.
+Código em `rag/telemetria.py`; atributos nas convenções GenAI do OpenTelemetry (`gen_ai.*`).
+
 ## Evidências e limites
 
 As avaliações anteriores são fotografias das configurações de cada rodada. Seus percentuais não devem ser atribuídos automaticamente ao reranker. O diagnóstico novo compara a seleção dos trechos; aprovação dos IDs de citação não substitui revisão semântica da resposta. Nenhum limiar comprova verdade ou atualidade. Perguntas conhecidas usadas no ajuste não são teste independente.

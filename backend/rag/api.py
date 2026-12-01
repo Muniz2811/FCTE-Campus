@@ -21,6 +21,7 @@ from rag.consulta.geracao import FalhaGeracao, GeradorGemini
 from rag.consulta.servico import ServicoRAG
 from rag.consulta.comparacao import Comparador, painel_historico
 from rag.consulta.multiagente import OrquestradorMultiagente
+from rag import telemetria
 from rag.acesso import Acesso
 from rag.integracao import PerguntaIntegracao, RespostaIntegracao, resposta_integracao, indisponivel
 from rag.consulta.locais import consultar_locais
@@ -64,6 +65,8 @@ def create_app(factory=criar_servico, *, acesso=None, grade=None):
     vaga_grade = threading.BoundedSemaphore(1)  # uma leitura de documento por vez: cota do Gemini e memória
     @asynccontextmanager
     async def lifespan(app):
+        # Telemetria opcional (MLFLOW_TRACKING_URI): ligar aqui evita custo no primeiro pedido.
+        await asyncio.to_thread(telemetria.iniciar)
         try:
             app.state.rag = await asyncio.to_thread(factory)
         except Exception as erro:
