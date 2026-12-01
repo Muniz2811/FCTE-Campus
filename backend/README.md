@@ -153,6 +153,12 @@ revoke all on schema mlflow from anon, authenticated;
 `MLFLOW_BACKEND_STORE_URI=postgresql://mlflow_app.<ref-do-projeto>:<senha>@<host-do-pooler>:5432/postgres`
 (caracteres especiais da senha codificados, ex.: `@` → `%40`).
 
+Histórico do time: todos usam a mesma `MLFLOW_BACKEND_STORE_URI` (recebida em privado) e,
+opcionalmente, os arquivos dos runs vão para um bucket privado do Storage do Supabase:
+`MLFLOW_ARTIFACTS_DESTINATION=s3://mlflow-artifacts`, `MLFLOW_S3_ENDPOINT_URL=https://<ref>.storage.supabase.co/storage/v1/s3`,
+`AWS_DEFAULT_REGION`, `AWS_ACCESS_KEY_ID` e `AWS_SECRET_ACCESS_KEY` (Storage → S3 Access Keys).
+Todos com `mlflow==3.17.2`: outra versão tentaria migrar as tabelas compartilhadas.
+
 Avaliação e experimentos no mesmo MLflow:
 
 ```bash

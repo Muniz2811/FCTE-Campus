@@ -3,3 +3,5 @@
 mlflow==3.17.2
 # Metadados e traces no Postgres do Supabase (schema mlflow), opcional.
 psycopg2-binary==2.9.10
+# Arquivos dos runs no Storage do Supabase (API compatível com S3), opcional.
+boto3==1.44.17

@@ -5,7 +5,9 @@ Onde ficam os dados:
     traces vão para o schema `mlflow` desse banco, separado das tabelas do RAG
     (fcte_rag_*) e fora da API pública do Supabase (só `public` é exposto por padrão).
   - Sem a variável: SQLite em data/mlflow/mlflow.db (só neste computador).
-  - Arquivos (JSONs anexados aos runs): MLFLOW_ARTIFACTS_DIR, ou data/mlflow/artifacts.
+  - Arquivos (JSONs anexados aos runs): MLFLOW_ARTIFACTS_DESTINATION=s3://<bucket> no Storage
+    do Supabase (compartilhado; exige MLFLOW_S3_ENDPOINT_URL e as chaves S3 no .env),
+    ou MLFLOW_ARTIFACTS_DIR, ou data/mlflow/artifacts (só neste computador).
 
 Rodar com o ambiente do servidor:
   .venv-mlflow/Scripts/python scripts/servir_mlflow.py
@@ -53,11 +55,23 @@ def preparar_postgres(uri: str) -> None:
                          'Use o usuário mlflow_app (search_path = mlflow); o MLflow não sobe para não criar tabelas fora dele.')
 
 
+S3 = ('MLFLOW_S3_ENDPOINT_URL', 'AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY', 'AWS_DEFAULT_REGION')
+
+
 def main() -> int:
     env = ler_env(RAIZ / '.env')
     dados = RAIZ / 'data/mlflow'
-    artefatos = Path(env.get('MLFLOW_ARTIFACTS_DIR') or dados / 'artifacts')
-    artefatos.mkdir(parents=True, exist_ok=True)
+    destino_s3 = env.get('MLFLOW_ARTIFACTS_DESTINATION', '').strip()
+    if destino_s3:
+        # Storage do Supabase (compartilhado pelo time). As credenciais vêm do .env só para o servidor.
+        faltando = [chave for chave in S3 if not env.get(chave)]
+        if not destino_s3.startswith('s3://') or faltando:
+            raise SystemExit(f'MLFLOW_ARTIFACTS_DESTINATION precisa ser s3://<bucket> e do .env faltam: {", ".join(faltando) or "nada"}')
+        os.environ.update({chave: env[chave] for chave in S3})
+        artefatos = destino_s3
+    else:
+        artefatos = Path(env.get('MLFLOW_ARTIFACTS_DIR') or dados / 'artifacts')
+        artefatos.mkdir(parents=True, exist_ok=True)
     uri = env.get('MLFLOW_BACKEND_STORE_URI', '').strip()
     if uri.startswith(('postgresql://', 'postgres://')):
         uri = uri.replace('postgres://', 'postgresql://', 1)
