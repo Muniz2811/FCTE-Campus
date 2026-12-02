@@ -10,8 +10,16 @@ from PIL import Image
 from rag.consulta.geracao import FalhaGeracao
 
 DADOS_OCR = Path(__file__).with_name('tessdata')
-COMPONENTE = re.compile(r'\b[a-z]{2,4}\s*\d{3,4}\b')
+# O OCR troca 0 por "o" e às vezes duplica um caractere ("FGA0083" sai "fga0o083"): a parte numérica
+# aceita "o", mas precisa de ao menos dois dígitos de verdade.
+COMPONENTE = re.compile(r'\b[a-z]{2,4}\s*([0-9o]{3,5})\b')
 HORARIO = re.compile(r'\b\d{1,2}[:h]\d{2}\b')
+# Linha da grade semanal: começa por uma faixa de horário ("08:00 - 08:55").
+FAIXA_HORARIO = re.compile(r'^\d{1,2}[:h]\d{2}\s*[-–—]\s*\d{1,2}[:h]\d{2}\b')
+
+
+def _tem_componente(texto: str) -> bool:
+    return any(sum(c.isdigit() for c in m.group(1)) >= 2 for m in COMPONENTE.finditer(texto))
 IDENTIFICACAO = re.compile(r'\b(?:discente|matricula|aluno|cpf|autenticidade|verificacao|assinatura|emitido)\b')
 
 
@@ -56,6 +64,15 @@ def _tabela(imagem, linhas):
     return tabela
 
 
+def _cabecalho_acima(palavras):
+    """Caixa da faixa logo acima da primeira linha de horário, na largura da página útil:
+    é onde o SIGAA escreve "Horários Seg Ter Qua Qui Sex Sáb"."""
+    topo = min(p[1] for p in palavras)
+    altura = max(p[3] - p[1] for p in palavras)
+    # a última coluna ("Sáb") é mais larga que o "---" de baixo: um pouco de folga à direita
+    return (min(p[0] for p in palavras), max(0.0, topo - altura * 2.2), max(p[2] for p in palavras) + altura * 1.5, topo - 2, '')
+
+
 def localizar_tabelas(imagem):
     grupos = {'turmas': [], 'grade': []}
     ativo = None
@@ -72,7 +89,13 @@ def localizar_tabelas(imagem):
                 ativo = 'turmas'
             elif sum(d in texto.split() for d in ('seg', 'ter', 'qua', 'qui', 'sex', 'sab')) >= 3:
                 ativo = 'grade'
-            elif not ((ativo == 'turmas' and COMPONENTE.search(texto)) or
+            elif ativo != 'grade' and grupos['turmas'] and FAIXA_HORARIO.match(texto):
+                # O cabeçalho da grade (cinza-claro no SIGAA) pode não sair no OCR: a primeira faixa de
+                # horário abre a grade, e a faixa logo acima dela (onde ficam os dias) entra no recorte.
+                ativo = 'grade'
+                if not grupos['grade']:
+                    grupos['grade'].append([_cabecalho_acima(palavras)])
+            elif not ((ativo == 'turmas' and _tem_componente(texto)) or
                       (ativo == 'grade' and HORARIO.search(texto))):
                 continue
             grupos[ativo].append(palavras)

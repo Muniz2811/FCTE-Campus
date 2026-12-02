@@ -257,3 +257,48 @@ def test_consulta_quarta_com_leitor_visual_e_inventario_reais(formato):
                                leitor(leitura)[0], Gerador())
     assert resposta.respostaStatus == 'respondida'
     assert {c.origem for c in resposta.citacoes} == {'comprovante', 'base'}
+
+
+def _linha_ocr(texto, y, x0=100.0, x1=1300.0):
+    """Uma linha como _linhas devolve: texto normalizado e palavras (x0, y0, x1, y1, palavra)."""
+    palavras = texto.split()
+    passo = (x1 - x0) / max(1, len(palavras))
+    return texto, [(x0 + i * passo, y, x0 + (i + 1) * passo - 4, y + 20, p) for i, p in enumerate(palavras)]
+
+
+def test_ocr_que_troca_zero_por_o_e_grade_sem_cabecalho_lido(monkeypatch):
+    """Comprovante real (2025.1): o OCR leu FGA0083 como "fga0o083" e a linha era descartada, e o
+    cabeçalho cinza da grade não saía, então a grade inteira ia parar na tabela de turmas."""
+    from PIL import Image
+    from rag import grade_recortes as gr
+    linhas = [
+        _linha_ocr('componente curricular turma local situacao', 650),
+        _linha_ocr('fgao109 - fundamentos de sistemas embarcados - 60h turma 01 fcte - mocap', 700),
+        _linha_ocr('fga0o083 - aprendizado de maquina - 60h turma 01 fcte - 12 processamento', 880),
+        _linha_ocr('fgao242 - tecnicas de programacao - 60h turma 01 fcte - s10', 940),
+        # o cabeçalho "Horários Seg Ter..." não aparece: a grade começa na primeira faixa de horário
+        _linha_ocr('08:00 - 08:55 fga0083 -— fga0083 --—— -— -——', 1066),
+        _linha_ocr('10:00 - 10:55 -— -—- = -=- = =', 1142),
+        _linha_ocr('14:00 - 14:55 fga0244 fgao109 fga0244 fga0109 — -—', 1296),
+        _linha_ocr('para verificar a autenticidade deste documento', 1679),
+    ]
+    monkeypatch.setattr(gr, '_linhas', lambda imagem: iter(linhas))
+    vistos = {}
+    monkeypatch.setattr(gr, '_tabela', lambda imagem, ls: vistos.setdefault(len(vistos), ls) and ls)
+    recortes, _ = gr.localizar_tabelas(Image.new('RGB', (1654, 2339), 'white'))
+    turmas, grade = vistos[0], vistos[1]
+    textos = [' '.join(p[4] for p in l) for l in turmas]
+    assert len(turmas) == 4 and textos[0].startswith('componente')   # cabeçalho + as três disciplinas
+    assert any(t.startswith('fga0o083') for t in textos)            # a FGA0083 não é mais descartada
+    assert not any('08:00' in ' '.join(p[4] for p in l) for l in turmas)
+    assert len(grade) == 4                                     # faixa do cabeçalho + 3 faixas de horário
+    cabecalho = grade[0][0]
+    assert cabecalho[3] < 1066 and cabecalho[1] < 1066 - 20   # acima da primeira faixa, onde ficam os dias
+
+
+def test_codigo_de_componente_exige_digitos_de_verdade():
+    from rag.grade_recortes import _tem_componente
+    assert _tem_componente('fga0o083 - aprendizado')
+    assert _tem_componente('fgao109 - fundamentos')
+    assert not _tem_componente('processamento aguardando')
+    assert not _tem_componente('turma ooo1')
