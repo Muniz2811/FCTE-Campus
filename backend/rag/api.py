@@ -59,6 +59,23 @@ def criar_servico():
     return servico
 
 
+def _perguntar_documental(servico, texto, place_id=None, anterior=None, *, max_trechos=None):
+    if servico.config.get('multiagente', {}).get('padrao', False):
+        resposta = OrquestradorMultiagente(
+            servico, max_trechos=max_trechos, duracao_s=servico.config['geracao']['timeout_s'],
+        ).executar(texto, previous_request_id=anterior, place_id=place_id)
+        campos = ('status', 'answer', 'message', 'sources', 'claims', 'retrieved', 'requestId',
+                  'baseVersion', 'model', 'retrievalProfile', 'retrievalMethod', 'retrievalSignature',
+                  'rerankerEnabled', 'usage', 'multiagent', 'maxTrechosAplicado')
+        return {campo: resposta[campo] for campo in campos if campo in resposta}
+
+    limite = min(max_trechos, servico.config['busca']['top_k']) if max_trechos is not None else None
+    resposta = servico.perguntar(texto, place_id, anterior, max_trechos=limite)
+    if limite is not None:
+        resposta['maxTrechosAplicado'] = limite
+    return resposta
+
+
 def create_app(factory=criar_servico, *, acesso=None, grade=None):
     """`grade(conteudo, pergunta)` é injetável em testes; por padrão usa o leitor visual e o gerador do serviço."""
     acesso = acesso if acesso is not None else Acesso.do_ambiente()
@@ -135,12 +152,12 @@ def create_app(factory=criar_servico, *, acesso=None, grade=None):
 
     @app.post('/api/v1/chat')
     def chat(pergunta: Pergunta):
-        if app.state.rag is None:
+        servico = app.state.rag
+        if servico is None:
             raise FalhaGeracao('O RAG ainda não está disponível. Confira o terminal do backend.', 503)
         try:
-            if pergunta.previousRequestId is not None:
-                return app.state.rag.perguntar(pergunta.text, pergunta.placeId, str(pergunta.previousRequestId))
-            return app.state.rag.perguntar(pergunta.text, pergunta.placeId)
+            anterior = str(pergunta.previousRequestId) if pergunta.previousRequestId else None
+            return _perguntar_documental(servico, pergunta.text, pergunta.placeId, anterior)
         except ValueError:
             raise FalhaGeracao('A base está desatualizada ou a pergunta excede o limite de tokens. Confira o índice e reformule.', 503) from None
         except OSError:
@@ -160,11 +177,10 @@ def create_app(factory=criar_servico, *, acesso=None, grade=None):
                 resultado = consultar_locais(entrada.contexto.navegacao, servico.config, servico.info['baseVersion'])
                 resultado['tempo_ms'] = int((time.monotonic() - inicio) * 1000)
                 return resultado
-            limite = min(entrada.max_trechos, servico.config['busca']['top_k'])
             anterior = entrada.contexto.previous_request_id
-            resposta = servico.perguntar(entrada.pergunta, previous_request_id=str(anterior) if anterior else None,
-                                        max_trechos=limite)
-            return resposta_integracao(resposta, int((time.monotonic() - inicio) * 1000), limite)
+            resposta = _perguntar_documental(servico, entrada.pergunta, anterior=str(anterior) if anterior else None,
+                                           max_trechos=entrada.max_trechos)
+            return resposta_integracao(resposta, int((time.monotonic() - inicio) * 1000), resposta['maxTrechosAplicado'])
         except (FalhaGeracao, ValueError, OSError) as erro:
             status = erro.status if isinstance(erro, FalhaGeracao) else 503
             mensagem = str(erro) if isinstance(erro, FalhaGeracao) else 'Não foi possível consultar a base do Grupo 09.'

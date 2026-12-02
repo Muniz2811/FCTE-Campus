@@ -176,8 +176,9 @@ python scripts/experimento_busca.py            # --planos <pasta>/planos.json re
 ```
 
 Experimentos: `fcte-campus-rag` (traces do uso), `fcte-campus-avaliacao` (rodadas) e
-`fcte-campus-experimentos` (braços de busca). O grafo (`rag/consulta/grafo.py`, `busca.grafo.ativo`)
-e o limite por subconsulta (`multiagente.por_subconsulta`) ficam desligados até a avaliação justificar.
+`fcte-campus-experimentos` (braços de busca). Em `config/rag.yaml`, `multiagente.padrao` ativa o
+multiagente nas perguntas documentais do chat e do Coleta. `multiagente.por_subconsulta: 3`
+configura o orçamento testado na busca. O grafo é opcional e está desativado em `busca.grafo.ativo`.
 
 Sem `MLFLOW_TRACKING_URI`, sem o pacote ou com o servidor desligado, a telemetria vira no-op
 e a API responde normalmente (testado). Pergunta, trechos, rascunhos e pareceres só entram no

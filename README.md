@@ -58,9 +58,10 @@ nativo `arm64` (sem Rosetta).
 
 ## Interface
 
-- **Conversa:** resposta, fontes e trechos recuperados. Complementos usam `previousRequestId`.
+- **Conversa:** resposta, fontes e trechos recuperados, pelo **RAG multiagente** (modo padrão,
+  `multiagente.padrao` em `backend/config/rag.yaml`). Complementos usam `previousRequestId`.
 - **Métricas do RAG:** resultados históricos preservados em `backend/avaliacao/resultados/`; não chama o Gemini.
-- **Comparar ao vivo:** a mesma pergunta para Gemini sem documentos, RAG e RAG multiagente
+- **Comparar ao vivo:** a mesma pergunta para Gemini sem documentos, RAG convencional e RAG multiagente
   (Pesquisador → Redator → Revisor), com tempos, tokens e linha do tempo dos agentes (3 a 7 chamadas Gemini).
 - **Como funciona:** o caminho de uma pergunta em cada modo, com números medidos.
 - **Minha grade:** lê um print ou PDF da grade do SIGAA com OCR local (Tesseract português em
@@ -75,6 +76,9 @@ Contrato comum **v1.0** em `POST /perguntar` (OpenAPI em `/docs`), com o mesmo p
   "contexto": { "campus": "gama", "previous_request_id": null },
   "max_trechos": 5 }
 ```
+
+`max_trechos` aceita de 1 a 20 (padrão 5); o aplicado vem em `max_trechos_aplicado`. No modo
+multiagente padrão (3 trechos por subconsulta), a resposta pode reunir até oito trechos.
 
 A resposta traz `grupo`, `resposta`, `encontrou_base`, `fontes` (com `[n]`, `doc_id`, `chunk_id`,
 URL e trecho), `status` e `request_id`. `status`: `answered` (com fontes), `insufficient` (consultou,
