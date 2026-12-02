@@ -1,0 +1,6 @@
+cenario,campos_acertos,campos_total,locais_acertos,locais_total,pendencias_acertos,pendencias_total
+PDF textual,31,36,6,6,6,6
+PDF visual compactado,31,36,6,6,6,6
+Print completo,31,36,6,6,6,6
+Print incompleto,26,31,6,6,11,11
+Total,119,139,24,24,29,29

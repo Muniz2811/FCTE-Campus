@@ -1,0 +1,26 @@
+{
+  "grade": {
+    "versaoContrato": "1",
+    "semestre": "2025.1",
+    "curso": null,
+    "origem": "imagem",
+    "turmas": [],
+    "pendencias": [
+      {
+        "codigo": "tabela_ausente",
+        "mensagem": "A tabela de turmas não aparece no arquivo.",
+        "codigoComponente": null
+      },
+      {
+        "codigo": "tabela_ausente",
+        "mensagem": "A grade semanal não aparece no arquivo.",
+        "codigoComponente": null
+      }
+    ]
+  },
+  "pergunta": "Quais aulas tenho na quarta e onde ficam as salas?",
+  "resposta": "Não encontrei turmas no arquivo enviado para responder.",
+  "respostaStatus": "insuficiente",
+  "citacoes": [],
+  "fontes": []
+}
