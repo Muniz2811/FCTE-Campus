@@ -119,7 +119,7 @@ def create_app(factory=criar_servico, *, acesso=None, grade=None):
 
     @app.middleware('http')
     async def proteger(request, call_next):
-        if acesso.somente_integracao and request.url.path not in {'/perguntar', '/api/v1/health', '/api/v1/multiagent'}:
+        if acesso.somente_integracao and request.url.path not in {'/perguntar', '/api/v1/health', '/api/v1/multiagent', ROTA_GRADE}:
             return JSONResponse({'detail': 'Not Found'}, status_code=404)
         origem = request.headers.get('origin')
         if origem and origem not in origens and origem != str(request.base_url).rstrip('/'):

@@ -17,6 +17,9 @@ from rag.config import caminho_projeto
 LOCAL_HOSTS = {'127.0.0.1', 'localhost', '[::1]'}
 # Rotas entre serviços. O chat web e a comparação ao vivo continuam públicos por decisão do projeto.
 ROTAS_PROTEGIDAS = {'/perguntar', '/api/v1/multiagent'}
+# A leitura da grade é pública na interface web, como o chat; no modo só-integração (túnel para o
+# Coleta FCTE) ela abre para o backend do Coleta e exige o mesmo token Bearer.
+ROTA_GRADE = '/api/v1/grade/consultar'
 
 
 @dataclass
@@ -55,7 +58,8 @@ class Acesso:
         return cls(obrigatorio, obter('RAG_API_TOKEN'), somente_integracao=api_only == 'true')
 
     async def proteger(self, request):
-        if not self.obrigatorio or request.url.path not in ROTAS_PROTEGIDAS:
+        protegida = request.url.path in ROTAS_PROTEGIDAS or (self.somente_integracao and request.url.path == ROTA_GRADE)
+        if not self.obrigatorio or not protegida:
             return None
         ip = request.client.host if request.client else 'desconhecido'
         agora = time.monotonic()

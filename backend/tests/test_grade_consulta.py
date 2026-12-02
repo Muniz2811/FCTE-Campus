@@ -211,3 +211,24 @@ def test_rota_so_aceita_uma_leitura_por_vez():
 def test_rota_indisponivel_sem_servico_de_leitura():
     with TestClient(create_app(ServicoExemplo), base_url='http://localhost:8001') as c:
         assert enviar(c).status_code == 503
+
+
+def test_no_tunel_a_grade_abre_para_o_coleta_so_com_token():
+    """RAG_API_ONLY (ngrok para o Coleta FCTE): a rota da grade responde, mas exige o Bearer do G09."""
+    from rag.acesso import Acesso
+    token = 't' * 40
+    grade = lambda c, p: consultar_grade(c, p, LeitorFalso(), GeradorFalso())
+    app = create_app(ServicoExemplo, acesso=Acesso(True, token, somente_integracao=True), grade=grade)
+    with TestClient(app, base_url='http://localhost:8001') as c:
+        assert enviar(c).status_code == 401
+        r = c.post('/api/v1/grade/consultar', files={'arquivo': ('comprovante.pdf', PDF_FALSO, 'application/pdf')},
+                   headers={'Authorization': f'Bearer {token}'})
+        assert r.status_code == 200 and len(r.json()['grade']['turmas']) == 3
+        assert c.post('/api/v1/chat', json={'text': 'oi'}).status_code == 404   # o resto continua fechado
+
+
+def test_fora_do_tunel_a_grade_continua_publica_como_o_chat():
+    from rag.acesso import Acesso
+    grade = lambda c, p: consultar_grade(c, p, LeitorFalso(), GeradorFalso())
+    with TestClient(create_app(ServicoExemplo, acesso=Acesso(True, 't' * 40), grade=grade), base_url='http://localhost:8001') as c:
+        assert enviar(c).status_code == 200
