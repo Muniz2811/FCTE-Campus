@@ -23,7 +23,7 @@ from rag.armazenamento.manifesto import gravar_json
 from rag.config import caminho_projeto
 from rag.consulta.busca import buscar, grupo_de_fonte
 from rag.consulta.conversa import contexto_da_consulta, consulta_contextualizada
-from rag.consulta.geracao import FalhaGeracao, SaidaGerador, fonte_publica, resolver_resposta
+from rag.consulta.geracao import ESPERAS_SOBRECARGA_S, FalhaGeracao, SaidaGerador, fonte_publica, resolver_resposta
 
 PROMPT_PESQUISADOR = """Voce e o Pesquisador do assistente da FCTE/UnB Gama.
 Planeje 1 a 3 subconsultas de busca para a pergunta, incluindo as partes de perguntas
@@ -155,14 +155,19 @@ class OrquestradorMultiagente:
                 'maxOutputTokens': cfg['max_output_tokens'], 'responseMimeType': 'application/json',
                 'responseJsonSchema': modelo.model_json_schema()}
         }
-        try:
-            resposta = gerador.cliente.post(
-                f'https://generativelanguage.googleapis.com/v1beta/models/{cfg["modelo"]}:generateContent',
-                headers={'x-goog-api-key': gerador.chave}, json=corpo, timeout=timeout)
-        except httpx.TimeoutException:
-            raise FalhaGeracao(f'Tempo de Gemini esgotado na etapa {etapa}.', 504) from None
-        except httpx.RequestError:
-            raise FalhaGeracao(f'Erro de conexao com Gemini na etapa {etapa}.', 503) from None
+        for espera in (*ESPERAS_SOBRECARGA_S, None):
+            try:
+                resposta = gerador.cliente.post(
+                    f'https://generativelanguage.googleapis.com/v1beta/models/{cfg["modelo"]}:generateContent',
+                    headers={'x-goog-api-key': gerador.chave}, json=corpo, timeout=timeout)
+            except httpx.TimeoutException:
+                raise FalhaGeracao(f'Tempo de Gemini esgotado na etapa {etapa}.', 504) from None
+            except httpx.RequestError:
+                raise FalhaGeracao(f'Erro de conexao com Gemini na etapa {etapa}.', 503) from None
+            # Sobrecarga do Google ("high demand") costuma passar em segundos: espera e repete.
+            if resposta.status_code != 503 or espera is None:
+                break
+            time.sleep(espera)
         if resposta.status_code == 429:
             raise FalhaGeracao('Cota Gemini atingida.', 429)
         if resposta.status_code in (400, 401, 403, 404):

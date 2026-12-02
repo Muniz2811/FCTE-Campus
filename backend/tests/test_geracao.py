@@ -54,3 +54,28 @@ def test_quota_e_erro_seguro_sem_expor_resposta_do_provedor():
     assert exc.value.status == 429
     assert 'conteudo externo' not in str(exc.value)
     gerador.close()
+
+
+def test_sobrecarga_503_tenta_de_novo_e_cota_nao(monkeypatch):
+    """Gemini 503 ("high demand") passa em segundos: repete até 2 vezes. 429 (cota) falha na hora."""
+    import rag.consulta.geracao as geracao
+    monkeypatch.setattr(geracao.time, 'sleep', lambda _s: None)
+    ok = json.dumps({'status': 'insufficient', 'claims': [], 'message': 'Sem dados.'})
+    chamadas = []
+
+    def responder(_request):
+        chamadas.append(1)
+        if len(chamadas) < 3:
+            return httpx.Response(503, json={'error': {'message': 'high demand'}})
+        return httpx.Response(200, json={'candidates': [{'finishReason': 'STOP', 'content': {'parts': [{'text': ok}]}}]})
+    gerador = GeradorGemini(CONFIG, 'chave-de-exemplo', transport=httpx.MockTransport(responder))
+    assert gerador.gerar('Pergunta', TRECHOS)['status'] == 'insufficient' and len(chamadas) == 3
+    gerador.close()
+
+    sempre = []
+    gerador = GeradorGemini(CONFIG, 'chave-de-exemplo', transport=httpx.MockTransport(
+        lambda _r: sempre.append(1) or httpx.Response(503, json={})))
+    with pytest.raises(FalhaGeracao):
+        gerador.gerar('Pergunta', TRECHOS)
+    assert len(sempre) == 3   # 1 + 2 novas tentativas, nunca em laço
+    gerador.close()
