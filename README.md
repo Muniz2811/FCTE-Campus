@@ -178,7 +178,7 @@ Na aplicação:
 
 1. Em **Conversa**, pergunte: “Na biblioteca do Gama há lugar para estudar sozinho e em grupo?”. Confira a resposta, as fontes e os trechos recuperados.
 2. Em **Métricas do RAG**, confira os resultados históricos, as explicações e o exemplo interativo. Abrir essa aba não faz chamadas ao Gemini.
-3. Em **Comparar ao vivo**, envie a mesma pergunta aos três modos: Gemini isolado, RAG atual e RAG multiagente. Confira as respostas, tempos, tokens e a linha do tempo dos agentes; esse envio pode consumir de 3 a 7 chamadas Gemini. As métricas semânticas dependem da revisão guiada.
+3. Em **Comparar ao vivo**, envie a mesma pergunta aos três modos: Gemini isolado, RAG convencional e RAG multiagente. Confira as respostas, tempos, tokens e a linha do tempo dos agentes; esse envio pode consumir de 3 a 7 chamadas Gemini. As métricas semânticas dependem da revisão guiada.
 4. Em **Como funciona**, veja o caminho de uma pergunta em cada modo e o fluxo interno do multiagente, com os números medidos em 18/11/2026. Abrir essa aba não faz chamadas ao Gemini.
 
 Para verificar apenas a recuperação pelo terminal, sem chamar o Gemini:
@@ -291,7 +291,7 @@ Requisição do contrato comum:
 }
 ```
 
-`contexto` também aceita `curso` e `previous_request_id` (UUID da consulta anterior deste RAG). Campus aceito: `gama`. A pergunta aceita até 1.000 caracteres. Aceitamos pedidos de 1 a 20 trechos por compatibilidade; o limite aplicado é o menor entre o pedido e os cinco configurados no nosso pipeline, informado em `max_trechos_aplicado`. O filtro de validade documental continua sendo o da busca existente; a data de contexto não substitui essa política.
+`contexto` também aceita `curso` e `previous_request_id` (UUID da consulta anterior deste RAG). Campus aceito: `gama`. A pergunta aceita até 1.000 caracteres. `max_trechos` aceita valores de 1 a 20 e tem padrão 5. O limite aplicado é o menor entre o pedido e o orçamento da recuperação, informado em `max_trechos_aplicado`. O modo multiagente padrão pode reunir até oito trechos, conforme o número de subconsultas. O filtro de validade documental usa a data corrente do backend.
 
 A resposta preserva `grupo`, `resposta`, `encontrou_base`, `fontes` e `tempo_ms`, acrescentando `contrato_versao`, `dominio`, `status`, `request_id`, `base_version`, `afirmacoes`, `trechos` e metadados das fontes. Cada fonte citada possui `n`, `doc_id`, `chunk_id`, título, URL, seção, versão e trecho. Os índices `[n]` da resposta correspondem à lista de fontes daquele grupo.
 
@@ -448,7 +448,7 @@ O índice inicial está dentro da imagem e reaparece ao recriar o contêiner. Al
 
 A navegação possui **Conversa**, **Métricas do RAG**, **Comparar ao vivo** e **Como funciona**. O painel histórico lê os artefatos preservados de `backend/avaliacao/resultados/semana3-llm-rag-20261112-v1`, com fórmulas, exemplos interativos, quatro cenários e limitações. Não recalcula os resultados antigos com respostas novas. A aba **Como funciona** mostra números fixos da rodada de 18/11/2026, com origem em `src/evaluation/route-data.ts`.
 
-Na comparação ao vivo, a mesma pergunta é enviada, em sequência, ao **Gemini sem documentos**, ao **RAG atual completo** e ao **RAG multiagente** (Pesquisador → Redator → Revisor, ver `backend/RELATORIO_MULTIAGENTE.md`), sem histórico entre os braços. Cada envio pode consumir de 3 a 7 chamadas da API. Tempo, tokens disponíveis, disponibilidade e rastreabilidade documental são medidos; qualidade factual, relevância, completude, ausência e premissas exigem a revisão guiada. O gabarito é mostrado ao revisor e não é enviado como contexto ao modelo. Métricas sem julgamento ou denominador ficam pendentes ou N/A.
+Na comparação ao vivo, a mesma pergunta é enviada, em sequência, ao **Gemini sem documentos**, ao **RAG convencional** e ao **RAG multiagente** (Pesquisador → Redator → Revisor, ver `backend/RELATORIO_MULTIAGENTE.md`), sem histórico entre os braços. Cada envio pode consumir de 3 a 7 chamadas da API. Tempo, tokens disponíveis, disponibilidade e rastreabilidade documental são medidos; qualidade factual, relevância, completude, ausência e premissas exigem a revisão guiada. O gabarito é mostrado ao revisor e não é enviado como contexto ao modelo. Métricas sem julgamento ou denominador ficam pendentes ou N/A.
 
 A primeira saída válida de cada execução é preservada. A interface permite repetir somente falhas técnicas; todas as tentativas continuam no histórico. A sessão agrega os contadores julgados, mostra a cobertura da revisão e permite exportar JSON com respostas, configurações, hashes dos prompts, tentativas e julgamentos. Sessões do navegador ficam em memória; os registros do servidor são privados em `backend/data/execucoes/comparacao-*.json`. Repetir uma pergunta como nova execução não torna a amostra independente.
 

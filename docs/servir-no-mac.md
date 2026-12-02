@@ -93,7 +93,7 @@ A primeira execução baixa/prepara E5 e reranker. Com Chroma, reconstrói o ín
 
 No modo `RAG_API_ONLY=true`, apenas `/perguntar`, `/api/v1/multiagent` e `/api/v1/health` ficam acessíveis. As duas consultas exigem Bearer. O chat web, comparações e documentação interativa não ficam expostos por esse modo. O iniciador local normal `iniciar.command` permanece disponível para o chat independente.
 
-O contrato usado pelo Coleta em `/perguntar` mantém o RAG atual. O fluxo Pesquisador → Redator → Revisor está disponível em `POST /api/v1/multiagent`, com o mesmo Bearer e corpo `{"text":"Sua pergunta","campus":"gama"}`. Ele pode usar até cinco chamadas Gemini e não troca automaticamente o modo utilizado pelo Coleta.
+As perguntas documentais em `/perguntar` usam o fluxo Pesquisador → Redator → Revisor quando `multiagente.padrao` está ativo. O limite total pedido pelo Coleta em `max_trechos` continua valendo. `POST /api/v1/multiagent` também executa esse fluxo, com o mesmo Bearer e corpo `{"text":"Sua pergunta","campus":"gama"}`. Uma execução pode usar até cinco chamadas ao Gemini.
 
 Também cria **`backend/.env.coleta-ngrok`**, com exatamente as três variáveis para o backend do Coleta:
 

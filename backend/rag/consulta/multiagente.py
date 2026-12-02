@@ -79,20 +79,23 @@ class Limites:
     chunks: int = 5
     max_por_fonte: int = 2
     por_subconsulta: int = 0   # 0 = desligado (comportamento atual: `chunks` no total)
+    max_trechos: int | None = None
 
     def __post_init__(self):
         if not (1 <= self.buscas <= 5 and 1 <= self.chamadas <= 8 and
                 5 <= self.duracao_s <= 600 and 1 <= self.chunks <= 10 and
-                1 <= self.max_por_fonte <= 5 and 0 <= self.por_subconsulta <= 5):
+                1 <= self.max_por_fonte <= 5 and 0 <= self.por_subconsulta <= 5 and
+                (self.max_trechos is None or self.max_trechos >= 1)):
             raise ValueError('Orcamento multiagente invalido')
 
 
 def limite_de_evidencias(limites: 'Limites', buscas: int) -> int:
     """Total de trechos para o Redator. Com por_subconsulta, cada subconsulta garante sua cota
     (pergunta composta não perde a segunda parte), até 8 trechos."""
-    if not limites.por_subconsulta:
-        return limites.chunks
-    return max(limites.chunks, min(8, limites.por_subconsulta * max(1, buscas)))
+    total = limites.chunks
+    if limites.por_subconsulta:
+        total = max(total, min(8, limites.por_subconsulta * max(1, buscas)))
+    return min(total, limites.max_trechos) if limites.max_trechos is not None else total
 
 
 def selecionar_evidencias(candidatos_por_busca: list[list[dict]], limites: 'Limites') -> tuple[list[dict], list[dict]]:
@@ -125,13 +128,16 @@ def selecionar_evidencias(candidatos_por_busca: list[list[dict]], limites: 'Limi
 
 
 class OrquestradorMultiagente:
-    def __init__(self, servico, limites: Limites | None = None, *, pesquisar=None, invocar=None):
+    def __init__(self, servico, limites: Limites | None = None, *, pesquisar=None, invocar=None,
+                 max_trechos: int | None = None, duracao_s: float = Limites.duracao_s):
         self.servico = servico
         busca_cfg = servico.config.get('busca', {})
         self.limites = limites or Limites(
+            duracao_s=duracao_s,
             chunks=busca_cfg.get('top_k', 5),
             max_por_fonte=busca_cfg.get('max_por_fonte', 2),
-            por_subconsulta=servico.config.get('multiagente', {}).get('por_subconsulta', 0))
+            por_subconsulta=servico.config.get('multiagente', {}).get('por_subconsulta', 0),
+            max_trechos=max_trechos)
         self.pesquisar = pesquisar or self._buscar
         self.invocar = invocar or self._gemini
 
@@ -179,7 +185,7 @@ class OrquestradorMultiagente:
                if k in ('promptTokenCount', 'candidatesTokenCount', 'thoughtsTokenCount', 'totalTokenCount')}
         return saida, uso
 
-    def executar(self, pergunta: str, *, previous_request_id: str | None = None):
+    def executar(self, pergunta: str, *, previous_request_id: str | None = None, place_id: str | None = None):
         if not (1 <= len(pergunta.strip()) <= 1200):
             raise ValueError('Pergunta deve ter entre 1 e 1200 caracteres')
         if not self.servico.gerador.chave:
@@ -191,7 +197,7 @@ class OrquestradorMultiagente:
             # Um trace por tentativa: spans dos agentes, das buscas e das chamadas ao Gemini ficam embaixo.
             with telemetria.span('multiagente', 'AGENT', entradas={'pergunta': telemetria.texto(pergunta)},
                                  atributos={'rag.modo': 'multiagente'}) as raiz:
-                return self._executar(pergunta, previous_request_id, raiz)
+                return self._executar(pergunta, previous_request_id, raiz, place_id=place_id)
         finally:
             self.servico.vaga.release()
 
@@ -205,20 +211,21 @@ class OrquestradorMultiagente:
             if 'resposta' in log:
                 gravar_json(pasta / f'chat-{request_id}.json', {
                     'requestId': request_id, 'pergunta': log['pergunta'],
+                    'traceId': log.get('traceId'), 'placeId': log['placeId'],
                     'resposta': log['resposta'], 'executado_em': log['executado_em']})
             return True
         except (OSError, ValueError, TypeError, KeyError) as erro:
             logging.getLogger(__name__).warning('Log multiagente %s nao gravado: %s', request_id, type(erro).__name__)
             return False
 
-    def _executar(self, pergunta, previous_request_id, raiz=None):
+    def _executar(self, pergunta, previous_request_id, raiz=None, *, place_id=None):
         raiz = raiz or telemetria._Span()
         inicio = time.monotonic()
         request_id = str(uuid4())
         telemetria.marcar_trace(request_id=request_id, previous_request_id=previous_request_id, modo='multiagente',
                                 tags={'baseVersion': self.servico.info.get('baseVersion', '')}, pergunta=pergunta)
         log = {'requestId': request_id, 'executado_em': datetime.now(timezone.utc).isoformat(),
-               'pergunta': pergunta, 'previousRequestId': previous_request_id}
+               'pergunta': pergunta, 'placeId': place_id, 'previousRequestId': previous_request_id}
         usado = {'promptTokenCount': 0, 'candidatesTokenCount': 0, 'thoughtsTokenCount': 0, 'totalTokenCount': 0}
         def restante():
             return self.limites.duracao_s - (time.monotonic() - inicio)
@@ -324,11 +331,12 @@ class OrquestradorMultiagente:
                                      'reformulacao': True})
             # Combina buscas por rodadas para nao descartar evidencia da segunda subpergunta.
             trechos, descartes = selecionar_evidencias(candidatos_por_busca, self.limites)
+            limite_evidencias = limite_de_evidencias(self.limites, len(candidatos_por_busca))
             log['trechos'] = [t['chunk_id'] for t in trechos]
             log['retrieved'] = [fonte_publica(t) for t in trechos]
             with telemetria.span('orquestrador.selecionar_evidencias', 'TASK', atributos={
                     'rag.evidencias.entregues': len(trechos),
-                    'rag.evidencias.limite': limite_de_evidencias(self.limites, len(candidatos_por_busca))}) as sel:
+                    'rag.evidencias.limite': limite_evidencias}) as sel:
                 sel.entradas({'por_busca': [[x['chunk_id'] for x in itens] for itens in candidatos_por_busca]})
                 sel.saidas({'artefato': 'evidencias-1', 'ordem_enviada_ao_redator': log['trechos'],
                             'descartes': descartes})
@@ -402,6 +410,11 @@ class OrquestradorMultiagente:
             resposta.update({
                 'requestId': request_id, 'baseVersion': log['baseVersion'],
                 'model': log['model'], 'retrieved': log['retrieved'],
+                'maxTrechosAplicado': limite_evidencias,
+                'retrievalProfile': self.servico.info.get('retrievalProfile'),
+                'retrievalMethod': self.servico.info.get('retrievalMethod'),
+                'retrievalSignature': self.servico.info.get('retrievalSignature'),
+                'rerankerEnabled': self.servico.info.get('rerankerEnabled'),
                 'usage': usado, 'usageByAgent': log['uso'],
                 'usageCoverage': {'callsWithUsage': sum('totalTokenCount' in (u.get('usage') or {}) for u in log['uso']),
                                   'calls': log['llmCalls']},

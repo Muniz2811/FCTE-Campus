@@ -19,12 +19,15 @@ class ServicoRAG:
         self.config = config
         indice, manifesto = abrir_indice(config)
         lexical = config['busca']['metodo'] == 'bm25'
+        multiagente = config.get('multiagente', {})
         self.info = {'status': 'ready', 'generationConfigured': bool(chave),
                      'sources': manifesto['corpus']['total_fontes'], 'chunks': indice.contar(),
                      'baseVersion': manifesto['assinatura'], 'model': config['geracao']['modelo'],
                      'vectorStore': config['indice'].get('backend', 'chroma'),
                      'retrievalProfile': config.get('perfil', 'full'),
                      'retrievalMethod': config['busca']['metodo'], 'vectorSearchEnabled': not lexical,
+                     'defaultAnswerMode': 'multiagente' if multiagente.get('padrao') else 'convencional',
+                     'multiagentChunksPerSubquery': multiagente.get('por_subconsulta', 0),
                      'rerankerEnabled': bool(config['busca'].get('reranker', {}).get('ativo')),
                      'retrievalSignature': hash_json(config['busca'])}
         self.base_lexical = carregar_base_lexical(indice, manifesto, config) if lexical else None

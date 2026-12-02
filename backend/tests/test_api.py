@@ -1,14 +1,20 @@
 """API com serviço falso, sem E5, sem índice real e sem chamadas externas."""
+from threading import BoundedSemaphore
+from types import SimpleNamespace
+
 from fastapi.testclient import TestClient
 from rag.api import create_app
-from rag.consulta.geracao import FalhaGeracao
+from rag.config import carregar_config
+from rag.consulta.geracao import FalhaGeracao, SaidaGerador
+from rag.consulta.multiagente import OrquestradorMultiagente, Parecer, Plano
 from rag.acesso import Acesso
 import pytest
 
 
 class ServicoExemplo:
+    config = {}
     info = {'status': 'ready', 'generationConfigured': True, 'sources': 1, 'chunks': 1, 'model': 'exemplo'}
-    def perguntar(self, texto, place_id=None):
+    def perguntar(self, texto, place_id=None, previous_request_id=None, *, max_trechos=None):
         return {'status': 'insufficient', 'message': 'Base de exemplo sem essa resposta.', 'sources': [], 'retrieved': []}
     def close(self):
         pass
@@ -43,7 +49,7 @@ def test_inicializacao_falha_expoe_indisponibilidade_sem_excecao_bruta():
 
 def test_quota_e_preservada_no_http_para_interface():
     class Ocupado(ServicoExemplo):
-        def perguntar(self, *args):
+        def perguntar(self, *args, **kwargs):
             raise FalhaGeracao('Aguarde a consulta anterior.', 429)
     with TestClient(create_app(Ocupado), base_url='http://localhost:8001') as client:
         assert client.post('/api/v1/chat', json={'text': 'Pergunta'}).status_code == 429
@@ -91,6 +97,48 @@ def test_contrato_comum_preserva_fontes_versao_e_limite_sem_mudar_chat():
         r = client.post('/perguntar', json={'pergunta': 'Há cabines?', 'max_trechos': 20}, headers=headers)
         assert r.json()['max_trechos_aplicado'] == 5
         assert client.post('/perguntar', json={'pergunta': 'Onde?', 'contexto': {'campus': 'darcy'}}, headers=headers).status_code == 422
+
+
+def test_padrao_multiagente_reune_tres_por_subconsulta_e_respeita_o_limite_do_coleta(monkeypatch, tmp_path):
+    servico = ServicoExemplo()
+    servico.config = carregar_config()
+    servico.config['caminhos']['execucoes'] = str(tmp_path)
+    servico.info = {**servico.info, 'baseVersion': 'base', 'retrievalMethod': 'hibrida_rrf', 'rerankerEnabled': True}
+    servico.gerador = SimpleNamespace(chave='falsa')
+    servico.vaga = BoundedSemaphore(1)
+    servico.entidades = []
+
+    def buscar(_, query):
+        trechos = [{'chunk_id': f'{query}-{i}', 'source_id': f'{query}-{i}', 'titulo': 'Biblioteca',
+                    'texto': 'Há cabines individuais.', 'url': 'https://exemplo.invalid',
+                    'secoes': ['Estudo'], 'versao': '1', 'data_revisao': '2026-11-11', 'validade': 'desconhecida'}
+                   for i in range(5)]
+        return {'assinatura_indice': 'base', 'trechos': trechos}
+
+    def gemini(_, agente, _prompt, _modelo, dados, _timeout):
+        if agente == 'pesquisador':
+            return Plano(subconsultas=['cabines', 'biblioteca']), {}
+        if agente == 'redator':
+            return SaidaGerador.model_validate({'status': 'answered', 'message': '', 'claims': [
+                {'text': 'Há cabines individuais.', 'chunk_ids': [dados['evidencias'][0]['chunk_id']]}]}), {}
+        return Parecer(decisao='aprovar', feedback=''), {}
+
+    monkeypatch.setattr(OrquestradorMultiagente, '_buscar', buscar)
+    monkeypatch.setattr(OrquestradorMultiagente, '_gemini', gemini)
+    acesso = Acesso(True, 't' * 40)
+    with TestClient(create_app(lambda: servico, acesso=acesso, grade=lambda *_: None), base_url='https://localhost') as client:
+        chat = client.post('/api/v1/chat', json={'text': 'Há cabines?'}).json()
+        assert chat['multiagent'] and chat['status'] == 'answered' and len(chat['retrieved']) == 6
+        assert {'trace', 'drafts', 'searches'}.isdisjoint(chat)
+        integrado = client.post('/perguntar', json={'pergunta': 'Há cabines?', 'max_trechos': 2},
+                               headers={'Authorization': f'Bearer {acesso.token}'})
+        assert integrado.status_code == 200
+        dados = integrado.json()
+        assert dados['status'] == 'answered' and dados['max_trechos_aplicado'] == len(dados['trechos']) == 2
+        assert dados['fontes'][0]['chunk_id'] in {t['chunk_id'] for t in dados['trechos']}
+        assert dados['retrieval_method'] == 'hibrida_rrf' and dados['reranker_enabled'] is True
+        comparacao = client.post('/api/v1/comparison/rag', json={'text': 'Há cabines?'}).json()
+        assert comparacao['response']['message'] == 'Base de exemplo sem essa resposta.'
 
 
 def test_falha_remota_tem_status_diferente_de_ausencia_e_sem_vazar_erro():
