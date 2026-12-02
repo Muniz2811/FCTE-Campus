@@ -26,6 +26,15 @@ def carregar_config(caminho: Path | str | None = None) -> dict:
             raise ValueError('O perfil light exige RAG_INDEX_BACKEND=supabase')
         config['busca']['metodo'] = 'bm25'
         config['busca']['reranker']['ativo'] = False
+    # Modo padrão das respostas. O multiagente faz 3-4 chamadas ao Gemini por pergunta (mais
+    # sujeito à sobrecarga do Google) e só foi avaliado no perfil full: no light (Render), o padrão
+    # é o convencional. RAG_MULTIAGENTE=true/false força a escolha em qualquer perfil.
+    multi = config.setdefault('multiagente', {})
+    forcado = (ambiente.get('RAG_MULTIAGENTE') or '').strip().lower()
+    if forcado in ('1', 'true', 'sim'):
+        multi['padrao'] = True
+    elif forcado in ('0', 'false', 'nao', 'não') or config['perfil'] == 'light':
+        multi['padrao'] = False
     return config
 
 

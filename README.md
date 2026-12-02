@@ -58,8 +58,9 @@ nativo `arm64` (sem Rosetta).
 
 ## Interface
 
-- **Conversa:** resposta, fontes e trechos recuperados, pelo **RAG multiagente** (modo padrão,
-  `multiagente.padrao` em `backend/config/rag.yaml`). Complementos usam `previousRequestId`.
+- **Conversa:** resposta, fontes e trechos recuperados. Modo padrão: **multiagente** no perfil
+  `full` (local e Mac + ngrok) e **convencional** no `light` (Render), que faz uma só chamada ao
+  Gemini por pergunta. `RAG_MULTIAGENTE=true/false` força a escolha. Complementos usam `previousRequestId`.
 - **Métricas do RAG:** resultados históricos preservados em `backend/avaliacao/resultados/`; não chama o Gemini.
 - **Comparar ao vivo:** a mesma pergunta para Gemini sem documentos, RAG convencional e RAG multiagente
   (Pesquisador → Redator → Revisor), com tempos, tokens e linha do tempo dos agentes (3 a 7 chamadas Gemini).
