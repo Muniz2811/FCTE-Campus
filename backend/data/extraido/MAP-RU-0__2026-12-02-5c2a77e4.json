@@ -1,0 +1,135 @@
+{
+  "source_id": "MAP-RU-0",
+  "versao": "2026-12-02-5c2a77e4",
+  "sha256_original": "5c2a77e4ff85f0021a63ecbd95b57563eb2f74a9a185418bc5e4afe6cbf3f931",
+  "url": "https://github.com/Muniz2811/FCTE-Campus/blob/main/backend/data/imports/mapas/MAP-RU-0.json",
+  "estrategia_chunking": "por_secao",
+  "secoes": [
+    {
+      "caminho": [
+        "Mapa interno — RU, Térreo",
+        "Sanitário Feminino"
+      ],
+      "paragrafos": [
+        "Sanitário Feminino (identificador no mapa: T-007) é banheiro (sanitário / WC) no térreo do prédio RU (Restaurante Universitário), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Masculino, Refeitório, Balcão de distribuição (self-service). Área aproximada: 16 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — RU, Térreo",
+        "Sanitário Masculino"
+      ],
+      "paragrafos": [
+        "Sanitário Masculino (identificador no mapa: T-008) é banheiro (sanitário / WC) no térreo do prédio RU (Restaurante Universitário), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Feminino, Refeitório, Balcão de distribuição (self-service). Área aproximada: 16 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — RU, Térreo",
+        "Vestiário Feminino (funcionários)"
+      ],
+      "paragrafos": [
+        "Vestiário Feminino (funcionários) (identificador no mapa: T-018) é banheiro (sanitário / WC) no térreo do prédio RU (Restaurante Universitário), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Vestiário Masculino (funcionários), Cozinha, Área coberta de serviço. Área aproximada: 14 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — RU, Térreo",
+        "Vestiário Masculino (funcionários)"
+      ],
+      "paragrafos": [
+        "Vestiário Masculino (funcionários) (identificador no mapa: T-019) é banheiro (sanitário / WC) no térreo do prédio RU (Restaurante Universitário), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Vestiário Feminino (funcionários), Área coberta de serviço, Devolução e lavagem de bandejas. Área aproximada: 27 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — RU, Térreo",
+        "Refeitório"
+      ],
+      "paragrafos": [
+        "Refeitório (identificador no mapa: T-005) é área de convivência no térreo do prédio RU (Restaurante Universitário), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Feminino, Sanitário Masculino, Devolução e lavagem de bandejas. Área aproximada: 341 m². Observação do mapa: Salão sob a nave alta com faixa de janelas (fotos aéreas); área e lugares estimados. Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — RU, Térreo",
+        "Administração e nutrição"
+      ],
+      "paragrafos": [
+        "Administração e nutrição (identificador no mapa: T-013) é sala no térreo do prédio RU (Restaurante Universitário), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Câmaras frias, Depósito de gêneros, Balcão de distribuição (self-service). Área aproximada: 12 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — RU, Térreo",
+        "Balcão de distribuição (self-service)"
+      ],
+      "paragrafos": [
+        "Balcão de distribuição (self-service) (identificador no mapa: T-004) é área de serviço no térreo do prédio RU (Restaurante Universitário), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Cozinha, Administração e nutrição, Devolução e lavagem de bandejas. Área aproximada: 31 m². Observação do mapa: Aberto para a área de distribuição (self-service); a porta de trás dá na cozinha. Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — RU, Térreo",
+        "Devolução e lavagem de bandejas"
+      ],
+      "paragrafos": [
+        "Devolução e lavagem de bandejas (identificador no mapa: T-009) é área de serviço no térreo do prédio RU (Restaurante Universitário), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Vestiário Feminino (funcionários), Vestiário Masculino (funcionários), Balcão de distribuição (self-service). Área aproximada: 19 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — RU, Térreo",
+        "Recepção de mercadorias"
+      ],
+      "paragrafos": [
+        "Recepção de mercadorias (identificador no mapa: T-010) é área de serviço no térreo do prédio RU (Restaurante Universitário), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Depósito de gêneros, Câmaras frias, Pré-preparo. Área aproximada: 18 m². Observação do mapa: Doca voltada à rua de serviço a oeste (inferido). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — RU, Térreo",
+        "Depósito de gêneros"
+      ],
+      "paragrafos": [
+        "Depósito de gêneros (identificador no mapa: T-011) é área de serviço no térreo do prédio RU (Restaurante Universitário), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Recepção de mercadorias, Câmaras frias, Administração e nutrição. Área aproximada: 16 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — RU, Térreo",
+        "Câmaras frias"
+      ],
+      "paragrafos": [
+        "Câmaras frias (identificador no mapa: T-012) é área de serviço no térreo do prédio RU (Restaurante Universitário), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Administração e nutrição, Depósito de gêneros, Recepção de mercadorias. Área aproximada: 18 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — RU, Térreo",
+        "Pré-preparo"
+      ],
+      "paragrafos": [
+        "Pré-preparo (identificador no mapa: T-016) é área de serviço no térreo do prédio RU (Restaurante Universitário), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Cozinha, Área coberta de serviço, Recepção de mercadorias. Área aproximada: 38 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — RU, Térreo",
+        "Cozinha"
+      ],
+      "paragrafos": [
+        "Cozinha (identificador no mapa: T-017) é área de serviço no térreo do prédio RU (Restaurante Universitário), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Pré-preparo, Vestiário Feminino (funcionários), Balcão de distribuição (self-service). Área aproximada: 59 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — RU, Térreo",
+        "Área coberta de serviço"
+      ],
+      "paragrafos": [
+        "Área coberta de serviço (identificador no mapa: T-020) é área de serviço no térreo do prédio RU (Restaurante Universitário), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Vestiário Feminino (funcionários), Vestiário Masculino (funcionários), Pré-preparo. Área aproximada: 60 m². Observação do mapa: Canto coberto pelo telhado no satélite (o contorno antigo do OSM tinha um recorte aqui); uso não identificado. Aberta para o pátio de serviço a leste. Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    }
+  ]
+}

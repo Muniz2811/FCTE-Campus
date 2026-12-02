@@ -1,0 +1,135 @@
+{
+  "source_id": "MAP-LDTEA-1",
+  "versao": "2026-12-02-bf38de9a",
+  "sha256_original": "bf38de9a155fbe61b917fd58c1e2d07a968fbb11a40ac74065905b1d764ecee2",
+  "url": "https://github.com/Muniz2811/FCTE-Campus/blob/main/backend/data/imports/mapas/MAP-LDTEA-1.json",
+  "estrategia_chunking": "por_secao",
+  "secoes": [
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 1º andar",
+        "Sanitário Feminino"
+      ],
+      "paragrafos": [
+        "Sanitário Feminino (identificador no mapa: 1-SF) é banheiro (sanitário / WC) no 1º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Masculino, Lab. de Pesquisa em Recursos Renováveis e Energéticos (LAPRREn), Escada principal. Área aproximada: 23 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 1º andar",
+        "Sanitário Masculino"
+      ],
+      "paragrafos": [
+        "Sanitário Masculino (identificador no mapa: 1-SM) é banheiro (sanitário / WC) no 1º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Feminino, Escada principal, Elevador. Área aproximada: 23 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 1º andar",
+        "Elevador"
+      ],
+      "paragrafos": [
+        "Elevador (identificador no mapa: 1-003) é elevador / plataforma elevatória no 1º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Escada principal, Sanitário Masculino, Lab. de Tecnologia da Biomassa (LTBIO). Área aproximada: 5 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 1º andar",
+        "Escada principal"
+      ],
+      "paragrafos": [
+        "Escada principal (identificador no mapa: 1-001) é escada no 1º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Elevador, Sanitário Masculino, Sanitário Feminino. Área aproximada: 29 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 1º andar",
+        "Escada da torre (emergência)"
+      ],
+      "paragrafos": [
+        "Escada da torre (emergência) (identificador no mapa: 1-002) é escada no 1º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Tecnologia da Biomassa (LTBIO), Sala 205, Lab. de Sistemas de Energia Elétrica (LASEE) e LMPIE. Área aproximada: 24 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 1º andar",
+        "Lab. de Tecnologias Ambientais, Materiais e Energia (LATAME) e Programa BioGama"
+      ],
+      "paragrafos": [
+        "Lab. de Tecnologias Ambientais, Materiais e Energia (LATAME) e Programa BioGama (identificador no mapa: 202) é laboratório no 1º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala 201, Lab. de Pesquisa em Recursos Renováveis e Energéticos (LAPRREn), Lab. de Robótica e Sistemas de Controle (LARSIS), BioEngLab e MAGPIE. Área aproximada: 84 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 1º andar",
+        "Lab. de Pesquisa em Recursos Renováveis e Energéticos (LAPRREn)"
+      ],
+      "paragrafos": [
+        "Lab. de Pesquisa em Recursos Renováveis e Energéticos (LAPRREn) (identificador no mapa: 203) é laboratório no 1º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Feminino, Sanitário Masculino, Lab. de Tecnologias Ambientais, Materiais e Energia (LATAME) e Programa BioGama. Área aproximada: 84 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 1º andar",
+        "Lab. de Tecnologia da Biomassa (LTBIO)"
+      ],
+      "paragrafos": [
+        "Lab. de Tecnologia da Biomassa (LTBIO) (identificador no mapa: 204) é laboratório no 1º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Elevador, Escada principal, Lab. de Sistemas de Energia Elétrica (LASEE) e LMPIE. Área aproximada: 120 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 1º andar",
+        "Lab. de Sistemas de Energia Elétrica (LASEE) e LMPIE"
+      ],
+      "paragrafos": [
+        "Lab. de Sistemas de Energia Elétrica (LASEE) e LMPIE (identificador no mapa: 206) é laboratório no 1º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de reuniões, Sala 205, Elevador. Área aproximada: 91 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 1º andar",
+        "Lab. de Microeletrônica e Sistemas Embarcados (LabMicro)"
+      ],
+      "paragrafos": [
+        "Lab. de Microeletrônica e Sistemas Embarcados (LabMicro) (identificador no mapa: 207) é laboratório no 1º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de reuniões, Lab. de Pesquisa em Recursos Renováveis e Energéticos (LAPRREn), Lab. de Robótica e Sistemas de Controle (LARSIS), BioEngLab e MAGPIE. Área aproximada: 140 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 1º andar",
+        "Lab. de Robótica e Sistemas de Controle (LARSIS), BioEngLab e MAGPIE"
+      ],
+      "paragrafos": [
+        "Lab. de Robótica e Sistemas de Controle (LARSIS), BioEngLab e MAGPIE (identificador no mapa: 208) é laboratório no 1º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala 201, Lab. de Microeletrônica e Sistemas Embarcados (LabMicro), Lab. de Tecnologias Ambientais, Materiais e Energia (LATAME) e Programa BioGama. Área aproximada: 140 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 1º andar",
+        "Sala de reuniões"
+      ],
+      "paragrafos": [
+        "Sala de reuniões (identificador no mapa: 1-RE) é sala no 1º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Escada principal, Lab. de Sistemas de Energia Elétrica (LASEE) e LMPIE, Elevador. Área aproximada: 90 m². Observação do mapa: Sobre o hall de entrada; uso inferido. Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 1º andar",
+        "Sala 201"
+      ],
+      "paragrafos": [
+        "Sala 201 (identificador no mapa: 201) é sala no 1º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Tecnologias Ambientais, Materiais e Energia (LATAME) e Programa BioGama, Lab. de Robótica e Sistemas de Controle (LARSIS), BioEngLab e MAGPIE, Lab. de Pesquisa em Recursos Renováveis e Energéticos (LAPRREn). Área aproximada: 84 m². Observação do mapa: Uso da sala não encontrado na lista oficial de laboratórios (inferido). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 1º andar",
+        "Sala 205"
+      ],
+      "paragrafos": [
+        "Sala 205 (identificador no mapa: 205) é sala no 1º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Sistemas de Energia Elétrica (LASEE) e LMPIE, Escada da torre (emergência), Lab. de Tecnologia da Biomassa (LTBIO). Área aproximada: 91 m². Observação do mapa: Uso da sala não encontrado na lista oficial de laboratórios (inferido). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    }
+  ]
+}

@@ -85,8 +85,13 @@ class Inventario:
         return cls(ambientes, trechos)
 
     def no_mapa(self, codigo: str) -> list[Ambiente]:
+        """O comprovante cita a sala pelo nome ("S10"); o identificador interno do mapa só vale
+        sem nome igual (ex.: o contêiner com ID "S10" não pode competir com a sala S10 da UAC)."""
         chave = _chave(codigo)
-        return [a for a in self.ambientes if chave and chave in (_chave(a.nome), _chave(a.id))]
+        if not chave:
+            return []
+        por_nome = [a for a in self.ambientes if chave == _chave(a.nome)]
+        return por_nome or [a for a in self.ambientes if chave == _chave(a.id)]
 
     def predios_no_texto(self, codigo: str) -> list[tuple[str, VinculoBase]]:
         """Prédio citado na mesma frase que o código, quando a frase cita um só."""

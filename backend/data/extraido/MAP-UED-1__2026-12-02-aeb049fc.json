@@ -1,0 +1,720 @@
+{
+  "source_id": "MAP-UED-1",
+  "versao": "2026-12-02-aeb049fc",
+  "sha256_original": "aeb049fca7e56f2005eeb2fa879b5949c3d6c6680ead0e541fce36f04e5650b8",
+  "url": "https://github.com/Muniz2811/FCTE-Campus/blob/main/backend/data/imports/mapas/MAP-UED-1.json",
+  "estrategia_chunking": "por_secao",
+  "secoes": [
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sanitário 4 - Masculino"
+      ],
+      "paragrafos": [
+        "Sanitário 4 - Masculino (identificador no mapa: S-035) é banheiro (sanitário / WC) no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário 3 - Feminino, Reunião, Sala de Profs. Área aproximada: 27 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sanitário 3 - Feminino"
+      ],
+      "paragrafos": [
+        "Sanitário 3 - Feminino (identificador no mapa: S-038) é banheiro (sanitário / WC) no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário 4 - Masculino, Reunião, Sala de Profs. Área aproximada: 27 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Elevador"
+      ],
+      "paragrafos": [
+        "Elevador (identificador no mapa: S-037) é elevador / plataforma elevatória no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Escada Central, Reunião, Sala de Profs. Área aproximada: 2 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Escada Leste Norte"
+      ],
+      "paragrafos": [
+        "Escada Leste Norte (identificador no mapa: S-029) é escada no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Sala de Profs, Sala de Reuniões. Área aproximada: 13 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Escada Central"
+      ],
+      "paragrafos": [
+        "Escada Central (identificador no mapa: S-036) é escada no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Elevador, Reunião, Sala de Profs. Área aproximada: 20 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Escada Leste Sul"
+      ],
+      "paragrafos": [
+        "Escada Leste Sul (identificador no mapa: S-042) é escada no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Direção, Sala de Profs. Área aproximada: 14 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Lab. de Termociência e Energia - Módulo 2"
+      ],
+      "paragrafos": [
+        "Lab. de Termociência e Energia - Módulo 2 (identificador no mapa: S-082) é laboratório no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Sala de Profs, Escada Central. Área aproximada: 52 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Rampa"
+      ],
+      "paragrafos": [
+        "Rampa (identificador no mapa: S-028) é rampa no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Sala de Profs. Área aproximada: 115 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-001) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Rampa. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-002) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Rampa. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-003) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Rampa, Elevador. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-004) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Rampa, Elevador. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-005) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Elevador, Escada Central. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-006) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Elevador, Escada Central. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-007) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Elevador, Escada Central. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-008) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Elevador, Lab. de Termociência e Energia - Módulo 2. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-009) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Lab. de Termociência e Energia - Módulo 2, Elevador. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-010) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Lab. de Termociência e Energia - Módulo 2, Elevador. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-011) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Lab. de Termociência e Energia - Módulo 2, Elevador. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-012) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Lab. de Termociência e Energia - Módulo 2, Sanitário 4 - Masculino. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-013) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Sanitário 4 - Masculino, Escada Leste Norte. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-014) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Leste Norte, Sanitário 4 - Masculino. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-015) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Leste Norte, Sanitário 4 - Masculino. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-016) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Leste Norte, Sala de Reuniões. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-017) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Leste Norte, Sala de Reuniões. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-018) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Leste Norte, Sala de Reuniões. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-019) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Rampa. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-020) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Rampa, Elevador. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-021) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Rampa, Elevador. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-022) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Lab. de Termociência e Energia - Módulo 2, Elevador. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-023) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Lab. de Termociência e Energia - Módulo 2, Elevador. Área aproximada: 13 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-025) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Sanitário 4 - Masculino, Escada Leste Norte. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-026) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Escada Leste Norte, Sala de Reuniões. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-027) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Escada Leste Norte, Sala de Profs, Sala de Reuniões. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Reuniões"
+      ],
+      "paragrafos": [
+        "Sala de Reuniões (identificador no mapa: S-033) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Recepção, Escada Leste Norte, Reunião. Área aproximada: 30 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Recepção"
+      ],
+      "paragrafos": [
+        "Recepção (identificador no mapa: S-039) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Reuniões, Direção, Escada Leste Norte. Área aproximada: 14 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Direção"
+      ],
+      "paragrafos": [
+        "Direção (identificador no mapa: S-041) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Escada Leste Sul, Reunião, Recepção. Área aproximada: 12 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-043) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Rampa. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-044) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Rampa, Elevador. Área aproximada: 7 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-045) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Escada Central, Elevador. Área aproximada: 7 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-046) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Escada Central, Elevador. Área aproximada: 7 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-047) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Escada Central, Elevador. Área aproximada: 7 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-048) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Escada Central, Elevador. Área aproximada: 7 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-049) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Escada Central, Elevador. Área aproximada: 7 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-050) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Escada Central, Elevador. Área aproximada: 7 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-051) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Escada Central, Lab. de Termociência e Energia - Módulo 2. Área aproximada: 14 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-052) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Sanitário 3 - Feminino, Sanitário 4 - Masculino. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-053) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Sanitário 3 - Feminino, Escada Leste Sul. Área aproximada: 7 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-054) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Escada Leste Sul, Sanitário 3 - Feminino. Área aproximada: 7 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-055) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Escada Leste Sul, Direção. Área aproximada: 7 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-056) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Escada Leste Sul, Sala de Profs, Direção. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-057) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Rampa. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-058) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Rampa, Escada Central. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-059) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Central, Elevador. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-060) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Central, Elevador. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-061) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Central, Elevador. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-062) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Central, Elevador. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-063) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Central, Elevador. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-064) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Central, Elevador. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-065) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Central, Elevador. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-066) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Central, Elevador. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-067) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Central, Lab. de Termociência e Energia - Módulo 2. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-068) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Lab. de Termociência e Energia - Módulo 2, Sanitário 3 - Feminino. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-069) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Sanitário 3 - Feminino, Escada Leste Sul. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-070) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Leste Sul, Sanitário 3 - Feminino. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-071) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Leste Sul, Direção. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-072) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Leste Sul, Direção. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-073) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Leste Sul, Direção. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-074) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Rampa, Elevador. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-075) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Elevador, Escada Central. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-076) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Elevador, Escada Central. Área aproximada: 7 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-077) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Elevador, Escada Central. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-078) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Elevador, Escada Central. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-079) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Elevador, Lab. de Termociência e Energia - Módulo 2. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-080) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Sanitário 4 - Masculino, Sanitário 3 - Feminino. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-081) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Escada Leste Norte, Sanitário 4 - Masculino. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-086) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Escada Central, Elevador. Área aproximada: 7 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Reunião"
+      ],
+      "paragrafos": [
+        "Reunião (identificador no mapa: S-087) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Profs, Escada Central, Elevador. Área aproximada: 7 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Superior",
+        "Sala de Profs"
+      ],
+      "paragrafos": [
+        "Sala de Profs (identificador no mapa: S-088) é sala no piso superior do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Reunião, Escada Leste Sul, Direção. Área aproximada: 16 m²."
+      ]
+    }
+  ]
+}

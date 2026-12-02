@@ -1,0 +1,189 @@
+{
+  "source_id": "MAP-LDTEA-1",
+  "predio_id": "ldtea",
+  "predio": "LDTEA",
+  "titulo_predio": "",
+  "andar": {
+    "nivel": 1,
+    "nome": "1º andar",
+    "codigo": "1"
+  },
+  "planta_estimada": true,
+  "fonte_planta": "planta estimada (sem PDF): https://fcte.unb.br/homologa_laboratorios/ (FCTE, lista de laboratórios: prédio, andar e sala de cada laboratório; LDTEA com salas 101-111 no térreo, 202-208 no 1º andar e 304-313 no 2º andar); https://labnvh.unb.br/espaco-fisico/ (LabNVH: Prédio LDTEA, sala 109, térreo); https://noticias.unb.br/images/Noticias/2024/Documentos/GAMA.pdf (Semana Universitária 2024: LDTEA sala 304, sala 312, Lab LATAME); https://fcte.unb.br/wp-content/uploads/2024/07/227__Conselho_FGA.pdf (salas de aula e reuniões do LDTEA administradas pela pós-graduação); https://noticias.unb.br/images/Artigos/FGA_15_anos_de_historia_e_uma_imensido_no_porvir.pdf (LDTEA = UEP, prédio de laboratórios de pesquisa); config/exteriores/ldtea.json (âncora, contorno OSM way 850330735, torre de escada em x 55-60, portas de vidro na fachada leste em x 30-35 e 46-48,5, três pavimentos com ~13,6 m); Entradas indicadas pela equipe na vista superior do campus, 18/11/2026. Conexões retas perpendiculares às fachadas; preservar os patamares e jardins existentes.",
+  "origem": {
+    "caminho": "frontend/public/assets/data/ldtea.geojson",
+    "sha256": "54eda5b5668fb1c9b968c5c1944d168343153aeb20321c61e19e7f20ee6ad30e",
+    "commit_coleta": "b1b8d3d3db5a928b93669ededf08544364c7ba1c"
+  },
+  "limitacoes": "Planta ESTIMADA pela equipe, sem planta oficial: contorno e divisão interna vêm de fotos, satélite e OpenStreetMap; nomes e números de laboratórios seguem as fontes citadas na ficha. A posição interna de cada ambiente pode estar errada. Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota.",
+  "ambientes": [
+    {
+      "id": "1-SF",
+      "nome": "Sanitário Feminino",
+      "categoria": "banheiro",
+      "andar": 1,
+      "coordenadas": [
+        -48.0442994,
+        -15.9904815
+      ],
+      "area_m2": 23.2,
+      "observacao": null
+    },
+    {
+      "id": "1-SM",
+      "nome": "Sanitário Masculino",
+      "categoria": "banheiro",
+      "andar": 1,
+      "coordenadas": [
+        -48.0442989,
+        -15.990458
+      ],
+      "area_m2": 23.2,
+      "observacao": null
+    },
+    {
+      "id": "1-003",
+      "nome": "Elevador",
+      "categoria": "elevador",
+      "andar": 1,
+      "coordenadas": [
+        -48.0442641,
+        -15.990408
+      ],
+      "area_m2": 4.6,
+      "observacao": null
+    },
+    {
+      "id": "1-001",
+      "nome": "Escada principal",
+      "categoria": "escada",
+      "andar": 1,
+      "coordenadas": [
+        -48.044259,
+        -15.9904326
+      ],
+      "area_m2": 28.9,
+      "observacao": null
+    },
+    {
+      "id": "1-002",
+      "nome": "Escada da torre (emergência)",
+      "categoria": "escada",
+      "andar": 1,
+      "coordenadas": [
+        -48.0442889,
+        -15.9902149
+      ],
+      "area_m2": 23.5,
+      "observacao": null
+    },
+    {
+      "id": "202",
+      "nome": "Lab. de Tecnologias Ambientais, Materiais e Energia (LATAME) e Programa BioGama",
+      "categoria": "laboratorio",
+      "andar": 1,
+      "coordenadas": [
+        -48.0443023,
+        -15.9906153
+      ],
+      "area_m2": 83.8,
+      "observacao": null
+    },
+    {
+      "id": "203",
+      "nome": "Lab. de Pesquisa em Recursos Renováveis e Energéticos (LAPRREn)",
+      "categoria": "laboratorio",
+      "andar": 1,
+      "coordenadas": [
+        -48.0443005,
+        -15.9905339
+      ],
+      "area_m2": 83.8,
+      "observacao": null
+    },
+    {
+      "id": "204",
+      "nome": "Lab. de Tecnologia da Biomassa (LTBIO)",
+      "categoria": "laboratorio",
+      "andar": 1,
+      "coordenadas": [
+        -48.0442964,
+        -15.9903394
+      ],
+      "area_m2": 120.0,
+      "observacao": null
+    },
+    {
+      "id": "206",
+      "nome": "Lab. de Sistemas de Energia Elétrica (LASEE) e LMPIE",
+      "categoria": "laboratorio",
+      "andar": 1,
+      "coordenadas": [
+        -48.0441796,
+        -15.9903638
+      ],
+      "area_m2": 91.2,
+      "observacao": null
+    },
+    {
+      "id": "207",
+      "nome": "Lab. de Microeletrônica e Sistemas Embarcados (LabMicro)",
+      "categoria": "laboratorio",
+      "andar": 1,
+      "coordenadas": [
+        -48.0441836,
+        -15.9905499
+      ],
+      "area_m2": 140.3,
+      "observacao": null
+    },
+    {
+      "id": "208",
+      "nome": "Lab. de Robótica e Sistemas de Controle (LARSIS), BioEngLab e MAGPIE",
+      "categoria": "laboratorio",
+      "andar": 1,
+      "coordenadas": [
+        -48.0441863,
+        -15.9906764
+      ],
+      "area_m2": 140.3,
+      "observacao": null
+    },
+    {
+      "id": "1-RE",
+      "nome": "Sala de reuniões",
+      "categoria": "sala",
+      "andar": 1,
+      "coordenadas": [
+        -48.0441814,
+        -15.9904459
+      ],
+      "area_m2": 89.7,
+      "observacao": "Sobre o hall de entrada; uso inferido."
+    },
+    {
+      "id": "201",
+      "nome": "Sala 201",
+      "categoria": "sala",
+      "andar": 1,
+      "coordenadas": [
+        -48.044304,
+        -15.9906967
+      ],
+      "area_m2": 83.8,
+      "observacao": "Uso da sala não encontrado na lista oficial de laboratórios (inferido)."
+    },
+    {
+      "id": "205",
+      "nome": "Sala 205",
+      "categoria": "sala",
+      "andar": 1,
+      "coordenadas": [
+        -48.0441778,
+        -15.9902811
+      ],
+      "area_m2": 91.2,
+      "observacao": "Uso da sala não encontrado na lista oficial de laboratórios (inferido)."
+    }
+  ]
+}

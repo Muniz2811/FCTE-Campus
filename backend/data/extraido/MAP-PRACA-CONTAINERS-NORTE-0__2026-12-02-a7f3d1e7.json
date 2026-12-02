@@ -1,0 +1,153 @@
+{
+  "source_id": "MAP-PRACA-CONTAINERS-NORTE-0",
+  "versao": "2026-12-02-a7f3d1e7",
+  "sha256_original": "a7f3d1e773648c653d2f562948ba40d97e219c6f718bb440499a82f76bae9f10",
+  "url": "https://github.com/Muniz2811/FCTE-Campus/blob/main/backend/data/imports/mapas/MAP-PRACA-CONTAINERS-NORTE-0.json",
+  "estrategia_chunking": "por_secao",
+  "secoes": [
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Norte, Térreo",
+        "Container 01 - Lab. de Inteligência Artificial (AILAB)"
+      ],
+      "paragrafos": [
+        "Container 01 - Lab. de Inteligência Artificial (AILAB) (identificador no mapa: C01) é laboratório no térreo do prédio Praça dos Containers Norte, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container 02, Container 03 - Lab. de Ensaio de Motores (LEM), Container 04. Área aproximada: 26 m². Observação do mapa: Número do container na fachada inferido pela ordem (não confirmado no local). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Norte, Térreo",
+        "Container 03 - Lab. de Ensaio de Motores (LEM)"
+      ],
+      "paragrafos": [
+        "Container 03 - Lab. de Ensaio de Motores (LEM) (identificador no mapa: C03) é laboratório no térreo do prédio Praça dos Containers Norte, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container 04, Container 02, Container 05. Área aproximada: 26 m². Observação do mapa: Número do container na fachada inferido pela ordem (não confirmado no local). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Norte, Térreo",
+        "Container 07 - Chemical Propulsion Laboratory (CPL)"
+      ],
+      "paragrafos": [
+        "Container 07 - Chemical Propulsion Laboratory (CPL) (identificador no mapa: C07) é laboratório no térreo do prédio Praça dos Containers Norte, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container 08 - Lab. de Sistemas Hidráulicos e Pneumáticos, Container 06, Container 05. Área aproximada: 26 m². Observação do mapa: Número do container na fachada inferido pela ordem (não confirmado no local). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Norte, Térreo",
+        "Container 08 - Lab. de Sistemas Hidráulicos e Pneumáticos"
+      ],
+      "paragrafos": [
+        "Container 08 - Lab. de Sistemas Hidráulicos e Pneumáticos (identificador no mapa: C08) é laboratório no térreo do prédio Praça dos Containers Norte, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container 07 - Chemical Propulsion Laboratory (CPL), Container 06, Container 05. Área aproximada: 26 m². Observação do mapa: Número do container na fachada inferido pela ordem (não confirmado no local). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Norte, Térreo",
+        "Container 12 - Laboratório Livre"
+      ],
+      "paragrafos": [
+        "Container 12 - Laboratório Livre (identificador no mapa: C12) é laboratório no térreo do prédio Praça dos Containers Norte, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container 11, Container 13 - Lab. de Inteligência Artificial (AILAB), Container 10. Área aproximada: 26 m². Observação do mapa: Número do container na fachada inferido pela ordem (não confirmado no local). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Norte, Térreo",
+        "Container 13 - Lab. de Inteligência Artificial (AILAB)"
+      ],
+      "paragrafos": [
+        "Container 13 - Lab. de Inteligência Artificial (AILAB) (identificador no mapa: C13) é laboratório no térreo do prédio Praça dos Containers Norte, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container 14 - Lab. de Sistemas e Controle (SISCO), Container 12 - Laboratório Livre, Container 11. Área aproximada: 26 m². Observação do mapa: Número do container na fachada inferido pela ordem (não confirmado no local). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Norte, Térreo",
+        "Container 14 - Lab. de Sistemas e Controle (SISCO)"
+      ],
+      "paragrafos": [
+        "Container 14 - Lab. de Sistemas e Controle (SISCO) (identificador no mapa: C14) é laboratório no térreo do prédio Praça dos Containers Norte, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container 13 - Lab. de Inteligência Artificial (AILAB), Container 15 - Cocreation Lab (Polo Ipê Roxo), Container 16 - Information Technology Research and Application Center (ITRAC). Área aproximada: 26 m². Observação do mapa: Número do container na fachada inferido pela ordem (não confirmado no local). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Norte, Térreo",
+        "Container 16 - Information Technology Research and Application Center (ITRAC)"
+      ],
+      "paragrafos": [
+        "Container 16 - Information Technology Research and Application Center (ITRAC) (identificador no mapa: C16) é laboratório no térreo do prédio Praça dos Containers Norte, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container 15 - Cocreation Lab (Polo Ipê Roxo), Container 14 - Lab. de Sistemas e Controle (SISCO), Container 13 - Lab. de Inteligência Artificial (AILAB). Área aproximada: 26 m². Observação do mapa: Número do container na fachada inferido pela ordem (não confirmado no local). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Norte, Térreo",
+        "Container 02"
+      ],
+      "paragrafos": [
+        "Container 02 (identificador no mapa: C02) é sala no térreo do prédio Praça dos Containers Norte, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container 01 - Lab. de Inteligência Artificial (AILAB), Container 03 - Lab. de Ensaio de Motores (LEM), Container 04. Área aproximada: 26 m². Observação do mapa: Número do container na fachada inferido pela ordem (não confirmado no local). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Norte, Térreo",
+        "Container 04"
+      ],
+      "paragrafos": [
+        "Container 04 (identificador no mapa: C04) é sala no térreo do prédio Praça dos Containers Norte, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container 03 - Lab. de Ensaio de Motores (LEM), Container 05, Container 06. Área aproximada: 26 m². Observação do mapa: Número do container na fachada inferido pela ordem (não confirmado no local). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Norte, Térreo",
+        "Container 05"
+      ],
+      "paragrafos": [
+        "Container 05 (identificador no mapa: C05) é sala no térreo do prédio Praça dos Containers Norte, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container 04, Container 06, Container 03 - Lab. de Ensaio de Motores (LEM). Área aproximada: 26 m². Observação do mapa: Número do container na fachada inferido pela ordem (não confirmado no local). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Norte, Térreo",
+        "Container 06"
+      ],
+      "paragrafos": [
+        "Container 06 (identificador no mapa: C06) é sala no térreo do prédio Praça dos Containers Norte, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container 05, Container 07 - Chemical Propulsion Laboratory (CPL), Container 08 - Lab. de Sistemas Hidráulicos e Pneumáticos. Área aproximada: 26 m². Observação do mapa: Número do container na fachada inferido pela ordem (não confirmado no local). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Norte, Térreo",
+        "Container 09"
+      ],
+      "paragrafos": [
+        "Container 09 (identificador no mapa: C09) é sala no térreo do prédio Praça dos Containers Norte, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container 10, Container 11, Container 12 - Laboratório Livre. Área aproximada: 26 m². Observação do mapa: Número do container na fachada inferido pela ordem (não confirmado no local). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Norte, Térreo",
+        "Container 10"
+      ],
+      "paragrafos": [
+        "Container 10 (identificador no mapa: C10) é sala no térreo do prédio Praça dos Containers Norte, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container 09, Container 11, Container 12 - Laboratório Livre. Área aproximada: 26 m². Observação do mapa: Número do container na fachada inferido pela ordem (não confirmado no local). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Norte, Térreo",
+        "Container 11"
+      ],
+      "paragrafos": [
+        "Container 11 (identificador no mapa: C11) é sala no térreo do prédio Praça dos Containers Norte, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container 12 - Laboratório Livre, Container 10, Container 13 - Lab. de Inteligência Artificial (AILAB). Área aproximada: 26 m². Observação do mapa: Número do container na fachada inferido pela ordem (não confirmado no local). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Norte, Térreo",
+        "Container 15 - Cocreation Lab (Polo Ipê Roxo)"
+      ],
+      "paragrafos": [
+        "Container 15 - Cocreation Lab (Polo Ipê Roxo) (identificador no mapa: C15) é sala no térreo do prédio Praça dos Containers Norte, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container 16 - Information Technology Research and Application Center (ITRAC), Container 14 - Lab. de Sistemas e Controle (SISCO), Container 13 - Lab. de Inteligência Artificial (AILAB). Área aproximada: 26 m². Observação do mapa: Nome do OSM (way 1107122535) e programa Cocreation Lab DF, polo Ipê Roxo na FGA. Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    }
+  ]
+}

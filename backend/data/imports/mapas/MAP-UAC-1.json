@@ -8,10 +8,12 @@
     "nome": "Superior",
     "codigo": "S"
   },
+  "planta_estimada": false,
+  "fonte_planta": "assets/UAC.pdf",
   "origem": {
     "caminho": "frontend/public/assets/data/uac.geojson",
     "sha256": "4b67d66620a43b6891d3d1fb19ef5bc54e8e4c2054c93baf2adbe8362501784f",
-    "commit_coleta": "20f5aeb861fd4b36fba31c62490e7b2d79e1123f"
+    "commit_coleta": "b1b8d3d3db5a928b93669ededf08544364c7ba1c"
   },
   "limitacoes": "Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota.",
   "ambientes": [
@@ -23,7 +25,9 @@
       "coordenadas": [
         -48.0449245,
         -15.9889041
-      ]
+      ],
+      "area_m2": 20.9,
+      "observacao": null
     },
     {
       "id": "S-017",
@@ -33,7 +37,9 @@
       "coordenadas": [
         -48.0445284,
         -15.9893182
-      ]
+      ],
+      "area_m2": 21.0,
+      "observacao": null
     },
     {
       "id": "S-018",
@@ -43,7 +49,9 @@
       "coordenadas": [
         -48.0449482,
         -15.9889365
-      ]
+      ],
+      "area_m2": 21.0,
+      "observacao": null
     },
     {
       "id": "S-020",
@@ -53,7 +61,9 @@
       "coordenadas": [
         -48.0445626,
         -15.9893391
-      ]
+      ],
+      "area_m2": 21.0,
+      "observacao": null
     },
     {
       "id": "S-012",
@@ -63,7 +73,9 @@
       "coordenadas": [
         -48.0448434,
         -15.9888546
-      ]
+      ],
+      "area_m2": 3.0,
+      "observacao": null
     },
     {
       "id": "S-014",
@@ -73,7 +85,9 @@
       "coordenadas": [
         -48.0448534,
         -15.9888728
-      ]
+      ],
+      "area_m2": 22.6,
+      "observacao": null
     },
     {
       "id": "S-015",
@@ -83,7 +97,9 @@
       "coordenadas": [
         -48.044526,
         -15.9892753
-      ]
+      ],
+      "area_m2": 22.6,
+      "observacao": null
     },
     {
       "id": "S-029",
@@ -93,7 +109,9 @@
       "coordenadas": [
         -48.0446256,
         -15.9893859
-      ]
+      ],
+      "area_m2": 196.3,
+      "observacao": null
     },
     {
       "id": "S-031",
@@ -103,7 +121,9 @@
       "coordenadas": [
         -48.0449644,
         -15.9890742
-      ]
+      ],
+      "area_m2": 118.9,
+      "observacao": null
     },
     {
       "id": "S-001",
@@ -113,7 +133,9 @@
       "coordenadas": [
         -48.0445153,
         -15.9890239
-      ]
+      ],
+      "area_m2": 64.9,
+      "observacao": null
     },
     {
       "id": "S-002",
@@ -123,7 +145,9 @@
       "coordenadas": [
         -48.0444519,
         -15.98909
-      ]
+      ],
+      "area_m2": 64.9,
+      "observacao": null
     },
     {
       "id": "S-003",
@@ -133,7 +157,9 @@
       "coordenadas": [
         -48.0447704,
         -15.9887766
-      ]
+      ],
+      "area_m2": 130.8,
+      "observacao": null
     },
     {
       "id": "S-004",
@@ -143,7 +169,9 @@
       "coordenadas": [
         -48.0447064,
         -15.9888428
-      ]
+      ],
+      "area_m2": 128.6,
+      "observacao": null
     },
     {
       "id": "S-005",
@@ -153,7 +181,9 @@
       "coordenadas": [
         -48.044643,
         -15.988909
-      ]
+      ],
+      "area_m2": 128.6,
+      "observacao": null
     },
     {
       "id": "S-006",
@@ -163,7 +193,9 @@
       "coordenadas": [
         -48.0445796,
         -15.9889752
-      ]
+      ],
+      "area_m2": 128.6,
+      "observacao": null
     },
     {
       "id": "S-007",
@@ -173,7 +205,9 @@
       "coordenadas": [
         -48.0443893,
         -15.9891745
-      ]
+      ],
+      "area_m2": 130.8,
+      "observacao": null
     },
     {
       "id": "S-008",
@@ -183,7 +217,9 @@
       "coordenadas": [
         -48.0445622,
         -15.9890657
-      ]
+      ],
+      "area_m2": 48.8,
+      "observacao": null
     },
     {
       "id": "S-009",
@@ -193,7 +229,9 @@
       "coordenadas": [
         -48.0444852,
         -15.989146
-      ]
+      ],
+      "area_m2": 49.0,
+      "observacao": null
     },
     {
       "id": "S-022",
@@ -203,7 +241,9 @@
       "coordenadas": [
         -48.0449646,
         -15.9889518
-      ]
+      ],
+      "area_m2": 8.2,
+      "observacao": null
     },
     {
       "id": "S-028",
@@ -213,7 +253,9 @@
       "coordenadas": [
         -48.0450173,
         -15.9889604
-      ]
+      ],
+      "area_m2": 19.3,
+      "observacao": null
     },
     {
       "id": "S-033",
@@ -223,7 +265,9 @@
       "coordenadas": [
         -48.0447637,
         -15.9892675
-      ]
+      ],
+      "area_m2": 49.0,
+      "observacao": null
     },
     {
       "id": "S-037",
@@ -233,7 +277,9 @@
       "coordenadas": [
         -48.0448621,
         -15.9892106
-      ]
+      ],
+      "area_m2": 278.7,
+      "observacao": null
     },
     {
       "id": "S-019",
@@ -243,7 +289,9 @@
       "coordenadas": [
         -48.0449221,
         -15.9889307
-      ]
+      ],
+      "area_m2": 3.0,
+      "observacao": null
     },
     {
       "id": "S-024",
@@ -253,7 +301,9 @@
       "coordenadas": [
         -48.0445589,
         -15.9893104
-      ]
+      ],
+      "area_m2": 3.8,
+      "observacao": null
     },
     {
       "id": "S-025",
@@ -263,7 +313,9 @@
       "coordenadas": [
         -48.0445819,
         -15.9893471
-      ]
+      ],
+      "area_m2": 18.1,
+      "observacao": null
     },
     {
       "id": "S-027",
@@ -273,7 +325,9 @@
       "coordenadas": [
         -48.0448652,
         -15.9890931
-      ]
+      ],
+      "area_m2": 14.0,
+      "observacao": null
     },
     {
       "id": "S-032",
@@ -283,7 +337,9 @@
       "coordenadas": [
         -48.0449059,
         -15.989129
-      ]
+      ],
+      "area_m2": 7.8,
+      "observacao": null
     },
     {
       "id": "S-034",
@@ -293,7 +349,9 @@
       "coordenadas": [
         -48.0447406,
         -15.9892832
-      ]
+      ],
+      "area_m2": 18.7,
+      "observacao": null
     },
     {
       "id": "S-036",
@@ -303,7 +361,9 @@
       "coordenadas": [
         -48.0449321,
         -15.9891525
-      ]
+      ],
+      "area_m2": 7.7,
+      "observacao": null
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "source_id": "MAP-LAB-ANEXO-1-0",
+  "versao": "2026-12-02-8dd69d1a",
+  "sha256_original": "8dd69d1af26112bb93229006b7e229c61e66169de49d885e591774e8395ca649",
+  "url": "https://github.com/Muniz2811/FCTE-Campus/blob/main/backend/data/imports/mapas/MAP-LAB-ANEXO-1-0.json",
+  "estrategia_chunking": "por_secao",
+  "secoes": [
+    {
+      "caminho": [
+        "Mapa interno — Galpão de laboratório, Térreo",
+        "Laboratório (galpão)"
+      ],
+      "paragrafos": [
+        "Laboratório (galpão) (identificador no mapa: T-001) é laboratório no térreo do prédio Galpão de laboratório (Galpão de laboratório (entre a UAC e a UED)), no campus Gama da FCTE/UnB. Área aproximada: 265 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    }
+  ]
+}

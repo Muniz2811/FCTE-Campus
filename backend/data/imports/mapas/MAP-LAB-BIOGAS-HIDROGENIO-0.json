@@ -1,0 +1,33 @@
+{
+  "source_id": "MAP-LAB-BIOGAS-HIDROGENIO-0",
+  "predio_id": "lab-biogas-hidrogenio",
+  "predio": "Lab. de Biogás e Hidrogênio",
+  "titulo_predio": "Laboratório de Biogás e Hidrogênio (galpão ao lado do LDTEA)",
+  "andar": {
+    "nivel": 0,
+    "nome": "Térreo",
+    "codigo": "T"
+  },
+  "planta_estimada": true,
+  "fonte_planta": "planta estimada (sem PDF): https://fcte.unb.br/wp-content/uploads/2024/07/235__Conselho_FGA.pdf (ata da 235ª reunião do Conselho: \"três galpões situados na lateral esquerda ao prédio UEP - LDTEA\", onde funcionam os laboratórios de Biogás e Hidrogênio, Soldagem e Fundição; pedido de ampliação e de um galpão de 6 x 6 m para as equipes de competição); OpenStreetMap way 1107122543 (contorno do GDF, ref:GDF_CIU 199III5A0004, name=oficina); Satélite Google 2025/26 (forma do telhado e lado de acesso)",
+  "origem": {
+    "caminho": "frontend/public/assets/data/lab-biogas-hidrogenio.geojson",
+    "sha256": "01fdcdadfcc2a824f5b15e688c7415832539c1640fa5a3006b98936bd64c69bb",
+    "commit_coleta": "b1b8d3d3db5a928b93669ededf08544364c7ba1c"
+  },
+  "limitacoes": "Planta ESTIMADA pela equipe, sem planta oficial: contorno e divisão interna vêm de fotos, satélite e OpenStreetMap; nomes e números de laboratórios seguem as fontes citadas na ficha. A posição interna de cada ambiente pode estar errada. Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota.",
+  "ambientes": [
+    {
+      "id": "T-001",
+      "nome": "Laboratório de Biogás e Hidrogênio",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0441554,
+        -15.9908522
+      ],
+      "area_m2": 32.7,
+      "observacao": null
+    }
+  ]
+}

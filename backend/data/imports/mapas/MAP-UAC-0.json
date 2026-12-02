@@ -8,10 +8,12 @@
     "nome": "Térreo",
     "codigo": "T"
   },
+  "planta_estimada": false,
+  "fonte_planta": "assets/UAC.pdf",
   "origem": {
     "caminho": "frontend/public/assets/data/uac.geojson",
     "sha256": "4b67d66620a43b6891d3d1fb19ef5bc54e8e4c2054c93baf2adbe8362501784f",
-    "commit_coleta": "20f5aeb861fd4b36fba31c62490e7b2d79e1123f"
+    "commit_coleta": "b1b8d3d3db5a928b93669ededf08544364c7ba1c"
   },
   "limitacoes": "Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota.",
   "ambientes": [
@@ -23,7 +25,9 @@
       "coordenadas": [
         -48.0449256,
         -15.9889047
-      ]
+      ],
+      "area_m2": 20.7,
+      "observacao": null
     },
     {
       "id": "T-028",
@@ -33,7 +37,9 @@
       "coordenadas": [
         -48.0445283,
         -15.9893184
-      ]
+      ],
+      "area_m2": 21.0,
+      "observacao": null
     },
     {
       "id": "T-029",
@@ -43,7 +49,9 @@
       "coordenadas": [
         -48.0449545,
         -15.9889303
-      ]
+      ],
+      "area_m2": 21.0,
+      "observacao": null
     },
     {
       "id": "T-034",
@@ -53,7 +61,9 @@
       "coordenadas": [
         -48.0445558,
         -15.9893462
-      ]
+      ],
+      "area_m2": 21.0,
+      "observacao": null
     },
     {
       "id": "T-051",
@@ -63,7 +73,9 @@
       "coordenadas": [
         -48.0450907,
         -15.9890299
-      ]
+      ],
+      "area_m2": 19.9,
+      "observacao": null
     },
     {
       "id": "T-014",
@@ -73,7 +85,9 @@
       "coordenadas": [
         -48.0448438,
         -15.9888551
-      ]
+      ],
+      "area_m2": 2.9,
+      "observacao": null
     },
     {
       "id": "T-019",
@@ -83,7 +97,9 @@
       "coordenadas": [
         -48.0448823,
         -15.988873
-      ]
+      ],
+      "area_m2": 22.6,
+      "observacao": null
     },
     {
       "id": "T-022",
@@ -93,7 +109,9 @@
       "coordenadas": [
         -48.0444972,
         -15.989275
-      ]
+      ],
+      "area_m2": 22.6,
+      "observacao": null
     },
     {
       "id": "T-039",
@@ -103,7 +121,9 @@
       "coordenadas": [
         -48.0445819,
         -15.9893471
-      ]
+      ],
+      "area_m2": 18.1,
+      "observacao": null
     },
     {
       "id": "T-043",
@@ -113,7 +133,9 @@
       "coordenadas": [
         -48.0446255,
         -15.989386
-      ]
+      ],
+      "area_m2": 196.3,
+      "observacao": null
     },
     {
       "id": "T-041",
@@ -123,7 +145,9 @@
       "coordenadas": [
         -48.0449349,
         -15.9890172
-      ]
+      ],
+      "area_m2": 118.9,
+      "observacao": null
     },
     {
       "id": "T-001",
@@ -133,7 +157,9 @@
       "coordenadas": [
         -48.0446382,
         -15.9888915
-      ]
+      ],
+      "area_m2": 70.6,
+      "observacao": null
     },
     {
       "id": "T-002",
@@ -143,7 +169,9 @@
       "coordenadas": [
         -48.0445747,
         -15.9889578
-      ]
+      ],
+      "area_m2": 70.6,
+      "observacao": null
     },
     {
       "id": "T-003",
@@ -153,7 +181,9 @@
       "coordenadas": [
         -48.0445151,
         -15.9890239
-      ]
+      ],
+      "area_m2": 64.9,
+      "observacao": null
     },
     {
       "id": "T-004",
@@ -163,7 +193,9 @@
       "coordenadas": [
         -48.0444518,
         -15.9890902
-      ]
+      ],
+      "area_m2": 64.9,
+      "observacao": null
     },
     {
       "id": "T-005",
@@ -173,7 +205,9 @@
       "coordenadas": [
         -48.0447666,
         -15.9887783
-      ]
+      ],
+      "area_m2": 283.2,
+      "observacao": null
     },
     {
       "id": "T-006",
@@ -183,7 +217,9 @@
       "coordenadas": [
         -48.0443891,
         -15.9891746
-      ]
+      ],
+      "area_m2": 130.7,
+      "observacao": null
     },
     {
       "id": "T-007",
@@ -193,7 +229,9 @@
       "coordenadas": [
         -48.0446889,
         -15.9889334
-      ]
+      ],
+      "area_m2": 48.8,
+      "observacao": null
     },
     {
       "id": "T-008",
@@ -203,7 +241,9 @@
       "coordenadas": [
         -48.044612,
         -15.9890138
-      ]
+      ],
+      "area_m2": 49.0,
+      "observacao": null
     },
     {
       "id": "T-009",
@@ -213,7 +253,9 @@
       "coordenadas": [
         -48.0445621,
         -15.9890658
-      ]
+      ],
+      "area_m2": 48.8,
+      "observacao": null
     },
     {
       "id": "T-010",
@@ -223,7 +265,9 @@
       "coordenadas": [
         -48.0444851,
         -15.9891462
-      ]
+      ],
+      "area_m2": 49.0,
+      "observacao": null
     },
     {
       "id": "T-040",
@@ -233,7 +277,9 @@
       "coordenadas": [
         -48.0449868,
         -15.988955
-      ]
+      ],
+      "area_m2": 50.5,
+      "observacao": null
     },
     {
       "id": "T-047",
@@ -243,7 +289,9 @@
       "coordenadas": [
         -48.0447978,
         -15.9892329
-      ]
+      ],
+      "area_m2": 86.2,
+      "observacao": null
     },
     {
       "id": "T-048",
@@ -253,7 +301,9 @@
       "coordenadas": [
         -48.0447637,
         -15.9892675
-      ]
+      ],
+      "area_m2": 48.8,
+      "observacao": null
     },
     {
       "id": "T-050",
@@ -263,7 +313,9 @@
       "coordenadas": [
         -48.0450766,
         -15.9890063
-      ]
+      ],
+      "area_m2": 6.4,
+      "observacao": null
     },
     {
       "id": "T-024",
@@ -273,7 +325,9 @@
       "coordenadas": [
         -48.0449173,
         -15.9889249
-      ]
+      ],
+      "area_m2": 3.7,
+      "observacao": null
     },
     {
       "id": "T-033",
@@ -283,7 +337,9 @@
       "coordenadas": [
         -48.0445584,
         -15.9893099
-      ]
+      ],
+      "area_m2": 3.9,
+      "observacao": null
     },
     {
       "id": "T-037",
@@ -293,7 +349,9 @@
       "coordenadas": [
         -48.0446925,
         -15.9892338
-      ]
+      ],
+      "area_m2": 15.7,
+      "observacao": "Identificação confirmada pelo usuário nas fotos. Contorno circular conforme a planta. Altura visual estimada em 16 m; não há medida de altura confirmada."
     },
     {
       "id": "T-049",
@@ -303,7 +361,9 @@
       "coordenadas": [
         -48.0447406,
         -15.9892832
-      ]
+      ],
+      "area_m2": 18.7,
+      "observacao": null
     },
     {
       "id": "T-054",
@@ -313,7 +373,9 @@
       "coordenadas": [
         -48.0451281,
         -15.989053
-      ]
+      ],
+      "area_m2": 6.8,
+      "observacao": null
     },
     {
       "id": "T-056",
@@ -323,7 +385,9 @@
       "coordenadas": [
         -48.0448429,
         -15.9893351
-      ]
+      ],
+      "area_m2": 32.0,
+      "observacao": null
     }
   ]
 }

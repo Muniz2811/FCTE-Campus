@@ -20,7 +20,7 @@ npm run dev:rag
 
 O primeiro comando prepara o reranker uma vez e exige internet. E5 e reranker executam na CPU; apenas a geração Gemini usa API. Em ambiente novo, siga o preparo de `backend/.venv`, `backend/.env` e do índice no README da raiz. Os comandos Python abaixo são executados dentro de `backend/`.
 
-Em outro terminal, na raiz do repositório: `npm.cmd run dev`. Abra http://127.0.0.1:5173. A API permanece na porta 8001 e mantém `POST /api/v1/chat` e `GET /api/v1/health`. O proxy do Vite usa `/api/v1`. Nenhuma chave vai ao navegador. O projeto agora contém somente o chat, sem mapa/PWA. O Dockerfile da raiz reúne frontend, modelos e índice num único serviço; veja as instruções de deploy no README da raiz.
+Em outro terminal, na raiz do repositório: `npm.cmd run dev`. Abra http://127.0.0.1:5173. A API permanece na porta 8001 e mantém `POST /api/v1/chat` e `GET /api/v1/health`. O proxy do Vite usa `/api/v1`. Nenhuma chave vai ao navegador. Deploy (Render, Mac + ngrok, Docker) no README da raiz.
 
 ## Organização das pastas
 
@@ -28,8 +28,10 @@ Em outro terminal, na raiz do repositório: `npm.cmd run dev`. Abra http://127.0
 |---|---|
 | `rag/` | Código Python executado pela aplicação. Substitui a camada dupla `src/unb_gama_rag`. |
 | `rag/ingestao/` | Aquisição HTML/PDF, extração, catálogo, normalização de entidades, contagem de tokens e chunking. |
-| `rag/consulta/` | Busca E5 + BM25/RRF, reranker, contexto de conversa, geração Gemini e serviço que coordena o chat. |
-| `rag/armazenamento/` | Embeddings E5, cliente Chroma, indexação e manifesto de integridade. |
+| `rag/consulta/` | Busca E5 + BM25/RRF, reranker, grafo de conhecimento, contexto de conversa, geração Gemini, multiagente e serviço que coordena o chat. |
+| `rag/armazenamento/` | Embeddings E5, Chroma, Supabase, indexação e manifesto de integridade. |
+| `rag/telemetria.py` | Traces OpenTelemetry/MLflow; no-op sem servidor. |
+| `rag/grade*.py` | Leitura da grade do SIGAA (OCR local + Gemini). |
 | `rag/api.py` | Contrato HTTP do chat, validação, tratamento de erros e frontend compilado em produção. |
 | `rag/config.py` | Leitura da configuração e resolução de caminhos pela raiz do projeto. |
 | `config/` | Parâmetros de ingestão, busca, modelos e entidades do campus. |
@@ -83,13 +85,17 @@ Para comparar os três modos, use `scripts/comparar_tres_modos.py --conjunto con
 
 `01_adquirir.py` baixa fontes; `02_extrair.py` prepara o texto. Não é necessário reexecutar ingestão ao iniciar a API. Chunks: alvo 300 tokens, sobreposição até 40 apenas em subdivisões longas. E5: 384 dimensões, prefixos passage/query e normalização L2.
 
-A base possui 46 fontes aprovadas, 41 fontes indexadas e 214 chunks. As quatro fichas de mapeamento acrescentam 40 chunks aos 174 anteriores. Cinco exclusões estão documentadas no catálogo: quatro downloads indisponíveis e o mapa CEPLAN histórico de 2015. O edital DOC-042 é histórico e não participa das consultas atuais. RU, disciplinas, ocupação ao vivo e cálculo de trajetos de ônibus estão fora do módulo.
+A base possui 62 fontes aprovadas, 57 fontes indexadas e 453 chunks: 174 de documentos e 279 de ambientes do mapa (um chunk por ambiente). Cinco exclusões estão documentadas no catálogo: quatro downloads indisponíveis e o mapa CEPLAN histórico de 2015. O edital DOC-042 é histórico e não participa das consultas atuais. RU, disciplinas, ocupação ao vivo e cálculo de trajetos de ônibus estão fora do módulo.
 
 ## Alimentar o RAG com os mapas da coleta
 
-`scripts/importar_mapas.py` importa os ambientes nomeados da UAC e da UED. Não modifica os mapas nem importa objetos puramente visuais (paredes, telhados, jardins, degraus e salas sem nome). A edição no SQLite local da coleta prevalece sobre o GeoJSON inicial. Edições feitas somente no servidor precisam ser exportadas antes; não há sincronização automática com o Render.
+`scripts/importar_mapas.py` importa os ambientes nomeados de todos os prédios com planta no coleta (`config/plantas/predios.json`): UAC, UED, LDTEA, RU, quadra, praças dos containers, galpões de laboratório e subestação. Não modifica os mapas nem importa objetos puramente visuais (paredes, telhados, jardins, degraus e salas sem nome). A edição no SQLite local da coleta prevalece sobre o GeoJSON inicial. Edições feitas somente no servidor precisam ser exportadas antes; não há sincronização automática com o Render.
 
-O snapshot está em `data/imports/mapas/`: uma fonte por prédio/andar, com 177 ambientes e 14 banheiros. Cada ficha preserva IDs, nomes, andar, pontos aproximados, hash do mapa e commit da coleta. A aprovação refere-se ao uso do inventário existente autorizado por Pedro; não afirma uma nova vistoria em campo. Banheiro, sanitário e WC aparecem no texto para busca lexical. Referências próximas são calculadas entre pontos no mesmo piso, até 25 m no desenho; não são distâncias de caminhada nem rotas acessíveis confirmadas. Plantas com posições explicitamente inferidas, como a do LDTEA, não entram nessa importação.
+O snapshot está em `data/imports/mapas/`: uma fonte por prédio/andar (20 fontes), com 279 ambientes e 24 banheiros. Cada ficha preserva IDs, nomes, andar, pontos aproximados, área, hash do mapa e commit da coleta. A aprovação refere-se ao uso do inventário existente autorizado por Pedro; não afirma uma nova vistoria em campo.
+
+Cada ambiente vira **um chunk** com texto autossuficiente: nome, tipo, andar, prédio, até três ambientes próximos no desenho (até 25 m no mesmo piso; não são distâncias de caminhada nem rotas acessíveis) e área. Assim "onde fica a I10?" encontra a sala pelo nome, nos modos convencional e multiagente. Só UAC e UED têm planta oficial; os demais prédios são **plantas estimadas** no coleta (fotos, satélite, OpenStreetMap e a lista de laboratórios da FCTE). Eles entram com `planta_estimada: true` na ficha, limitações próprias no catálogo e um aviso no texto de cada ambiente, por decisão de Pedro (2026-12-02). Do RU entra só o espaço físico; cardápio e funcionamento são do RUmo.
+
+Medição antes/depois em `avaliacao/resultados/localizacao-*`: 12 perguntas de localização, a sala certa chegou aos trechos em 5/12 antes e 12/12 depois; respostas citando o mapa passaram de 5/12 (convencional) e 4/12 (multiagente) para 12/12 nos dois.
 
 Para atualizar, na **raiz do FCTE-Campus**, com o repositório da coleta ao lado:
 
@@ -184,7 +190,7 @@ As avaliações anteriores são fotografias das configurações de cada rodada. 
 
 Referências: [retrieve and rerank](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html) e [modelo multilíngue](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1).
 
-## Resultado desta alteração
+### Diagnóstico do reranker (rodada histórica)
 
 O diagnóstico nas mesmas quinze perguntas preservou evidência em **12/12 respondíveis** e reduziu os trechos enviados de **75 para 58**. Foram relevantes **16/58 (27,59%)**, contra 17/75 (22,67%) na rodada anterior. A precisão melhorou proporcionalmente, mas o número absoluto de evidências relevantes caiu em um trecho; a meta de 40% ainda não foi atingida. Não é avaliação independente porque essas perguntas participaram do ajuste.
 

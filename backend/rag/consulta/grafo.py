@@ -107,21 +107,6 @@ class GrafoCampus:
             propostos.pop(cid, None)
         return list(propostos.items())[:limite]
 
-    def localizar(self, texto: str) -> list[dict]:
-        """Caminho ambiente -> andar -> prédio, com a fonte de cada passo."""
-        caminhos = []
-        for amb in self.ambientes_em(texto):
-            passos = [{'no': self.nos[amb]['nome'], 'codigo': self.nos[amb]['codigo']}]
-            atual = amb
-            while True:
-                proxima = next((l for l in self.saidas.get(atual, []) if l.tipo in ('FICA_EM', 'PARTE_DE')), None)
-                if proxima is None:
-                    break
-                passos.append({'ligacao': proxima.tipo, 'no': self.nos[proxima.destino].get('nome'), 'fonte': proxima.fonte})
-                atual = proxima.destino
-            caminhos.append({'ambiente': amb, 'caminho': passos})
-        return caminhos
-
     def resumo(self) -> dict:
         por_tipo: dict[str, int] = {}
         for ligs in self.saidas.values():

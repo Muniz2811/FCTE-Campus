@@ -1,0 +1,117 @@
+{
+  "source_id": "MAP-PRACA-CONTAINERS-SUL-0",
+  "versao": "2026-12-02-99303dd3",
+  "sha256_original": "99303dd374d76300516620444c2607691905dfc6ded8221271fdc7ca6ca47f8e",
+  "url": "https://github.com/Muniz2811/FCTE-Campus/blob/main/backend/data/imports/mapas/MAP-PRACA-CONTAINERS-SUL-0.json",
+  "estrategia_chunking": "por_secao",
+  "secoes": [
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Sul, Térreo",
+        "Container S1"
+      ],
+      "paragrafos": [
+        "Container S1 (identificador no mapa: S01) é sala no térreo do prédio Praça dos Containers Sul, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container S2, Container S3, Container S4. Área aproximada: 33 m². Observação do mapa: Uso não identificado (módulo visto no satélite). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Sul, Térreo",
+        "Container S2"
+      ],
+      "paragrafos": [
+        "Container S2 (identificador no mapa: S02) é sala no térreo do prédio Praça dos Containers Sul, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container S3, Container S1, Container S4. Área aproximada: 33 m². Observação do mapa: Uso não identificado (módulo visto no satélite). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Sul, Térreo",
+        "Container S3"
+      ],
+      "paragrafos": [
+        "Container S3 (identificador no mapa: S03) é sala no térreo do prédio Praça dos Containers Sul, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container S4, Container S2, Container S5. Área aproximada: 33 m². Observação do mapa: Uso não identificado (módulo visto no satélite). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Sul, Térreo",
+        "Container S4"
+      ],
+      "paragrafos": [
+        "Container S4 (identificador no mapa: S04) é sala no térreo do prédio Praça dos Containers Sul, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container S5, Container S3, Container S6. Área aproximada: 29 m². Observação do mapa: Uso não identificado (módulo visto no satélite). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Sul, Térreo",
+        "Container S5"
+      ],
+      "paragrafos": [
+        "Container S5 (identificador no mapa: S05) é sala no térreo do prédio Praça dos Containers Sul, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container S4, Container S6, Container S3. Área aproximada: 29 m². Observação do mapa: Uso não identificado (módulo visto no satélite). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Sul, Térreo",
+        "Container S6"
+      ],
+      "paragrafos": [
+        "Container S6 (identificador no mapa: S06) é sala no térreo do prédio Praça dos Containers Sul, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container S5, Container S4, Container S7. Área aproximada: 29 m². Observação do mapa: Uso não identificado (módulo visto no satélite). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Sul, Térreo",
+        "Container S7"
+      ],
+      "paragrafos": [
+        "Container S7 (identificador no mapa: S07) é sala no térreo do prédio Praça dos Containers Sul, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container S8, Container S10, Container S11. Área aproximada: 28 m². Observação do mapa: Uso não identificado (módulo visto no satélite). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Sul, Térreo",
+        "Container S8"
+      ],
+      "paragrafos": [
+        "Container S8 (identificador no mapa: S08) é sala no térreo do prédio Praça dos Containers Sul, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container S7, Container S9, Container S11. Área aproximada: 28 m². Observação do mapa: Uso não identificado (módulo visto no satélite). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Sul, Térreo",
+        "Container S9"
+      ],
+      "paragrafos": [
+        "Container S9 (identificador no mapa: S09) é sala no térreo do prédio Praça dos Containers Sul, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container S8, Galpão coberto (telhado ondulado), Container S7. Área aproximada: 28 m². Observação do mapa: Uso não identificado (módulo visto no satélite). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Sul, Térreo",
+        "Container S10"
+      ],
+      "paragrafos": [
+        "Container S10 (identificador no mapa: S10) é sala no térreo do prédio Praça dos Containers Sul, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container S11, Container S7, Container S8. Área aproximada: 24 m². Observação do mapa: Uso não identificado (módulo visto no satélite). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Sul, Térreo",
+        "Container S11"
+      ],
+      "paragrafos": [
+        "Container S11 (identificador no mapa: S11) é sala no térreo do prédio Praça dos Containers Sul, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container S10, Galpão coberto (telhado ondulado), Container S8. Área aproximada: 24 m². Observação do mapa: Uso não identificado (módulo visto no satélite). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — Praça dos Containers Sul, Térreo",
+        "Galpão coberto (telhado ondulado)"
+      ],
+      "paragrafos": [
+        "Galpão coberto (telhado ondulado) (identificador no mapa: G1) é área de serviço no térreo do prédio Praça dos Containers Sul, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Container S11, Container S9, Container S8. Área aproximada: 42 m². Observação do mapa: Cobertura de telha ondulada vista no satélite; uso não identificado. Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    }
+  ]
+}

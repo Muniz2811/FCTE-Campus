@@ -1,0 +1,270 @@
+{
+  "source_id": "MAP-UAC-1",
+  "versao": "2026-12-02-9c218fd6",
+  "sha256_original": "9c218fd65356b6e054db9ff96772c1cd938423536db2cd761fd53380fa5790fc",
+  "url": "https://github.com/Muniz2811/FCTE-Campus/blob/main/backend/data/imports/mapas/MAP-UAC-1.json",
+  "estrategia_chunking": "por_secao",
+  "secoes": [
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Sanitário Masculino"
+      ],
+      "paragrafos": [
+        "Sanitário Masculino (identificador no mapa: S-016) é banheiro (sanitário / WC) no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Rack, Sanitário Feminino, Sala Multiuso 2. Área aproximada: 21 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Sanitário Masculino"
+      ],
+      "paragrafos": [
+        "Sanitário Masculino (identificador no mapa: S-017) é banheiro (sanitário / WC) no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Rack, Sanitário Feminino, Escada. Área aproximada: 21 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Sanitário Feminino"
+      ],
+      "paragrafos": [
+        "Sanitário Feminino (identificador no mapa: S-018) é banheiro (sanitário / WC) no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala Multiuso 2, Rack, Sanitário Masculino. Área aproximada: 21 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Sanitário Feminino"
+      ],
+      "paragrafos": [
+        "Sanitário Feminino (identificador no mapa: S-020) é banheiro (sanitário / WC) no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Apoio, Rack, Sanitário Masculino. Área aproximada: 21 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Plataforma Elevatória"
+      ],
+      "paragrafos": [
+        "Plataforma Elevatória (identificador no mapa: S-012) é elevador / plataforma elevatória no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Escada, Sanitário Masculino, S1. Área aproximada: 3 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Escada"
+      ],
+      "paragrafos": [
+        "Escada (identificador no mapa: S-014) é escada no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Plataforma Elevatória, Sanitário Masculino, Rack. Área aproximada: 23 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Escada"
+      ],
+      "paragrafos": [
+        "Escada (identificador no mapa: S-015) é escada no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Masculino, Rack, Sanitário Feminino. Área aproximada: 23 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "S10"
+      ],
+      "paragrafos": [
+        "S10 (identificador no mapa: S-029) é laboratório no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Apoio, Sanitário Feminino, Rack. Área aproximada: 196 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Rampa"
+      ],
+      "paragrafos": [
+        "Rampa (identificador no mapa: S-031) é rampa no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Cabine de Tradução, Cabine de Projeção, Depósito. Área aproximada: 119 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "S6"
+      ],
+      "paragrafos": [
+        "S6 (identificador no mapa: S-001) é sala no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): S5, S4, S7. Área aproximada: 65 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "S7"
+      ],
+      "paragrafos": [
+        "S7 (identificador no mapa: S-002) é sala no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): S8, S6, S9. Área aproximada: 65 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "S1"
+      ],
+      "paragrafos": [
+        "S1 (identificador no mapa: S-003) é sala no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): S2, Plataforma Elevatória, Escada. Área aproximada: 131 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "S2"
+      ],
+      "paragrafos": [
+        "S2 (identificador no mapa: S-004) é sala no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): S3, S1, Plataforma Elevatória. Área aproximada: 129 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "S3"
+      ],
+      "paragrafos": [
+        "S3 (identificador no mapa: S-005) é sala no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): S2, S4, S6. Área aproximada: 129 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "S4"
+      ],
+      "paragrafos": [
+        "S4 (identificador no mapa: S-006) é sala no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): S6, S3, S5. Área aproximada: 129 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "S9"
+      ],
+      "paragrafos": [
+        "S9 (identificador no mapa: S-007) é sala no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): S8, S7, Escada. Área aproximada: 131 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "S5"
+      ],
+      "paragrafos": [
+        "S5 (identificador no mapa: S-008) é sala no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): S6, S4, S7. Área aproximada: 49 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "S8"
+      ],
+      "paragrafos": [
+        "S8 (identificador no mapa: S-009) é sala no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): S7, S9, S5. Área aproximada: 49 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Sala Multiuso 2"
+      ],
+      "paragrafos": [
+        "Sala Multiuso 2 (identificador no mapa: S-022) é sala no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Feminino, Rack, Sala Multiuso 3. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Sala Multiuso 3"
+      ],
+      "paragrafos": [
+        "Sala Multiuso 3 (identificador no mapa: S-028) é sala no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala Multiuso 2, Sanitário Feminino, Rack. Área aproximada: 19 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Palco"
+      ],
+      "paragrafos": [
+        "Palco (identificador no mapa: S-033) é sala no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Apoio Palco, Platéia, S10. Área aproximada: 49 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Platéia"
+      ],
+      "paragrafos": [
+        "Platéia (identificador no mapa: S-037) é sala no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Cabine de Projeção, Cabine de Tradução, Palco. Área aproximada: 279 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Rack"
+      ],
+      "paragrafos": [
+        "Rack (identificador no mapa: S-019) é área de serviço no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Feminino, Sanitário Masculino, Sala Multiuso 2. Área aproximada: 3 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Rack"
+      ],
+      "paragrafos": [
+        "Rack (identificador no mapa: S-024) é área de serviço no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Feminino, Sanitário Masculino, Apoio. Área aproximada: 4 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Apoio"
+      ],
+      "paragrafos": [
+        "Apoio (identificador no mapa: S-025) é área de serviço no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Feminino, Rack, S10. Área aproximada: 18 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Depósito"
+      ],
+      "paragrafos": [
+        "Depósito (identificador no mapa: S-027) é área de serviço no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Cabine de Tradução, Cabine de Projeção, Rampa. Área aproximada: 14 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Cabine de Tradução"
+      ],
+      "paragrafos": [
+        "Cabine de Tradução (identificador no mapa: S-032) é área de serviço no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Cabine de Projeção, Depósito, Rampa. Área aproximada: 8 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Apoio Palco"
+      ],
+      "paragrafos": [
+        "Apoio Palco (identificador no mapa: S-034) é área de serviço no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Palco, Platéia, S10. Área aproximada: 19 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Superior",
+        "Cabine de Projeção"
+      ],
+      "paragrafos": [
+        "Cabine de Projeção (identificador no mapa: S-036) é área de serviço no piso superior do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Cabine de Tradução, Rampa, Depósito. Área aproximada: 8 m²."
+      ]
+    }
+  ]
+}

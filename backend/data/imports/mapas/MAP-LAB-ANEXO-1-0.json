@@ -1,0 +1,33 @@
+{
+  "source_id": "MAP-LAB-ANEXO-1-0",
+  "predio_id": "lab-anexo-1",
+  "predio": "Galpão de laboratório",
+  "titulo_predio": "Galpão de laboratório (entre a UAC e a UED)",
+  "andar": {
+    "nivel": 0,
+    "nome": "Térreo",
+    "codigo": "T"
+  },
+  "planta_estimada": true,
+  "fonte_planta": "planta estimada (sem PDF): OpenStreetMap way 1107122544 (contorno do GDF, ref:GDF_CIU 199III5A0004, name=laboratório); Satélite Google 2025/26 (forma do telhado e lado de acesso)",
+  "origem": {
+    "caminho": "frontend/public/assets/data/lab-anexo-1.geojson",
+    "sha256": "427e1ce7e09dfd834da7c630a135ec3147934bd88232e342ece2593010f4266f",
+    "commit_coleta": "b1b8d3d3db5a928b93669ededf08544364c7ba1c"
+  },
+  "limitacoes": "Planta ESTIMADA pela equipe, sem planta oficial: contorno e divisão interna vêm de fotos, satélite e OpenStreetMap; nomes e números de laboratórios seguem as fontes citadas na ficha. A posição interna de cada ambiente pode estar errada. Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota.",
+  "ambientes": [
+    {
+      "id": "T-001",
+      "nome": "Laboratório (galpão)",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0446836,
+        -15.989706
+      ],
+      "area_m2": 265.2,
+      "observacao": null
+    }
+  ]
+}

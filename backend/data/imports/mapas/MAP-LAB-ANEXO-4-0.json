@@ -1,0 +1,33 @@
+{
+  "source_id": "MAP-LAB-ANEXO-4-0",
+  "predio_id": "lab-anexo-4",
+  "predio": "Laboratório anexo",
+  "titulo_predio": "Laboratório anexo pequeno (perto da UED)",
+  "andar": {
+    "nivel": 0,
+    "nome": "Térreo",
+    "codigo": "T"
+  },
+  "planta_estimada": true,
+  "fonte_planta": "planta estimada (sem PDF): OpenStreetMap way 1107122547 (contorno do GDF, ref:GDF_CIU 199III5A0004, name=laboratório)",
+  "origem": {
+    "caminho": "frontend/public/assets/data/lab-anexo-4.geojson",
+    "sha256": "11456a771a8707ffb96110abd62120192fa6f01384591cd8652ac16852e77cbd",
+    "commit_coleta": "b1b8d3d3db5a928b93669ededf08544364c7ba1c"
+  },
+  "limitacoes": "Planta ESTIMADA pela equipe, sem planta oficial: contorno e divisão interna vêm de fotos, satélite e OpenStreetMap; nomes e números de laboratórios seguem as fontes citadas na ficha. A posição interna de cada ambiente pode estar errada. Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota.",
+  "ambientes": [
+    {
+      "id": "T-001",
+      "nome": "Laboratório",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0448575,
+        -15.9899962
+      ],
+      "area_m2": 35.0,
+      "observacao": null
+    }
+  ]
+}

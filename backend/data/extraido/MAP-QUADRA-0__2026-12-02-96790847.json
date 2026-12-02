@@ -1,0 +1,18 @@
+{
+  "source_id": "MAP-QUADRA-0",
+  "versao": "2026-12-02-96790847",
+  "sha256_original": "9679084789b8fe9f2471351a1d04ebc3957159ee316ad8942b124894916d4dfe",
+  "url": "https://github.com/Muniz2811/FCTE-Campus/blob/main/backend/data/imports/mapas/MAP-QUADRA-0.json",
+  "estrategia_chunking": "por_secao",
+  "secoes": [
+    {
+      "caminho": [
+        "Mapa interno — Quadra, Térreo",
+        "Quadra poliesportiva (área de jogo)"
+      ],
+      "paragrafos": [
+        "Quadra poliesportiva (área de jogo) (identificador no mapa: Q-001) é área de convivência no térreo do prédio Quadra (Quadra poliesportiva), no campus Gama da FCTE/UnB. Área aproximada: 540 m². Observação do mapa: Piso pintado com linhas de basquete, futsal e vôlei (satélite); sem cobertura nem arquibancada visível. Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    }
+  ]
+}

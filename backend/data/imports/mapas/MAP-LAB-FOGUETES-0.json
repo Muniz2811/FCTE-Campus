@@ -1,0 +1,45 @@
+{
+  "source_id": "MAP-LAB-FOGUETES-0",
+  "predio_id": "lab-foguetes",
+  "predio": "Lab. de Foguetes",
+  "titulo_predio": "Laboratório de Foguetes (equipes de competição)",
+  "andar": {
+    "nivel": 0,
+    "nome": "Térreo",
+    "codigo": "T"
+  },
+  "planta_estimada": true,
+  "fonte_planta": "planta estimada (sem PDF): OpenStreetMap way 1426458286 (name=Lab foguetes); https://fcte.unb.br/wp-content/uploads/2024/07/235__Conselho_FGA.pdf (ata da 235ª reunião do Conselho: \"três galpões situados na lateral esquerda ao prédio UEP - LDTEA\", onde funcionam os laboratórios de Biogás e Hidrogênio, Soldagem e Fundição; pedido de ampliação e de um galpão de 6 x 6 m para as equipes de competição); https://fga.unb.br/cpl/development-and-testing-of-a-hybrid-propellant-rocket-engine-fabricated-by-additive-manufacturing-2023-2026 (CPL e Capital Rocket Team, foguetes da FGA); Satélite Google 2025/26 (forma do telhado e lado de acesso)",
+  "origem": {
+    "caminho": "frontend/public/assets/data/lab-foguetes.geojson",
+    "sha256": "273482b9f2b2935073debb93f0ad1d31cad098bbb6b4c28af8dcb6654e33417c",
+    "commit_coleta": "b1b8d3d3db5a928b93669ededf08544364c7ba1c"
+  },
+  "limitacoes": "Planta ESTIMADA pela equipe, sem planta oficial: contorno e divisão interna vêm de fotos, satélite e OpenStreetMap; nomes e números de laboratórios seguem as fontes citadas na ficha. A posição interna de cada ambiente pode estar errada. Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota.",
+  "ambientes": [
+    {
+      "id": "T-001",
+      "nome": "Oficina de montagem de foguetes",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0445552,
+        -15.9908413
+      ],
+      "area_m2": 49.1,
+      "observacao": null
+    },
+    {
+      "id": "T-002",
+      "nome": "Depósito de materiais",
+      "categoria": "servico",
+      "andar": 0,
+      "coordenadas": [
+        -48.0445554,
+        -15.9908839
+      ],
+      "area_m2": 20.3,
+      "observacao": "Depósito nos fundos com porta lateral (inferido)."
+    }
+  ]
+}

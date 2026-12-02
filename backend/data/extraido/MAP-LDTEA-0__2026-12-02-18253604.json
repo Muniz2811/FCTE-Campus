@@ -1,0 +1,153 @@
+{
+  "source_id": "MAP-LDTEA-0",
+  "versao": "2026-12-02-18253604",
+  "sha256_original": "1825360485b8e881c9fd674b75d10005730829e870e2b043009761f977bc8cc9",
+  "url": "https://github.com/Muniz2811/FCTE-Campus/blob/main/backend/data/imports/mapas/MAP-LDTEA-0.json",
+  "estrategia_chunking": "por_secao",
+  "secoes": [
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, Térreo",
+        "Sanitário Feminino"
+      ],
+      "paragrafos": [
+        "Sanitário Feminino (identificador no mapa: T-SF) é banheiro (sanitário / WC) no térreo do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Masculino, Escada principal, Lab. de Estruturas e Materiais Aeroespaciais (LEMA). Área aproximada: 23 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, Térreo",
+        "Sanitário Masculino"
+      ],
+      "paragrafos": [
+        "Sanitário Masculino (identificador no mapa: T-SM) é banheiro (sanitário / WC) no térreo do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Feminino, Escada principal, Elevador. Área aproximada: 23 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, Térreo",
+        "Elevador"
+      ],
+      "paragrafos": [
+        "Elevador (identificador no mapa: T-003) é elevador / plataforma elevatória no térreo do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Escada principal, Lab. de Sistemas Espaciais (LaSE), Sanitário Masculino. Área aproximada: 5 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, Térreo",
+        "Escada principal"
+      ],
+      "paragrafos": [
+        "Escada principal (identificador no mapa: T-001) é escada no térreo do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Masculino, Elevador, Sanitário Feminino. Área aproximada: 29 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, Térreo",
+        "Escada da torre (emergência)"
+      ],
+      "paragrafos": [
+        "Escada da torre (emergência) (identificador no mapa: T-002) é escada no térreo do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala 105, Sala 106, Lab. de Sistemas Espaciais (LaSE). Área aproximada: 24 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, Térreo",
+        "Lab. Compartilhado de Nanotecnologia (LabNanotec) e Lab. de Tecnologias Limpas"
+      ],
+      "paragrafos": [
+        "Lab. Compartilhado de Nanotecnologia (LabNanotec) e Lab. de Tecnologias Limpas (identificador no mapa: 101) é laboratório no térreo do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. do Grupo de Mecânica Experimental e Computacional (GMEC), Automotive Research Center (ARC) e Lab. de Crashworthiness (LACEM), Lab. de Desempenho Automotivo e Lab. de Tribologia. Área aproximada: 84 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, Térreo",
+        "Lab. do Grupo de Mecânica Experimental e Computacional (GMEC)"
+      ],
+      "paragrafos": [
+        "Lab. do Grupo de Mecânica Experimental e Computacional (GMEC) (identificador no mapa: 102) é laboratório no térreo do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. Compartilhado de Nanotecnologia (LabNanotec) e Lab. de Tecnologias Limpas, Lab. de Estruturas e Materiais Aeroespaciais (LEMA), Lab. de Desempenho Automotivo e Lab. de Tribologia. Área aproximada: 84 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, Térreo",
+        "Lab. de Estruturas e Materiais Aeroespaciais (LEMA)"
+      ],
+      "paragrafos": [
+        "Lab. de Estruturas e Materiais Aeroespaciais (LEMA) (identificador no mapa: 103) é laboratório no térreo do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Feminino, Sanitário Masculino, Lab. do Grupo de Mecânica Experimental e Computacional (GMEC). Área aproximada: 84 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, Térreo",
+        "Lab. de Sistemas Espaciais (LaSE)"
+      ],
+      "paragrafos": [
+        "Lab. de Sistemas Espaciais (LaSE) (identificador no mapa: 104) é laboratório no térreo do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Elevador, Sala 105, Escada principal. Área aproximada: 59 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, Térreo",
+        "Lab. de Processos de Fabricação"
+      ],
+      "paragrafos": [
+        "Lab. de Processos de Fabricação (identificador no mapa: 107) é laboratório no térreo do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Elevador, Sala 106, Lab. de Sistemas Espaciais (LaSE). Área aproximada: 85 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, Térreo",
+        "Lab. de Sistemas Espaciais (LaSE) - sala 108"
+      ],
+      "paragrafos": [
+        "Lab. de Sistemas Espaciais (LaSE) - sala 108 (identificador no mapa: 108) é laboratório no térreo do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Acústica e Vibrações (LabNVH), Lab. de Estruturas e Materiais Aeroespaciais (LEMA), Sanitário Feminino. Área aproximada: 69 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, Térreo",
+        "Lab. de Acústica e Vibrações (LabNVH)"
+      ],
+      "paragrafos": [
+        "Lab. de Acústica e Vibrações (LabNVH) (identificador no mapa: 109) é laboratório no térreo do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Desempenho Automotivo e Lab. de Tribologia, Lab. de Sistemas Espaciais (LaSE) - sala 108, Lab. do Grupo de Mecânica Experimental e Computacional (GMEC). Área aproximada: 69 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, Térreo",
+        "Lab. de Desempenho Automotivo e Lab. de Tribologia"
+      ],
+      "paragrafos": [
+        "Lab. de Desempenho Automotivo e Lab. de Tribologia (identificador no mapa: 110) é laboratório no térreo do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Acústica e Vibrações (LabNVH), Automotive Research Center (ARC) e Lab. de Crashworthiness (LACEM), Lab. do Grupo de Mecânica Experimental e Computacional (GMEC). Área aproximada: 69 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, Térreo",
+        "Automotive Research Center (ARC) e Lab. de Crashworthiness (LACEM)"
+      ],
+      "paragrafos": [
+        "Automotive Research Center (ARC) e Lab. de Crashworthiness (LACEM) (identificador no mapa: 111) é laboratório no térreo do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Desempenho Automotivo e Lab. de Tribologia, Lab. Compartilhado de Nanotecnologia (LabNanotec) e Lab. de Tecnologias Limpas, Lab. de Acústica e Vibrações (LabNVH). Área aproximada: 69 m². Observação do mapa: Sala 111; a antessala do LTBIO também fica no 111. Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, Térreo",
+        "Sala 105"
+      ],
+      "paragrafos": [
+        "Sala 105 (identificador no mapa: 105) é sala no térreo do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Sistemas Espaciais (LaSE), Escada da torre (emergência), Elevador. Área aproximada: 59 m². Observação do mapa: Uso da sala não encontrado na lista oficial de laboratórios (inferido). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, Térreo",
+        "Sala 106"
+      ],
+      "paragrafos": [
+        "Sala 106 (identificador no mapa: 106) é sala no térreo do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Processos de Fabricação, Sala 105, Escada da torre (emergência). Área aproximada: 62 m². Observação do mapa: Uso da sala não encontrado na lista oficial de laboratórios (inferido). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    }
+  ]
+}

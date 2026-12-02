@@ -1,0 +1,288 @@
+{
+  "source_id": "MAP-UAC-0",
+  "versao": "2026-12-02-1f04fbc3",
+  "sha256_original": "1f04fbc3702a128a8c12417916b0d7fe9a7dd05eacb5695fd61d451b679dc21d",
+  "url": "https://github.com/Muniz2811/FCTE-Campus/blob/main/backend/data/imports/mapas/MAP-UAC-0.json",
+  "estrategia_chunking": "por_secao",
+  "secoes": [
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Sanitário Masculino"
+      ],
+      "paragrafos": [
+        "Sanitário Masculino (identificador no mapa: T-023) é banheiro (sanitário / WC) no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Rack, Sanitário Feminino, Escada. Área aproximada: 21 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Sanitário Masculino"
+      ],
+      "paragrafos": [
+        "Sanitário Masculino (identificador no mapa: T-028) é banheiro (sanitário / WC) no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Rack, Sanitário Feminino, Escada. Área aproximada: 21 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Sanitário Feminino"
+      ],
+      "paragrafos": [
+        "Sanitário Feminino (identificador no mapa: T-029) é banheiro (sanitário / WC) no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Rack, Sanitário Masculino, Secretaria. Área aproximada: 21 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Sanitário Feminino"
+      ],
+      "paragrafos": [
+        "Sanitário Feminino (identificador no mapa: T-034) é banheiro (sanitário / WC) no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Informática - Apoio, Rack, Sanitário Masculino. Área aproximada: 21 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Cantina"
+      ],
+      "paragrafos": [
+        "Cantina (identificador no mapa: T-051) é área de convivência no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala do Coordenador, Rack, Secretaria. Área aproximada: 20 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Plataforma Elevatória"
+      ],
+      "paragrafos": [
+        "Plataforma Elevatória (identificador no mapa: T-014) é elevador / plataforma elevatória no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Escada, Sanitário Masculino, Rack. Área aproximada: 3 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Escada"
+      ],
+      "paragrafos": [
+        "Escada (identificador no mapa: T-019) é escada no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Plataforma Elevatória, Sanitário Masculino, Rack. Área aproximada: 23 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Escada"
+      ],
+      "paragrafos": [
+        "Escada (identificador no mapa: T-022) é escada no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Masculino, Rack, Sanitário Feminino. Área aproximada: 23 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Sala de Informática - Apoio"
+      ],
+      "paragrafos": [
+        "Sala de Informática - Apoio (identificador no mapa: T-039) é laboratório no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Feminino, Rack, I10. Área aproximada: 18 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "I10"
+      ],
+      "paragrafos": [
+        "I10 (identificador no mapa: T-043) é laboratório no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Informática - Apoio, Sanitário Feminino, Rack. Área aproximada: 196 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Rampa"
+      ],
+      "paragrafos": [
+        "Rampa (identificador no mapa: T-041) é rampa no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Secretaria, Sanitário Feminino, Rack. Área aproximada: 119 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "I2"
+      ],
+      "paragrafos": [
+        "I2 (identificador no mapa: T-001) é sala no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): I1, I3, I4. Área aproximada: 71 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "I3"
+      ],
+      "paragrafos": [
+        "I3 (identificador no mapa: T-002) é sala no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): I4, I6, I2. Área aproximada: 71 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "I6"
+      ],
+      "paragrafos": [
+        "I6 (identificador no mapa: T-003) é sala no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): I5, I3, I7. Área aproximada: 65 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "I7"
+      ],
+      "paragrafos": [
+        "I7 (identificador no mapa: T-004) é sala no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): I8, I6, I9. Área aproximada: 65 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Biblioteca"
+      ],
+      "paragrafos": [
+        "Biblioteca (identificador no mapa: T-005) é sala no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Plataforma Elevatória, Escada, I2. Área aproximada: 283 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "I9"
+      ],
+      "paragrafos": [
+        "I9 (identificador no mapa: T-006) é sala no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): I8, I7, Escada. Área aproximada: 131 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "I1"
+      ],
+      "paragrafos": [
+        "I1 (identificador no mapa: T-007) é sala no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): I2, I4, I3. Área aproximada: 49 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "I4"
+      ],
+      "paragrafos": [
+        "I4 (identificador no mapa: T-008) é sala no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): I3, I5, I6. Área aproximada: 49 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "I5"
+      ],
+      "paragrafos": [
+        "I5 (identificador no mapa: T-009) é sala no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): I6, I4, I3. Área aproximada: 49 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "I8"
+      ],
+      "paragrafos": [
+        "I8 (identificador no mapa: T-010) é sala no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): I7, I9, I5. Área aproximada: 49 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Secretaria"
+      ],
+      "paragrafos": [
+        "Secretaria (identificador no mapa: T-040) é sala no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Feminino, Rack, Sanitário Masculino. Área aproximada: 50 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Platéia"
+      ],
+      "paragrafos": [
+        "Platéia (identificador no mapa: T-047) é sala no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Palco, Apoio Palco, Caixa d’água. Área aproximada: 86 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Palco"
+      ],
+      "paragrafos": [
+        "Palco (identificador no mapa: T-048) é sala no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Apoio Palco, Platéia, Caixa d’água. Área aproximada: 49 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Sala do Coordenador"
+      ],
+      "paragrafos": [
+        "Sala do Coordenador (identificador no mapa: T-050) é sala no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Cantina, Rack, Secretaria. Área aproximada: 6 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Rack"
+      ],
+      "paragrafos": [
+        "Rack (identificador no mapa: T-024) é área de serviço no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Masculino, Sanitário Feminino, Escada. Área aproximada: 4 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Rack"
+      ],
+      "paragrafos": [
+        "Rack (identificador no mapa: T-033) é área de serviço no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Masculino, Sanitário Feminino, Sala de Informática - Apoio. Área aproximada: 4 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Caixa d’água"
+      ],
+      "paragrafos": [
+        "Caixa d’água (identificador no mapa: T-037) é área de serviço no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Apoio Palco, Palco, Platéia. Área aproximada: 16 m². Observação do mapa: Identificação confirmada pelo usuário nas fotos. Contorno circular conforme a planta. Altura visual estimada em 16 m; não há medida de altura confirmada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Apoio Palco"
+      ],
+      "paragrafos": [
+        "Apoio Palco (identificador no mapa: T-049) é área de serviço no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Palco, Caixa d’água, Platéia. Área aproximada: 19 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Rack"
+      ],
+      "paragrafos": [
+        "Rack (identificador no mapa: T-054) é área de serviço no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Cantina, Sala do Coordenador, Secretaria. Área aproximada: 7 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UAC, Térreo",
+        "Subestação / Quadros"
+      ],
+      "paragrafos": [
+        "Subestação / Quadros (identificador no mapa: T-056) é área de serviço no térreo do prédio UAC (Unidade Acadêmica), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Palco, Platéia, Apoio Palco. Área aproximada: 32 m²."
+      ]
+    }
+  ]
+}

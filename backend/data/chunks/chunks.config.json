@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-11-16T17:46:28+00:00",
+  "gerado_em": "2026-12-02T12:21:02+00:00",
   "rascunho": false,
   "chunking": {
     "estrategia": "agrupar_irmaos",
@@ -13,10 +13,10 @@
     "revisao": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
     "tokenizers": "0.21.1"
   },
-  "total_chunks": 214,
+  "total_chunks": 453,
   "tokens": {
     "min": 17,
-    "mediana": 231.0,
+    "mediana": 135,
     "max": 300
   },
   "fontes": [
@@ -243,28 +243,124 @@
       "chunks": 18
     },
     {
-      "source_id": "MAP-UAC-0",
-      "versao": "2026-11-16-a454c6d2",
-      "sha256": "a454c6d256fef1796d61f3afdd111ed523559921d03fbfa9d57e43052b4c237e",
-      "chunks": 8
-    },
-    {
-      "source_id": "MAP-UAC-1",
-      "versao": "2026-11-16-f3edd273",
-      "sha256": "f3edd2739c2ee84aba17a1abe68b55f1401b508f44509af9f8040e73b4bfee65",
-      "chunks": 8
-    },
-    {
       "source_id": "MAP-UED-0",
-      "versao": "2026-11-16-280e7010",
-      "sha256": "280e7010b0ece21898a7214dea6340dd0ef99568ec0ad9e7fc145d63ecf040b8",
-      "chunks": 10
+      "versao": "2026-12-02-0f5d1f0d",
+      "sha256": "0f5d1f0d7fdd55e9189e3223c04b42bb3ad1613dd289e200d8f745816e5e82a1",
+      "chunks": 38
     },
     {
       "source_id": "MAP-UED-1",
-      "versao": "2026-11-16-f8fe4a73",
-      "sha256": "f8fe4a731e6d4187758f5732f12ac8f55dadd181d73e0623b9842b3a0cff8846",
+      "versao": "2026-12-02-aeb049fc",
+      "sha256": "aeb049fca7e56f2005eeb2fa879b5949c3d6c6680ead0e541fce36f04e5650b8",
+      "chunks": 79
+    },
+    {
+      "source_id": "MAP-UAC-0",
+      "versao": "2026-12-02-1f04fbc3",
+      "sha256": "1f04fbc3702a128a8c12417916b0d7fe9a7dd05eacb5695fd61d451b679dc21d",
+      "chunks": 31
+    },
+    {
+      "source_id": "MAP-UAC-1",
+      "versao": "2026-12-02-9c218fd6",
+      "sha256": "9c218fd65356b6e054db9ff96772c1cd938423536db2cd761fd53380fa5790fc",
+      "chunks": 29
+    },
+    {
+      "source_id": "MAP-LDTEA-0",
+      "versao": "2026-12-02-18253604",
+      "sha256": "1825360485b8e881c9fd674b75d10005730829e870e2b043009761f977bc8cc9",
+      "chunks": 16
+    },
+    {
+      "source_id": "MAP-LDTEA-1",
+      "versao": "2026-12-02-bf38de9a",
+      "sha256": "bf38de9a155fbe61b917fd58c1e2d07a968fbb11a40ac74065905b1d764ecee2",
       "chunks": 14
+    },
+    {
+      "source_id": "MAP-LDTEA-2",
+      "versao": "2026-12-02-19628a54",
+      "sha256": "19628a541c633409bf95e0fd55da12e9dc12de25b3ae7f098b18a9ad52dc8d5f",
+      "chunks": 18
+    },
+    {
+      "source_id": "MAP-RU-0",
+      "versao": "2026-12-02-5c2a77e4",
+      "sha256": "5c2a77e4ff85f0021a63ecbd95b57563eb2f74a9a185418bc5e4afe6cbf3f931",
+      "chunks": 14
+    },
+    {
+      "source_id": "MAP-QUADRA-0",
+      "versao": "2026-12-02-96790847",
+      "sha256": "9679084789b8fe9f2471351a1d04ebc3957159ee316ad8942b124894916d4dfe",
+      "chunks": 1
+    },
+    {
+      "source_id": "MAP-PRACA-CONTAINERS-NORTE-0",
+      "versao": "2026-12-02-a7f3d1e7",
+      "sha256": "a7f3d1e773648c653d2f562948ba40d97e219c6f718bb440499a82f76bae9f10",
+      "chunks": 16
+    },
+    {
+      "source_id": "MAP-PRACA-CONTAINERS-SUL-0",
+      "versao": "2026-12-02-99303dd3",
+      "sha256": "99303dd374d76300516620444c2607691905dfc6ded8221271fdc7ca6ca47f8e",
+      "chunks": 12
+    },
+    {
+      "source_id": "MAP-LAB-ANEXO-1-0",
+      "versao": "2026-12-02-8dd69d1a",
+      "sha256": "8dd69d1af26112bb93229006b7e229c61e66169de49d885e591774e8395ca649",
+      "chunks": 1
+    },
+    {
+      "source_id": "MAP-LAB-ANEXO-2-0",
+      "versao": "2026-12-02-a3945e3a",
+      "sha256": "a3945e3a90fd52764b02fece884d5e507d05bcd445f015621a95e2f741dcb441",
+      "chunks": 1
+    },
+    {
+      "source_id": "MAP-LAB-ANEXO-3-0",
+      "versao": "2026-12-02-28e015d4",
+      "sha256": "28e015d430c6d8960cbafd9a10fb065d9b2eb5eb1452493f689c09383c7b8306",
+      "chunks": 1
+    },
+    {
+      "source_id": "MAP-LAB-ANEXO-4-0",
+      "versao": "2026-12-02-4fcdc656",
+      "sha256": "4fcdc656d9f2ef347f05ac4435e5cfe8d5d5ec4c0132b6fa8d7a5316827d0d48",
+      "chunks": 1
+    },
+    {
+      "source_id": "MAP-LAB-BIOGAS-HIDROGENIO-0",
+      "versao": "2026-12-02-6b29645a",
+      "sha256": "6b29645a4d9c98377bf6e88bde64b3d2e96ab4020431feaad89309d71371f422",
+      "chunks": 1
+    },
+    {
+      "source_id": "MAP-LAB-FOGUETES-0",
+      "versao": "2026-12-02-b06202bb",
+      "sha256": "b06202bb814528de49269a48a256c405c636476a3dd39fed595826a1f1f09d3f",
+      "chunks": 2
+    },
+    {
+      "source_id": "MAP-LAB-FUNDICAO-0",
+      "versao": "2026-12-02-e67636b4",
+      "sha256": "e67636b4141fdc3eecbac77b5bf442590342d970c26c93b42e1d7284dff4629b",
+      "chunks": 1
+    },
+    {
+      "source_id": "MAP-LAB-SOLDAGEM-0",
+      "versao": "2026-12-02-7faa5242",
+      "sha256": "7faa5242cda48c7509080c904b0eac6097d7bbf71456a423f76cbbb99080aabd",
+      "chunks": 1
+    },
+    {
+      "source_id": "MAP-SUBESTACAO-0",
+      "versao": "2026-12-02-38b8ad61",
+      "sha256": "38b8ad619a85279b569f2cc73b970ffc8269191b72b688f69b031f9db938df0b",
+      "chunks": 2
     }
   ]
 }

@@ -182,7 +182,9 @@ def gerar_chunks(
     titulo = fonte["titulo"]
 
     pedacos: list[tuple[str, list[str]]] = []
-    for grupo in agrupar_secoes(documento["secoes"], chunking["estrategia"]):
+    # O documento pode declarar a própria estratégia (ex.: fichas do mapa, um ambiente por chunk).
+    estrategia = documento.get("estrategia_chunking") or chunking["estrategia"]
+    for grupo in agrupar_secoes(documento["secoes"], estrategia):
         cortador = _Cortador(titulo, grupo[0]["caminho"][:-1], conta, prefixo, chunking)
         for blocos in cortador.agrupar(grupo):
             texto = montar_texto(titulo, cortador.cabecalho, blocos)

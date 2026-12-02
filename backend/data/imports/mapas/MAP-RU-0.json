@@ -1,0 +1,189 @@
+{
+  "source_id": "MAP-RU-0",
+  "predio_id": "ru",
+  "predio": "RU",
+  "titulo_predio": "Restaurante Universitário",
+  "andar": {
+    "nivel": 0,
+    "nome": "Térreo",
+    "codigo": "T"
+  },
+  "planta_estimada": true,
+  "fonte_planta": "planta estimada (sem PDF): Contorno e âncora: OSM way 302367610 (campus.geojson, predio 'ru') e config/exteriores/ru.json (x ao longo da fachada maior, y para o gramado da UAC); Fotos aéreas UnB Imagens (2023), já usadas no exterior: nave central mais alta com faixa de janelas, varanda coberta de refeições voltada ao gramado (x 14-36 m, y 19,6-24,4 m); querobolsa.com.br/revista/o-que-voce-precisa-saber-sobre-o-restaurante-universitario-da-unb: RU da FGA inaugurado em 2014; DRU/DAC UnB, Plano de contingência dos RUs 2021 (ru.unb.br/dac.unb.br): RUs de FUP, FGA e FCE com cerca de 200 m² cada e ~25 colaboradores; RU do Gama servia em média 895 refeições/dia antes da pandemia; Resolução DAC 002/2024 (ru.unb.br): RU funciona em 5 unidades, cozinha operada por empresa terceirizada (bandejão self-service com catraca); jornaldebrasilia.com.br/brasilia/unb-tera-rus-em-ceilandia-gama-e-agua-limpa (2013): previsão dos RUs da FCE, FGA e Água Limpa; Entradas indicadas pela equipe na vista superior do campus, 18/11/2026. Conexões retas perpendiculares às fachadas; preservar os patamares e jardins existentes.",
+  "origem": {
+    "caminho": "frontend/public/assets/data/ru.geojson",
+    "sha256": "e7a1bdd34241804cfb772a1decb09c37ae67e8bc34553f38b345733acde1b1ad",
+    "commit_coleta": "b1b8d3d3db5a928b93669ededf08544364c7ba1c"
+  },
+  "limitacoes": "Planta ESTIMADA pela equipe, sem planta oficial: contorno e divisão interna vêm de fotos, satélite e OpenStreetMap; nomes e números de laboratórios seguem as fontes citadas na ficha. A posição interna de cada ambiente pode estar errada. Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota.",
+  "ambientes": [
+    {
+      "id": "T-007",
+      "nome": "Sanitário Feminino",
+      "categoria": "banheiro",
+      "andar": 0,
+      "coordenadas": [
+        -48.0442856,
+        -15.9897007
+      ],
+      "area_m2": 16.2,
+      "observacao": null
+    },
+    {
+      "id": "T-008",
+      "nome": "Sanitário Masculino",
+      "categoria": "banheiro",
+      "andar": 0,
+      "coordenadas": [
+        -48.0443095,
+        -15.9897223
+      ],
+      "area_m2": 16.2,
+      "observacao": null
+    },
+    {
+      "id": "T-018",
+      "nome": "Vestiário Feminino (funcionários)",
+      "categoria": "banheiro",
+      "andar": 0,
+      "coordenadas": [
+        -48.0441684,
+        -15.9894799
+      ],
+      "area_m2": 13.9,
+      "observacao": null
+    },
+    {
+      "id": "T-019",
+      "nome": "Vestiário Masculino (funcionários)",
+      "categoria": "banheiro",
+      "andar": 0,
+      "coordenadas": [
+        -48.0442006,
+        -15.9894576
+      ],
+      "area_m2": 27.1,
+      "observacao": null
+    },
+    {
+      "id": "T-005",
+      "nome": "Refeitório",
+      "categoria": "convivencia",
+      "andar": 0,
+      "coordenadas": [
+        -48.0442779,
+        -15.9896319
+      ],
+      "area_m2": 341.3,
+      "observacao": "Salão sob a nave alta com faixa de janelas (fotos aéreas); área e lugares estimados."
+    },
+    {
+      "id": "T-013",
+      "nome": "Administração e nutrição",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0440883,
+        -15.9895974
+      ],
+      "area_m2": 11.5,
+      "observacao": null
+    },
+    {
+      "id": "T-004",
+      "nome": "Balcão de distribuição (self-service)",
+      "categoria": "servico",
+      "andar": 0,
+      "coordenadas": [
+        -48.0441505,
+        -15.9895663
+      ],
+      "area_m2": 30.8,
+      "observacao": "Aberto para a área de distribuição (self-service); a porta de trás dá na cozinha."
+    },
+    {
+      "id": "T-009",
+      "nome": "Devolução e lavagem de bandejas",
+      "categoria": "servico",
+      "andar": 0,
+      "coordenadas": [
+        -48.0442148,
+        -15.9895217
+      ],
+      "area_m2": 19.3,
+      "observacao": null
+    },
+    {
+      "id": "T-010",
+      "nome": "Recepção de mercadorias",
+      "categoria": "servico",
+      "andar": 0,
+      "coordenadas": [
+        -48.0440177,
+        -15.9895339
+      ],
+      "area_m2": 17.7,
+      "observacao": "Doca voltada à rua de serviço a oeste (inferido)."
+    },
+    {
+      "id": "T-011",
+      "nome": "Depósito de gêneros",
+      "categoria": "servico",
+      "andar": 0,
+      "coordenadas": [
+        -48.0440422,
+        -15.9895559
+      ],
+      "area_m2": 15.6,
+      "observacao": null
+    },
+    {
+      "id": "T-012",
+      "nome": "Câmaras frias",
+      "categoria": "servico",
+      "andar": 0,
+      "coordenadas": [
+        -48.0440667,
+        -15.989578
+      ],
+      "area_m2": 17.7,
+      "observacao": null
+    },
+    {
+      "id": "T-016",
+      "nome": "Pré-preparo",
+      "categoria": "servico",
+      "andar": 0,
+      "coordenadas": [
+        -48.0440797,
+        -15.9894749
+      ],
+      "area_m2": 37.9,
+      "observacao": null
+    },
+    {
+      "id": "T-017",
+      "nome": "Cozinha",
+      "categoria": "servico",
+      "andar": 0,
+      "coordenadas": [
+        -48.0441201,
+        -15.9895112
+      ],
+      "area_m2": 59.3,
+      "observacao": null
+    },
+    {
+      "id": "T-020",
+      "nome": "Área coberta de serviço",
+      "categoria": "servico",
+      "andar": 0,
+      "coordenadas": [
+        -48.0441433,
+        -15.9894277
+      ],
+      "area_m2": 59.9,
+      "observacao": "Canto coberto pelo telhado no satélite (o contorno antigo do OSM tinha um recorte aqui); uso não identificado. Aberta para o pátio de serviço a leste."
+    }
+  ]
+}

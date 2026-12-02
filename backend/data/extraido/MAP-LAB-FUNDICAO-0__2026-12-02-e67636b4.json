@@ -1,0 +1,18 @@
+{
+  "source_id": "MAP-LAB-FUNDICAO-0",
+  "versao": "2026-12-02-e67636b4",
+  "sha256_original": "e67636b4141fdc3eecbac77b5bf442590342d970c26c93b42e1d7284dff4629b",
+  "url": "https://github.com/Muniz2811/FCTE-Campus/blob/main/backend/data/imports/mapas/MAP-LAB-FUNDICAO-0.json",
+  "estrategia_chunking": "por_secao",
+  "secoes": [
+    {
+      "caminho": [
+        "Mapa interno — Lab. de Fundição, Térreo",
+        "Laboratório de Fundição"
+      ],
+      "paragrafos": [
+        "Laboratório de Fundição (identificador no mapa: T-001) é laboratório no térreo do prédio Lab. de Fundição (Laboratório de Fundição (galpão ao lado do LDTEA)), no campus Gama da FCTE/UnB. Área aproximada: 32 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    }
+  ]
+}

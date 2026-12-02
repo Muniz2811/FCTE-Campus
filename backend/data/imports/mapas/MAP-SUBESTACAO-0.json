@@ -1,0 +1,45 @@
+{
+  "source_id": "MAP-SUBESTACAO-0",
+  "predio_id": "subestacao",
+  "predio": "Subestação",
+  "titulo_predio": "Subestação de energia (junto à UAC)",
+  "andar": {
+    "nivel": 0,
+    "nome": "Térreo",
+    "codigo": "T"
+  },
+  "planta_estimada": true,
+  "fonte_planta": "planta estimada (sem PDF): OpenStreetMap way 1509170951 (contorno do GDF, ref:GDF_CIU 199III5A0004); OpenStreetMap node power=transformer (500 kVA, trifásico) e way 900511458 (power=generator) no mesmo lugar",
+  "origem": {
+    "caminho": "frontend/public/assets/data/subestacao.geojson",
+    "sha256": "c5385ced448bc49f77ad475bdd246661ea0834f6f088c20080003a0c406aff0b",
+    "commit_coleta": "b1b8d3d3db5a928b93669ededf08544364c7ba1c"
+  },
+  "limitacoes": "Planta ESTIMADA pela equipe, sem planta oficial: contorno e divisão interna vêm de fotos, satélite e OpenStreetMap; nomes e números de laboratórios seguem as fontes citadas na ficha. A posição interna de cada ambiente pode estar errada. Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota.",
+  "ambientes": [
+    {
+      "id": "T-001",
+      "nome": "Cabine de medição e transformação",
+      "categoria": "servico",
+      "andar": 0,
+      "coordenadas": [
+        -48.0446467,
+        -15.9886634
+      ],
+      "area_m2": 61.1,
+      "observacao": null
+    },
+    {
+      "id": "T-002",
+      "nome": "Grupo gerador",
+      "categoria": "servico",
+      "andar": 0,
+      "coordenadas": [
+        -48.0447012,
+        -15.9886063
+      ],
+      "area_m2": 38.6,
+      "observacao": null
+    }
+  ]
+}

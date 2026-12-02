@@ -1,0 +1,171 @@
+{
+  "source_id": "MAP-LDTEA-2",
+  "versao": "2026-12-02-19628a54",
+  "sha256_original": "19628a541c633409bf95e0fd55da12e9dc12de25b3ae7f098b18a9ad52dc8d5f",
+  "url": "https://github.com/Muniz2811/FCTE-Campus/blob/main/backend/data/imports/mapas/MAP-LDTEA-2.json",
+  "estrategia_chunking": "por_secao",
+  "secoes": [
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Sanitário Feminino"
+      ],
+      "paragrafos": [
+        "Sanitário Feminino (identificador no mapa: 2-SF) é banheiro (sanitário / WC) no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Masculino, Computational Aerospace Simulations & Modeling Lab. (COSMOS), Escada principal. Área aproximada: 23 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Sanitário Masculino"
+      ],
+      "paragrafos": [
+        "Sanitário Masculino (identificador no mapa: 2-SM) é banheiro (sanitário / WC) no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Feminino, Escada principal, Elevador. Área aproximada: 23 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Elevador"
+      ],
+      "paragrafos": [
+        "Elevador (identificador no mapa: 2-003) é elevador / plataforma elevatória no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Escada principal, Lab. Compartilhado de Telecomunicações - sala 305, Sanitário Masculino. Área aproximada: 5 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Escada principal"
+      ],
+      "paragrafos": [
+        "Escada principal (identificador no mapa: 2-001) é escada no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Elevador, Sanitário Masculino, Sanitário Feminino. Área aproximada: 29 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Escada da torre (emergência)"
+      ],
+      "paragrafos": [
+        "Escada da torre (emergência) (identificador no mapa: 2-002) é escada no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. Compartilhado de Telecomunicações - sala 306, Lab. de Energia, Ambiente e Sociedade (LABENSO), Lab. Compartilhado de Telecomunicações - sala 305. Área aproximada: 24 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Computational Aerospace Simulations & Modeling Lab. (COSMOS)"
+      ],
+      "paragrafos": [
+        "Computational Aerospace Simulations & Modeling Lab. (COSMOS) (identificador no mapa: 304) é laboratório no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário Feminino, Sala 303, Sanitário Masculino. Área aproximada: 62 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Lab. Compartilhado de Telecomunicações - sala 305"
+      ],
+      "paragrafos": [
+        "Lab. Compartilhado de Telecomunicações - sala 305 (identificador no mapa: 305) é laboratório no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Elevador, Lab. Compartilhado de Telecomunicações - sala 306, Escada principal. Área aproximada: 59 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Lab. Compartilhado de Telecomunicações - sala 306"
+      ],
+      "paragrafos": [
+        "Lab. Compartilhado de Telecomunicações - sala 306 (identificador no mapa: 306) é laboratório no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. Compartilhado de Telecomunicações - sala 305, Escada da torre (emergência), Elevador. Área aproximada: 59 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Lab. de Energia, Ambiente e Sociedade (LABENSO)"
+      ],
+      "paragrafos": [
+        "Lab. de Energia, Ambiente e Sociedade (LABENSO) (identificador no mapa: 307) é laboratório no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala 308, Lab. Compartilhado de Telecomunicações - sala 306, Escada da torre (emergência). Área aproximada: 91 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Centro de Estudos, Desenvolvimento e Inovação em Software (CEDIS)"
+      ],
+      "paragrafos": [
+        "Centro de Estudos, Desenvolvimento e Inovação em Software (CEDIS) (identificador no mapa: 310) é laboratório no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Inteligência Artificial (AILAB), Sala 309, Escada principal. Área aproximada: 69 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Lab. de Inteligência Artificial (AILAB)"
+      ],
+      "paragrafos": [
+        "Lab. de Inteligência Artificial (AILAB) (identificador no mapa: 311) é laboratório no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Information Technology Research and Application Center (ITRAC), Centro de Estudos, Desenvolvimento e Inovação em Software (CEDIS), Sala 303. Área aproximada: 69 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Information Technology Research and Application Center (ITRAC)"
+      ],
+      "paragrafos": [
+        "Information Technology Research and Application Center (ITRAC) (identificador no mapa: 312) é laboratório no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Inteligência Artificial (AILAB), LAPPIS, LATEd e LIST (Engenharia de Software), Sala 302. Área aproximada: 69 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "LAPPIS, LATEd e LIST (Engenharia de Software)"
+      ],
+      "paragrafos": [
+        "LAPPIS, LATEd e LIST (Engenharia de Software) (identificador no mapa: 313) é laboratório no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Information Technology Research and Application Center (ITRAC), Sala 301, Lab. de Inteligência Artificial (AILAB). Área aproximada: 69 m². Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Sala 301"
+      ],
+      "paragrafos": [
+        "Sala 301 (identificador no mapa: 301) é sala no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala 302, LAPPIS, LATEd e LIST (Engenharia de Software), Sala 303. Área aproximada: 62 m². Observação do mapa: Uso da sala não encontrado na lista oficial de laboratórios (inferido). Pode ser sala de aula ou reunião da pós-graduação. Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Sala 302"
+      ],
+      "paragrafos": [
+        "Sala 302 (identificador no mapa: 302) é sala no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala 303, Sala 301, Information Technology Research and Application Center (ITRAC). Área aproximada: 62 m². Observação do mapa: Uso da sala não encontrado na lista oficial de laboratórios (inferido). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Sala 303"
+      ],
+      "paragrafos": [
+        "Sala 303 (identificador no mapa: 303) é sala no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala 302, Computational Aerospace Simulations & Modeling Lab. (COSMOS), Sanitário Feminino. Área aproximada: 62 m². Observação do mapa: Uso da sala não encontrado na lista oficial de laboratórios (inferido). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Sala 308"
+      ],
+      "paragrafos": [
+        "Sala 308 (identificador no mapa: 308) é sala no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala 309, Lab. de Energia, Ambiente e Sociedade (LABENSO), Elevador. Área aproximada: 91 m². Observação do mapa: Uso da sala não encontrado na lista oficial de laboratórios (inferido). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — LDTEA, 2º andar",
+        "Sala 309"
+      ],
+      "paragrafos": [
+        "Sala 309 (identificador no mapa: 309) é sala no 2º andar do prédio LDTEA, no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Centro de Estudos, Desenvolvimento e Inovação em Software (CEDIS), Escada principal, Sala 308. Área aproximada: 90 m². Observação do mapa: Uso da sala não encontrado na lista oficial de laboratórios (inferido). Atenção: a planta deste prédio é estimada (não há planta oficial); a posição do ambiente dentro do prédio é aproximada."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "source_id": "MAP-PRACA-CONTAINERS-SUL-0",
+  "predio_id": "praca-containers-sul",
+  "predio": "Praça dos Containers Sul",
+  "titulo_predio": "",
+  "andar": {
+    "nivel": 0,
+    "nome": "Térreo",
+    "codigo": "CS"
+  },
+  "planta_estimada": true,
+  "fonte_planta": "planta estimada (sem PDF): https://fcte.unb.br/homologa_laboratorios/ (FCTE: laboratórios nos containers 01, 03, 07, 08, 12, 13, 14 e 16); https://bdm.unb.br/bitstream/10483/36177/1/2023_ArthurDaSilvaAlves_tcc.pdf (TCC 2023: praça de container da FGA ao lado do LDTEA, duas fileiras de 32,5 x 6,5 m, foto dos módulos com cobertura metálica); Satélite Google (2025/26) reamostrado no sistema local: blocos de contêineres cobertos a oeste e sudoeste das fileiras da praça (sem contorno no OSM)",
+  "origem": {
+    "caminho": "frontend/public/assets/data/praca-containers-sul.geojson",
+    "sha256": "4adfc7baadb5a1e61592a25f633009456960fb78b197a1c7339454857af253cc",
+    "commit_coleta": "b1b8d3d3db5a928b93669ededf08544364c7ba1c"
+  },
+  "limitacoes": "Planta ESTIMADA pela equipe, sem planta oficial: contorno e divisão interna vêm de fotos, satélite e OpenStreetMap; nomes e números de laboratórios seguem as fontes citadas na ficha. A posição interna de cada ambiente pode estar errada. Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota.",
+  "ambientes": [
+    {
+      "id": "S01",
+      "nome": "Container S1",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0447664,
+        -15.990487
+      ],
+      "area_m2": 32.8,
+      "observacao": "Uso não identificado (módulo visto no satélite)."
+    },
+    {
+      "id": "S02",
+      "nome": "Container S2",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0447678,
+        -15.9905328
+      ],
+      "area_m2": 32.8,
+      "observacao": "Uso não identificado (módulo visto no satélite)."
+    },
+    {
+      "id": "S03",
+      "nome": "Container S3",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0447692,
+        -15.9905786
+      ],
+      "area_m2": 32.8,
+      "observacao": "Uso não identificado (módulo visto no satélite)."
+    },
+    {
+      "id": "S04",
+      "nome": "Container S4",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0447706,
+        -15.9906215
+      ],
+      "area_m2": 28.6,
+      "observacao": "Uso não identificado (módulo visto no satélite)."
+    },
+    {
+      "id": "S05",
+      "nome": "Container S5",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0447718,
+        -15.9906616
+      ],
+      "area_m2": 28.6,
+      "observacao": "Uso não identificado (módulo visto no satélite)."
+    },
+    {
+      "id": "S06",
+      "nome": "Container S6",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.044773,
+        -15.9907017
+      ],
+      "area_m2": 28.6,
+      "observacao": "Uso não identificado (módulo visto no satélite)."
+    },
+    {
+      "id": "S07",
+      "nome": "Container S7",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0447083,
+        -15.990761
+      ],
+      "area_m2": 27.9,
+      "observacao": "Uso não identificado (módulo visto no satélite)."
+    },
+    {
+      "id": "S08",
+      "nome": "Container S8",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0447096,
+        -15.990805
+      ],
+      "area_m2": 27.9,
+      "observacao": "Uso não identificado (módulo visto no satélite)."
+    },
+    {
+      "id": "S09",
+      "nome": "Container S9",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.044711,
+        -15.990849
+      ],
+      "area_m2": 27.9,
+      "observacao": "Uso não identificado (módulo visto no satélite)."
+    },
+    {
+      "id": "S10",
+      "nome": "Container S10",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0446302,
+        -15.99076
+      ],
+      "area_m2": 23.7,
+      "observacao": "Uso não identificado (módulo visto no satélite)."
+    },
+    {
+      "id": "S11",
+      "nome": "Container S11",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0446313,
+        -15.9907976
+      ],
+      "area_m2": 23.7,
+      "observacao": "Uso não identificado (módulo visto no satélite)."
+    },
+    {
+      "id": "G1",
+      "nome": "Galpão coberto (telhado ondulado)",
+      "categoria": "servico",
+      "andar": 0,
+      "coordenadas": [
+        -48.0446248,
+        -15.9908726
+      ],
+      "area_m2": 42.5,
+      "observacao": "Cobertura de telha ondulada vista no satélite; uso não identificado."
+    }
+  ]
+}

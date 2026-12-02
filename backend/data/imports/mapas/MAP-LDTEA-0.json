@@ -1,0 +1,213 @@
+{
+  "source_id": "MAP-LDTEA-0",
+  "predio_id": "ldtea",
+  "predio": "LDTEA",
+  "titulo_predio": "",
+  "andar": {
+    "nivel": 0,
+    "nome": "Térreo",
+    "codigo": "T"
+  },
+  "planta_estimada": true,
+  "fonte_planta": "planta estimada (sem PDF): https://fcte.unb.br/homologa_laboratorios/ (FCTE, lista de laboratórios: prédio, andar e sala de cada laboratório; LDTEA com salas 101-111 no térreo, 202-208 no 1º andar e 304-313 no 2º andar); https://labnvh.unb.br/espaco-fisico/ (LabNVH: Prédio LDTEA, sala 109, térreo); https://noticias.unb.br/images/Noticias/2024/Documentos/GAMA.pdf (Semana Universitária 2024: LDTEA sala 304, sala 312, Lab LATAME); https://fcte.unb.br/wp-content/uploads/2024/07/227__Conselho_FGA.pdf (salas de aula e reuniões do LDTEA administradas pela pós-graduação); https://noticias.unb.br/images/Artigos/FGA_15_anos_de_historia_e_uma_imensido_no_porvir.pdf (LDTEA = UEP, prédio de laboratórios de pesquisa); config/exteriores/ldtea.json (âncora, contorno OSM way 850330735, torre de escada em x 55-60, portas de vidro na fachada leste em x 30-35 e 46-48,5, três pavimentos com ~13,6 m); Entradas indicadas pela equipe na vista superior do campus, 18/11/2026. Conexões retas perpendiculares às fachadas; preservar os patamares e jardins existentes.",
+  "origem": {
+    "caminho": "frontend/public/assets/data/ldtea.geojson",
+    "sha256": "54eda5b5668fb1c9b968c5c1944d168343153aeb20321c61e19e7f20ee6ad30e",
+    "commit_coleta": "b1b8d3d3db5a928b93669ededf08544364c7ba1c"
+  },
+  "limitacoes": "Planta ESTIMADA pela equipe, sem planta oficial: contorno e divisão interna vêm de fotos, satélite e OpenStreetMap; nomes e números de laboratórios seguem as fontes citadas na ficha. A posição interna de cada ambiente pode estar errada. Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota.",
+  "ambientes": [
+    {
+      "id": "T-SF",
+      "nome": "Sanitário Feminino",
+      "categoria": "banheiro",
+      "andar": 0,
+      "coordenadas": [
+        -48.0442994,
+        -15.9904815
+      ],
+      "area_m2": 23.2,
+      "observacao": null
+    },
+    {
+      "id": "T-SM",
+      "nome": "Sanitário Masculino",
+      "categoria": "banheiro",
+      "andar": 0,
+      "coordenadas": [
+        -48.0442989,
+        -15.990458
+      ],
+      "area_m2": 23.2,
+      "observacao": null
+    },
+    {
+      "id": "T-003",
+      "nome": "Elevador",
+      "categoria": "elevador",
+      "andar": 0,
+      "coordenadas": [
+        -48.0442641,
+        -15.990408
+      ],
+      "area_m2": 4.6,
+      "observacao": null
+    },
+    {
+      "id": "T-001",
+      "nome": "Escada principal",
+      "categoria": "escada",
+      "andar": 0,
+      "coordenadas": [
+        -48.0442984,
+        -15.9904318
+      ],
+      "area_m2": 28.9,
+      "observacao": null
+    },
+    {
+      "id": "T-002",
+      "nome": "Escada da torre (emergência)",
+      "categoria": "escada",
+      "andar": 0,
+      "coordenadas": [
+        -48.0443067,
+        -15.9902145
+      ],
+      "area_m2": 23.5,
+      "observacao": null
+    },
+    {
+      "id": "101",
+      "nome": "Lab. Compartilhado de Nanotecnologia (LabNanotec) e Lab. de Tecnologias Limpas",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.044304,
+        -15.9906967
+      ],
+      "area_m2": 83.8,
+      "observacao": null
+    },
+    {
+      "id": "102",
+      "nome": "Lab. do Grupo de Mecânica Experimental e Computacional (GMEC)",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0443023,
+        -15.9906153
+      ],
+      "area_m2": 83.8,
+      "observacao": null
+    },
+    {
+      "id": "103",
+      "nome": "Lab. de Estruturas e Materiais Aeroespaciais (LEMA)",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0443005,
+        -15.9905339
+      ],
+      "area_m2": 83.8,
+      "observacao": null
+    },
+    {
+      "id": "104",
+      "nome": "Lab. de Sistemas Espaciais (LaSE)",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.044297,
+        -15.9903685
+      ],
+      "area_m2": 59.2,
+      "observacao": null
+    },
+    {
+      "id": "107",
+      "nome": "Lab. de Processos de Fabricação",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0441797,
+        -15.9903668
+      ],
+      "area_m2": 84.6,
+      "observacao": null
+    },
+    {
+      "id": "108",
+      "nome": "Lab. de Sistemas Espaciais (LaSE) - sala 108",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0441829,
+        -15.9905182
+      ],
+      "area_m2": 69.4,
+      "observacao": null
+    },
+    {
+      "id": "109",
+      "nome": "Lab. de Acústica e Vibrações (LabNVH)",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0441843,
+        -15.9905815
+      ],
+      "area_m2": 69.4,
+      "observacao": null
+    },
+    {
+      "id": "110",
+      "nome": "Lab. de Desempenho Automotivo e Lab. de Tribologia",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0441856,
+        -15.9906448
+      ],
+      "area_m2": 69.4,
+      "observacao": null
+    },
+    {
+      "id": "111",
+      "nome": "Automotive Research Center (ARC) e Lab. de Crashworthiness (LACEM)",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.044187,
+        -15.9907081
+      ],
+      "area_m2": 69.4,
+      "observacao": "Sala 111; a antessala do LTBIO também fica no 111."
+    },
+    {
+      "id": "105",
+      "nome": "Sala 105",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0442958,
+        -15.9903105
+      ],
+      "area_m2": 59.4,
+      "observacao": "Uso da sala não encontrado na lista oficial de laboratórios (inferido)."
+    },
+    {
+      "id": "106",
+      "nome": "Sala 106",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0441775,
+        -15.9902682
+      ],
+      "area_m2": 62.3,
+      "observacao": "Uso da sala não encontrado na lista oficial de laboratórios (inferido)."
+    }
+  ]
+}

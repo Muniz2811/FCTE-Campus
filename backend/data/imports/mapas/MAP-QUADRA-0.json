@@ -1,0 +1,33 @@
+{
+  "source_id": "MAP-QUADRA-0",
+  "predio_id": "quadra",
+  "predio": "Quadra",
+  "titulo_predio": "Quadra poliesportiva",
+  "andar": {
+    "nivel": 0,
+    "nome": "Térreo",
+    "codigo": "Q"
+  },
+  "planta_estimada": true,
+  "fonte_planta": "planta estimada (sem PDF): OpenStreetMap way 201928238 (leisure=pitch, sport=multi, name=Quadra Poliesportiva); Satélite Google 2025/26: quadra descoberta com alambrado, piso pintado (área de jogo ~19 x 28,7 m); https://fcte.unb.br/wp-content/uploads/2024/07/225__Conselho_FGA.pdf (festa junina dos estudantes na quadra poliesportiva); OSM way 302367610: o prédio vizinho ao norte é o RU, onde ficariam vestiários",
+  "origem": {
+    "caminho": "frontend/public/assets/data/quadra.geojson",
+    "sha256": "17823d3e1c6f185f274f8b6116cd13c02fc982415acfea264953a38717ee2f82",
+    "commit_coleta": "b1b8d3d3db5a928b93669ededf08544364c7ba1c"
+  },
+  "limitacoes": "Planta ESTIMADA pela equipe, sem planta oficial: contorno e divisão interna vêm de fotos, satélite e OpenStreetMap; nomes e números de laboratórios seguem as fontes citadas na ficha. A posição interna de cada ambiente pode estar errada. Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota.",
+  "ambientes": [
+    {
+      "id": "Q-001",
+      "nome": "Quadra poliesportiva (área de jogo)",
+      "categoria": "convivencia",
+      "andar": 0,
+      "coordenadas": [
+        -48.0440275,
+        -15.989958
+      ],
+      "area_m2": 540.5,
+      "observacao": "Piso pintado com linhas de basquete, futsal e vôlei (satélite); sem cobertura nem arquibancada visível."
+    }
+  ]
+}

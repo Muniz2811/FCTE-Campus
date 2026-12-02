@@ -9,7 +9,6 @@ Numeradores e denominadores sao explicitos; campos sem revisao permanecem N/A.
 import argparse
 import json
 import statistics
-from collections import defaultdict
 from pathlib import Path
 
 BRACOS = ('llm','rag','multiagente')

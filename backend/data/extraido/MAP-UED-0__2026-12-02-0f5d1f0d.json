@@ -1,0 +1,351 @@
+{
+  "source_id": "MAP-UED-0",
+  "versao": "2026-12-02-0f5d1f0d",
+  "sha256_original": "0f5d1f0d7fdd55e9189e3223c04b42bb3ad1613dd289e200d8f745816e5e82a1",
+  "url": "https://github.com/Muniz2811/FCTE-Campus/blob/main/backend/data/imports/mapas/MAP-UED-0.json",
+  "estrategia_chunking": "por_secao",
+  "secoes": [
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Sanitário 5 - Feminino"
+      ],
+      "paragrafos": [
+        "Sanitário 5 - Feminino (identificador no mapa: T-002) é banheiro (sanitário / WC) no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Limpeza, Sanitário 6 - Masculino, Escada Leste Norte. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Sanitário 6 - Masculino"
+      ],
+      "paragrafos": [
+        "Sanitário 6 - Masculino (identificador no mapa: T-021) é banheiro (sanitário / WC) no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Escada Leste Norte, Sanitário 5 - Feminino, Limpeza. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Sanitário 2 - Masculino"
+      ],
+      "paragrafos": [
+        "Sanitário 2 - Masculino (identificador no mapa: T-032) é banheiro (sanitário / WC) no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário 1 - Feminino, Rampa, Reparos. Área aproximada: 27 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Sanitário 1 - Feminino"
+      ],
+      "paragrafos": [
+        "Sanitário 1 - Feminino (identificador no mapa: T-038) é banheiro (sanitário / WC) no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário 2 - Masculino, Sala de Apoio, Rampa. Área aproximada: 27 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Cantina"
+      ],
+      "paragrafos": [
+        "Cantina (identificador no mapa: T-028) é área de convivência no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Rampa, Lab. de Hardware, Lab. de Física e Caracterização Eletromagnética de Materiais. Área aproximada: 13 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Estar/Copa Funcionários"
+      ],
+      "paragrafos": [
+        "Estar/Copa Funcionários (identificador no mapa: T-051) é área de convivência no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Escada Leste Sul, Lab. de Química Geral e Energia, Lab. de Mockup. Área aproximada: 49 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Elevador"
+      ],
+      "paragrafos": [
+        "Elevador (identificador no mapa: T-036) é elevador / plataforma elevatória no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Escada Central, Lab. de Software e Simulação, Lab. de Eletricidade e Energia. Área aproximada: 2 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Escada Leste Norte"
+      ],
+      "paragrafos": [
+        "Escada Leste Norte (identificador no mapa: T-023) é escada no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário 6 - Masculino, Área Técnica, Sanitário 5 - Feminino. Área aproximada: 13 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Escada Central"
+      ],
+      "paragrafos": [
+        "Escada Central (identificador no mapa: T-035) é escada no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Elevador, Lab. de Eletricidade e Energia, Lab. de Física e Caracterização Eletromagnética de Materiais 2. Área aproximada: 20 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Escada Leste Sul"
+      ],
+      "paragrafos": [
+        "Escada Leste Sul (identificador no mapa: T-044) é escada no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Estar/Copa Funcionários, Lab. de Mockup, Lab. de Química Geral e Energia. Área aproximada: 14 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Lab. de Hardware"
+      ],
+      "paragrafos": [
+        "Lab. de Hardware (identificador no mapa: T-004) é laboratório no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Apoio, Lab. de Hardware 2, Cantina. Área aproximada: 55 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Lab. de Hardware 2"
+      ],
+      "paragrafos": [
+        "Lab. de Hardware 2 (identificador no mapa: T-006) é laboratório no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Apoio, Lab. de Software e Simulação, Lab. de Hardware. Área aproximada: 54 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Lab. de Software e Simulação"
+      ],
+      "paragrafos": [
+        "Lab. de Software e Simulação (identificador no mapa: T-007) é laboratório no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Hardware 2, Sala de Apoio, Elevador. Área aproximada: 111 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Lab. de Termociência e Energia - Módulo 2"
+      ],
+      "paragrafos": [
+        "Lab. de Termociência e Energia - Módulo 2 (identificador no mapa: T-031) é laboratório no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Termociência e Energia - Módulo 1, Rack, Sala Técnica 1. Área aproximada: 53 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Lab. de Mockup"
+      ],
+      "paragrafos": [
+        "Lab. de Mockup (identificador no mapa: T-039) é laboratório no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Área Técnica, Escada Leste Sul, Rampa. Área aproximada: 124 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Lab. de Termociência e Energia - Módulo 1"
+      ],
+      "paragrafos": [
+        "Lab. de Termociência e Energia - Módulo 1 (identificador no mapa: T-040) é laboratório no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Termociência e Energia - Módulo 2, Apoio, Lab. de Materiais. Área aproximada: 54 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Lab. de Física e Caracterização Eletromagnética de Materiais"
+      ],
+      "paragrafos": [
+        "Lab. de Física e Caracterização Eletromagnética de Materiais (identificador no mapa: T-045) é laboratório no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Rampa, Lab. de Física e Caracterização Eletromagnética de Materiais 2, Cantina. Área aproximada: 56 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Lab. de Física e Caracterização Eletromagnética de Materiais 2"
+      ],
+      "paragrafos": [
+        "Lab. de Física e Caracterização Eletromagnética de Materiais 2 (identificador no mapa: T-047) é laboratório no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Eletricidade e Energia, Lab. de Física e Caracterização Eletromagnética de Materiais, Escada Central. Área aproximada: 55 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Lab. de Eletricidade e Energia"
+      ],
+      "paragrafos": [
+        "Lab. de Eletricidade e Energia (identificador no mapa: T-048) é laboratório no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Física e Caracterização Eletromagnética de Materiais 2, Escada Central, Elevador. Área aproximada: 96 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Lab. de Materiais"
+      ],
+      "paragrafos": [
+        "Lab. de Materiais (identificador no mapa: T-049) é laboratório no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Apoio, Lab. de Termociência e Energia - Módulo 1, Sala de Apoio. Área aproximada: 55 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Lab. de Química Geral e Energia"
+      ],
+      "paragrafos": [
+        "Lab. de Química Geral e Energia (identificador no mapa: T-055) é laboratório no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala de Apoio, Estar/Copa Funcionários, Sanitário 1 - Feminino. Área aproximada: 59 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Rampa"
+      ],
+      "paragrafos": [
+        "Rampa (identificador no mapa: T-033) é rampa no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Área Técnica, Escada Leste Norte, Lab. de Mockup. Área aproximada: 46 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Rampa"
+      ],
+      "paragrafos": [
+        "Rampa (identificador no mapa: T-064) é rampa no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Física e Caracterização Eletromagnética de Materiais, Cantina, Lab. de Física e Caracterização Eletromagnética de Materiais 2. Área aproximada: 78 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Sala de Apoio"
+      ],
+      "paragrafos": [
+        "Sala de Apoio (identificador no mapa: T-005) é sala no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Hardware 2, Lab. de Hardware, Lab. de Software e Simulação. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Sala de Apoio"
+      ],
+      "paragrafos": [
+        "Sala de Apoio (identificador no mapa: T-050) é sala no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Química Geral e Energia, Apoio, Sanitário 1 - Feminino. Área aproximada: 7 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Apoio"
+      ],
+      "paragrafos": [
+        "Apoio (identificador no mapa: T-065) é sala no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Lab. de Materiais, Lab. de Termociência e Energia - Módulo 1, Sala de Apoio. Área aproximada: 6 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Sala Técnica 1"
+      ],
+      "paragrafos": [
+        "Sala Técnica 1 (identificador no mapa: T-008) é área de serviço no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala Técnica 2, Rack, Lab. de Termociência e Energia - Módulo 2. Área aproximada: 24 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Sala Técnica 2"
+      ],
+      "paragrafos": [
+        "Sala Técnica 2 (identificador no mapa: T-009) é área de serviço no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Rack, Sala Técnica 1, Apoio Técnico. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Apoio Técnico"
+      ],
+      "paragrafos": [
+        "Apoio Técnico (identificador no mapa: T-010) é área de serviço no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Apoio Técnico 2, Apoio Técnico 3, Almoxarifado. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Apoio Técnico 3"
+      ],
+      "paragrafos": [
+        "Apoio Técnico 3 (identificador no mapa: T-011) é área de serviço no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Almoxarifado, Apoio Técnico 2, Apoio Técnico. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Almoxarifado"
+      ],
+      "paragrafos": [
+        "Almoxarifado (identificador no mapa: T-012) é área de serviço no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Apoio Técnico 3, Depósito, Reparos. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Depósito"
+      ],
+      "paragrafos": [
+        "Depósito (identificador no mapa: T-013) é área de serviço no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Almoxarifado, Reparos, Limpeza. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Limpeza"
+      ],
+      "paragrafos": [
+        "Limpeza (identificador no mapa: T-014) é área de serviço no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sanitário 5 - Feminino, Depósito, Sanitário 6 - Masculino. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Rack"
+      ],
+      "paragrafos": [
+        "Rack (identificador no mapa: T-016) é área de serviço no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Sala Técnica 2, Sala Técnica 1, Lab. de Termociência e Energia - Módulo 2. Área aproximada: 5 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Reparos"
+      ],
+      "paragrafos": [
+        "Reparos (identificador no mapa: T-019) é área de serviço no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Depósito, Almoxarifado, Limpeza. Área aproximada: 15 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Área Técnica"
+      ],
+      "paragrafos": [
+        "Área Técnica (identificador no mapa: T-027) é área de serviço no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Escada Leste Norte, Rampa, Sanitário 6 - Masculino. Área aproximada: 24 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Apoio Técnico 2"
+      ],
+      "paragrafos": [
+        "Apoio Técnico 2 (identificador no mapa: T-058) é área de serviço no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Apoio Técnico 3, Apoio Técnico, Almoxarifado. Área aproximada: 16 m²."
+      ]
+    },
+    {
+      "caminho": [
+        "Mapa interno — UED, Térreo",
+        "Área Técnica"
+      ],
+      "paragrafos": [
+        "Área Técnica (identificador no mapa: T-061) é área de serviço no térreo do prédio UED (Unidade de Ensino e Docência), no campus Gama da FCTE/UnB. Perto de (no desenho do mapa): Escada Leste Norte, Lab. de Mockup, Sanitário 6 - Masculino. Área aproximada: 9 m²."
+      ]
+    }
+  ]
+}

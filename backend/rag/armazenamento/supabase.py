@@ -48,16 +48,6 @@ class IndiceSupabase:
             raise ValueError('Coleção ausente no Supabase. Execute a migração com --enviar primeiro.')
         return linhas[0]['manifesto']
 
-    def manifesto_ativo(self, colecao_logica: str) -> dict:
-        linhas = self._requisitar('GET', 'fcte_rag_colecoes', params={
-            'colecao_logica': 'eq.' + colecao_logica, 'ativa': 'eq.true',
-            'select': 'manifesto', 'limit': '1'}).json()
-        if not linhas:
-            raise ValueError('Nenhuma base ativa no Supabase. Execute a migração com --enviar.')
-        manifesto = linhas[0]['manifesto']
-        self.colecao = manifesto['indice']['colecao']
-        return manifesto
-
     def manifesto_compativel(self, colecao_logica: str, sha_chunks: str, sha_catalogo: str) -> dict:
         """Cada deploy abre seu snapshot, inclusive durante uma atualização gradual."""
         linhas = self._requisitar('GET', 'fcte_rag_colecoes', params={

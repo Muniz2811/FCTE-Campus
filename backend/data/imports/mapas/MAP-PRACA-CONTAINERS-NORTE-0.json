@@ -1,0 +1,213 @@
+{
+  "source_id": "MAP-PRACA-CONTAINERS-NORTE-0",
+  "predio_id": "praca-containers-norte",
+  "predio": "Praça dos Containers Norte",
+  "titulo_predio": "",
+  "andar": {
+    "nivel": 0,
+    "nome": "Térreo",
+    "codigo": "CN"
+  },
+  "planta_estimada": true,
+  "fonte_planta": "planta estimada (sem PDF): https://fcte.unb.br/homologa_laboratorios/ (FCTE: laboratórios nos containers 01, 03, 07, 08, 12, 13, 14 e 16); https://bdm.unb.br/bitstream/10483/36177/1/2023_ArthurDaSilvaAlves_tcc.pdf (TCC 2023: praça de container da FGA ao lado do LDTEA, duas fileiras de 32,5 x 6,5 m, foto dos módulos com cobertura metálica); https://fga.unb.br/wp-content/uploads/2024/07/239__Conselho_FGA.pdf e https://fcte.unb.br/wp-content/uploads/2024/07/241__Conselho_FGA.pdf (emenda de R$ 700 mil para implantar a Praça de Containers; projeto da INFRA/CEPLAN); https://fcte.unb.br/2025/05/09/conclusao-da-obra-de-nivelamento-do-terreno-da-fcte-campus-unb-gama/ (terreno nivelado entre LDTEA, UED e a praça dos containers); Satélite Google (2025/26) reamostrado no sistema local: posição e tamanho das fileiras; OSM ways 1107122535 (Cocreation lab), 1107122537, 1107122538, 1107122540, 1494414576 (lab) e 1107122549 (jardim)",
+  "origem": {
+    "caminho": "frontend/public/assets/data/praca-containers-norte.geojson",
+    "sha256": "91db8e0e5a16ad03dc12b6d3b2c50351098acf314bfa9a2fd92ce13ca1b78d87",
+    "commit_coleta": "b1b8d3d3db5a928b93669ededf08544364c7ba1c"
+  },
+  "limitacoes": "Planta ESTIMADA pela equipe, sem planta oficial: contorno e divisão interna vêm de fotos, satélite e OpenStreetMap; nomes e números de laboratórios seguem as fontes citadas na ficha. A posição interna de cada ambiente pode estar errada. Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota.",
+  "ambientes": [
+    {
+      "id": "C01",
+      "nome": "Container 01 - Lab. de Inteligência Artificial (AILAB)",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0444536,
+        -15.9904325
+      ],
+      "area_m2": 26.5,
+      "observacao": "Número do container na fachada inferido pela ordem (não confirmado no local)."
+    },
+    {
+      "id": "C03",
+      "nome": "Container 03 - Lab. de Ensaio de Motores (LEM)",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0444562,
+        -15.9905162
+      ],
+      "area_m2": 26.5,
+      "observacao": "Número do container na fachada inferido pela ordem (não confirmado no local)."
+    },
+    {
+      "id": "C07",
+      "nome": "Container 07 - Chemical Propulsion Laboratory (CPL)",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0444614,
+        -15.9906834
+      ],
+      "area_m2": 26.5,
+      "observacao": "Número do container na fachada inferido pela ordem (não confirmado no local)."
+    },
+    {
+      "id": "C08",
+      "nome": "Container 08 - Lab. de Sistemas Hidráulicos e Pneumáticos",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0444627,
+        -15.9907252
+      ],
+      "area_m2": 26.5,
+      "observacao": "Número do container na fachada inferido pela ordem (não confirmado no local)."
+    },
+    {
+      "id": "C12",
+      "nome": "Container 12 - Laboratório Livre",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0446251,
+        -15.9905962
+      ],
+      "area_m2": 26.3,
+      "observacao": "Número do container na fachada inferido pela ordem (não confirmado no local)."
+    },
+    {
+      "id": "C13",
+      "nome": "Container 13 - Lab. de Inteligência Artificial (AILAB)",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0446238,
+        -15.9905547
+      ],
+      "area_m2": 26.3,
+      "observacao": "Número do container na fachada inferido pela ordem (não confirmado no local)."
+    },
+    {
+      "id": "C14",
+      "nome": "Container 14 - Lab. de Sistemas e Controle (SISCO)",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0446225,
+        -15.9905132
+      ],
+      "area_m2": 26.3,
+      "observacao": "Número do container na fachada inferido pela ordem (não confirmado no local)."
+    },
+    {
+      "id": "C16",
+      "nome": "Container 16 - Information Technology Research and Application Center (ITRAC)",
+      "categoria": "laboratorio",
+      "andar": 0,
+      "coordenadas": [
+        -48.0446199,
+        -15.9904303
+      ],
+      "area_m2": 26.3,
+      "observacao": "Número do container na fachada inferido pela ordem (não confirmado no local)."
+    },
+    {
+      "id": "C02",
+      "nome": "Container 02",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0444549,
+        -15.9904743
+      ],
+      "area_m2": 26.5,
+      "observacao": "Número do container na fachada inferido pela ordem (não confirmado no local)."
+    },
+    {
+      "id": "C04",
+      "nome": "Container 04",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0444575,
+        -15.990558
+      ],
+      "area_m2": 26.5,
+      "observacao": "Número do container na fachada inferido pela ordem (não confirmado no local)."
+    },
+    {
+      "id": "C05",
+      "nome": "Container 05",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0444588,
+        -15.9905998
+      ],
+      "area_m2": 26.5,
+      "observacao": "Número do container na fachada inferido pela ordem (não confirmado no local)."
+    },
+    {
+      "id": "C06",
+      "nome": "Container 06",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0444601,
+        -15.9906416
+      ],
+      "area_m2": 26.5,
+      "observacao": "Número do container na fachada inferido pela ordem (não confirmado no local)."
+    },
+    {
+      "id": "C09",
+      "nome": "Container 09",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.044629,
+        -15.9907205
+      ],
+      "area_m2": 26.3,
+      "observacao": "Número do container na fachada inferido pela ordem (não confirmado no local)."
+    },
+    {
+      "id": "C10",
+      "nome": "Container 10",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0446277,
+        -15.9906791
+      ],
+      "area_m2": 26.2,
+      "observacao": "Número do container na fachada inferido pela ordem (não confirmado no local)."
+    },
+    {
+      "id": "C11",
+      "nome": "Container 11",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0446264,
+        -15.9906376
+      ],
+      "area_m2": 26.3,
+      "observacao": "Número do container na fachada inferido pela ordem (não confirmado no local)."
+    },
+    {
+      "id": "C15",
+      "nome": "Container 15 - Cocreation Lab (Polo Ipê Roxo)",
+      "categoria": "sala",
+      "andar": 0,
+      "coordenadas": [
+        -48.0446212,
+        -15.9904717
+      ],
+      "area_m2": 26.2,
+      "observacao": "Nome do OSM (way 1107122535) e programa Cocreation Lab DF, polo Ipê Roxo na FGA."
+    }
+  ]
+}
