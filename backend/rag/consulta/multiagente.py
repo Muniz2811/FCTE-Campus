@@ -21,7 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from rag import telemetria
 from rag.armazenamento.manifesto import gravar_json
 from rag.config import caminho_projeto
-from rag.consulta.busca import buscar
+from rag.consulta.busca import buscar, grupo_de_fonte
 from rag.consulta.conversa import contexto_da_consulta, consulta_contextualizada
 from rag.consulta.geracao import FalhaGeracao, SaidaGerador, fonte_publica, resolver_resposta
 
@@ -108,7 +108,7 @@ def selecionar_evidencias(candidatos_por_busca: list[list[dict]], limites: 'Limi
             if posicao >= len(itens) or len(trechos) >= limite:
                 continue
             trecho = itens[posicao]
-            cid, source = trecho['chunk_id'], trecho['source_id']
+            cid, source = trecho['chunk_id'], grupo_de_fonte(trecho['source_id'])
             if cid in ids:
                 descartes.append({'chunkId': cid, 'motivo': 'duplicado'})
                 continue

@@ -47,14 +47,14 @@ def acha(textos_por_id: dict, ids: list[str], fonte: str, amb: str | None) -> bo
 
 
 def com_espera(fn, tentativas=4):
-    """Cota por minuto do Gemini: espera e repete; falha técnica não vira 'não sabe'."""
+    """Cota (429) ou sobrecarga (503) do Gemini: espera e repete; falha técnica não vira 'não sabe'."""
     for n in range(tentativas):
         try:
             return fn()
         except Exception as erro:
-            if '429' not in str(getattr(erro, 'status', '')) and 'Cota' not in str(erro) or n == tentativas - 1:
+            if getattr(erro, 'status', None) not in (429, 503) or n == tentativas - 1:
                 raise
-            print(f'  cota do Gemini, esperando {30 * (n + 1)} s', flush=True)
+            print(f'  Gemini {erro.status}, esperando {30 * (n + 1)} s', flush=True)
             time.sleep(30 * (n + 1))
 
 

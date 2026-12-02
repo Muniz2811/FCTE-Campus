@@ -8,13 +8,20 @@ from rag.consulta.busca_lexical import ordenar_bm25, fundir_rrf
 from rag import telemetria
 
 
+def grupo_de_fonte(source_id: str) -> str:
+    """Fonte para o limite por fonte. As fichas do mapa (uma por prédio/andar, MAP-*) contam
+    como uma fonte só: senão várias salas ocupam a lista e expulsam os documentos."""
+    return 'MAP' if source_id.startswith('MAP-') else source_id
+
+
 def selecionar_diversos(candidatos: list[dict], top_k: int, max_por_fonte: int) -> list[dict]:
     escolhidos, por_fonte = [], Counter()
     for trecho in candidatos:
-        if por_fonte[trecho['source_id']] >= max_por_fonte:
+        grupo = grupo_de_fonte(trecho['source_id'])
+        if por_fonte[grupo] >= max_por_fonte:
             continue
         escolhidos.append(trecho)
-        por_fonte[trecho['source_id']] += 1
+        por_fonte[grupo] += 1
         if len(escolhidos) == top_k:
             break
     # Não relaxar o limite para completar cinco com mais trechos da mesma fonte.
