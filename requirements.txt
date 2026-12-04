@@ -1,0 +1,2 @@
+# Vercel (função api/index.py): só as dependências do RAG light, sem modelos locais.
+-r backend/requirements-api.txt

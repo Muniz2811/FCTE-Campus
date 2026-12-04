@@ -1,0 +1,17 @@
+# Fora do deploy do Vercel: modelos, índices locais, ambientes e dados privados.
+**/.cache
+**/.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.env
+**/.env.*
+backend/data/index
+backend/data/execucoes
+backend/data/originais
+backend/data/fichas
+backend/data/extraido
+backend/tests
+tooling
+.agents
+mlruns

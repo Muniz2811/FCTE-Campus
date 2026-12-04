@@ -114,8 +114,12 @@ def create_app(factory=criar_servico, *, acesso=None, grade=None):
     host_render = os.environ.get('RENDER_EXTERNAL_HOSTNAME', '').strip()
     if host_render and host_render not in hosts:
         hosts.append(host_render)
+    # Vercel: o domínio de produção e o de cada deploy chegam por variável de ambiente.
+    hosts_vercel = [os.environ.get(k, '').strip() for k in ('VERCEL_PROJECT_PRODUCTION_URL', 'VERCEL_BRANCH_URL', 'VERCEL_URL')]
+    hosts += [h for h in hosts_vercel if h and h not in hosts]
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
     origens = set(ambiente.get('RAG_ALLOWED_ORIGINS', 'http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:4173,http://localhost:4173').split(','))
+    origens |= {f'https://{h}' for h in hosts_vercel if h}
 
     @app.middleware('http')
     async def proteger(request, call_next):

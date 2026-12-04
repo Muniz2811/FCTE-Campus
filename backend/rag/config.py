@@ -35,6 +35,10 @@ def carregar_config(caminho: Path | str | None = None) -> dict:
         multi['padrao'] = True
     elif forcado in ('0', 'false', 'nao', 'não') or config['perfil'] == 'light':
         multi['padrao'] = False
+    # Onde ficam os registros de cada pergunta. Em hospedagem com disco só de leitura (Vercel),
+    # RAG_EXECUCOES_DIR=/tmp/execucoes: vale enquanto a instância vive (some quando ela é reciclada).
+    if ambiente.get('RAG_EXECUCOES_DIR'):
+        config['caminhos']['execucoes'] = ambiente['RAG_EXECUCOES_DIR']
     return config
 
 

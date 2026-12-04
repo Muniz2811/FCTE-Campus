@@ -43,7 +43,7 @@ class Acesso:
         def obter(nome, padrao=''):
             return os.environ.get(nome, valores.get(nome) or padrao)
         hosts = {h.strip() for h in obter('RAG_ALLOWED_HOSTS', '127.0.0.1,localhost,[::1]').split(',') if h.strip()}
-        publico = bool(hosts - LOCAL_HOSTS) or os.environ.get('RENDER', '').lower() == 'true'
+        publico = bool(hosts - LOCAL_HOSTS) or os.environ.get('RENDER', '').lower() == 'true' or os.environ.get('VERCEL') == '1'
         flag = obter('RAG_REQUIRE_AUTH', 'true' if publico else 'false').strip().lower()
         if flag not in {'true', 'false'}:
             raise ValueError('RAG_REQUIRE_AUTH deve ser true ou false.')

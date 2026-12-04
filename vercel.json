@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 300,
+      "includeFiles": "backend/{rag,config,data/catalogo,data/chunks,data/imports/mapas,avaliacao/resultados/semana3-llm-rag-20261112-v1}/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/perguntar", "destination": "/api/index" },
+    { "source": "/api/:path*", "destination": "/api/index" }
+  ]
+}
