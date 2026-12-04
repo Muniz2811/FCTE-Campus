@@ -1,2 +1,11 @@
-# Vercel (função api/index.py): só as dependências do RAG light, sem modelos locais.
--r backend/requirements-api.txt
+# Vercel (função api/index.py): as dependências do RAG light, sem modelos locais.
+# Cópia de backend/requirements-api.txt (o Vercel não lê '-r'); tests/test_vercel.py confere que estão iguais.
+pyyaml==6.0.2
+httpx==0.28.1
+tzdata==2025.2
+fastapi==0.162.0
+uvicorn==0.54.0
+python-dotenv==1.2.4
+pymupdf==1.26.6
+pillow==13.0.0
+python-multipart==0.0.34

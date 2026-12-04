@@ -31,3 +31,9 @@ def test_entrada_do_vercel_sobe_sem_lifespan(monkeypatch, tmp_path):
     assert hasattr(entrada._rag.state, 'rag')                   # a inicialização rodou
     from rag.config import carregar_config
     assert carregar_config()['caminhos']['execucoes'] == str(tmp_path / 'execucoes')
+
+
+def test_requirements_da_raiz_igual_ao_do_light():
+    """O Vercel lê requirements.txt da raiz e não aceita '-r': a lista é copiada do light."""
+    pacotes = lambda p: sorted(l.strip() for l in p.read_text(encoding='utf-8').splitlines() if l.strip() and not l.lstrip().startswith('#'))
+    assert pacotes(RAIZ / 'requirements.txt') == pacotes(RAIZ / 'backend' / 'requirements-api.txt')
