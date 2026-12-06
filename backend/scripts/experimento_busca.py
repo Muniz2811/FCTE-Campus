@@ -137,7 +137,7 @@ def main() -> int:
     mlflow = None
     if telemetria.iniciar():
         import mlflow
-        mlflow.set_experiment('fcte-campus-experimentos')
+        mlflow.set_experiment(telemetria.nome_experimento('fcte-campus-experimentos'))
     resultados = {}
     pai = mlflow.start_run(run_name=pasta.name, tags={'tipo': 'experimento_busca', 'indice': servico.info['baseVersion']}) if mlflow else None
     try:

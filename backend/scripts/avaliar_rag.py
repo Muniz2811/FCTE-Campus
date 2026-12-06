@@ -135,14 +135,16 @@ def executar(args):
 
 def _mlflow():
     """MLflow só quando pedido (--mlflow) e configurado; a rodada nunca depende dele."""
+    from rag.telemetria import carregar_destino, nome_experimento
+    carregar_destino()
     uri = os.environ.get('MLFLOW_TRACKING_URI')
     if not uri:
-        print('--mlflow ignorado: defina MLFLOW_TRACKING_URI (ex.: http://127.0.0.1:5001)')
+        print('--mlflow ignorado: defina MLFLOW_TRACKING_URI (ex.: http://127.0.0.1:5001 ou databricks)')
         return None
     os.environ.setdefault('MLFLOW_DISABLE_AGENT_HINT', '1')
     import mlflow
     mlflow.set_tracking_uri(uri)
-    mlflow.set_experiment(os.environ.get('RAG_MLFLOW_AVALIACAO', 'fcte-campus-avaliacao'))
+    mlflow.set_experiment(nome_experimento(os.environ.get('RAG_MLFLOW_AVALIACAO', 'fcte-campus-avaliacao')))
     return mlflow
 
 

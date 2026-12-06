@@ -2,6 +2,9 @@
 
 Uso depois de trocar o banco do MLflow (ex.: SQLite -> Postgres do Supabase):
   MLFLOW_TRACKING_URI=http://127.0.0.1:5001 python scripts/reimportar_mlflow.py
+Para o Databricks: MLFLOW_TRACKING_URI=databricks, DATABRICKS_HOST e DATABRICKS_TOKEN no backend/.env
+(os experimentos ficam em /Shared ou em RAG_MLFLOW_PASTA):
+  .venv/Scripts/python scripts/reimportar_mlflow.py
 
 Cada pasta vira run(s) com a tag `rodada=<pasta>`; rodar de novo pula o que já existe.
   - metricas.json com `bracos`  -> run por braço, contagens conferidas (exportar_mlflow.py)
@@ -21,6 +24,8 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 sys.path.insert(0, str(RAIZ / 'scripts'))
 os.environ.setdefault('MLFLOW_DISABLE_AGENT_HINT', '1')
+from rag.telemetria import carregar_destino, nome_experimento  # noqa: E402
+carregar_destino()   # MLFLOW_TRACKING_URI/DATABRICKS_* do backend/.env
 os.environ.setdefault('MLFLOW_TRACKING_URI', 'http://127.0.0.1:5001')
 
 import mlflow  # noqa: E402
@@ -30,7 +35,7 @@ import avaliar_rag  # noqa: E402
 import exportar_mlflow  # noqa: E402
 
 RESULTADOS = RAIZ / 'avaliacao/resultados'
-EXP_AVALIACAO, EXP_EXPERIMENTOS = 'fcte-campus-avaliacao', 'fcte-campus-experimentos'
+EXP_AVALIACAO, EXP_EXPERIMENTOS = nome_experimento('fcte-campus-avaliacao'), nome_experimento('fcte-campus-experimentos')
 
 
 def ja_importada(cliente: MlflowClient, experimento: str, rodada: str) -> bool:

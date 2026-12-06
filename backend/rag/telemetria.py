@@ -8,9 +8,16 @@ Conteúdo (pergunta, trechos, rascunhos, pareceres) só entra no trace com
 `RAG_TRACE_CONTEUDO=1` (Mac de avaliação). Sem isso, o trace guarda IDs, contagens,
 decisões, tempos e tokens. Os atributos seguem as convenções GenAI do OpenTelemetry
 (`gen_ai.*`), para o mesmo span poder ir a um coletor OTLP no futuro.
+
+Destinos: um servidor MLflow (`MLFLOW_TRACKING_URI=http://127.0.0.1:5001`) ou o MLflow do
+Databricks (`MLFLOW_TRACKING_URI=databricks` + `DATABRICKS_HOST` + `DATABRICKS_TOKEN`, por HTTPS).
+No Databricks o experimento precisa de um caminho do workspace: os nomes ganham a pasta
+`RAG_MLFLOW_PASTA` (padrão `/Shared`, visível para todo o workspace). Essas variáveis podem
+ficar no backend/.env (carregar_destino).
 """
 from __future__ import annotations
 
+import contextvars
 import logging
 import os
 import time
@@ -24,6 +31,45 @@ _ultima_tentativa = 0.0   # religar sem travar cada pedido quando o servidor vol
 _ESPERA_RELIGAR_S = 60.0
 
 
+# De onde veio a pergunta: 'site' (chat do FCTE Campus) ou 'coleta-fcte' (integração com token).
+# A API marca por requisição (rag/api.py) e todo trace sai com a tag `origem`.
+_origem: contextvars.ContextVar[str] = contextvars.ContextVar('origem', default='site')
+
+
+def definir_origem(origem: str) -> contextvars.Token:
+    return _origem.set(origem)
+
+
+def origem_atual() -> str:
+    return _origem.get()
+
+
+_DESTINO = ('MLFLOW_TRACKING_URI', 'DATABRICKS_HOST', 'DATABRICKS_TOKEN', 'RAG_MLFLOW_PASTA', 'RAG_TRACE_CONTEUDO')
+
+
+def carregar_destino() -> None:
+    """Traz do backend/.env as variáveis do MLflow/Databricks que o processo não recebeu.
+    Nos testes (pytest) não: eles sobem a API de verdade e mandariam traces falsos para o Databricks."""
+    if 'PYTEST_CURRENT_TEST' in os.environ:
+        return
+    try:
+        from rag.config import ambiente_backend
+        ambiente = ambiente_backend()
+    except Exception:  # sem config (teste isolado): fica só o ambiente do processo
+        return
+    for chave in _DESTINO:
+        if not os.environ.get(chave) and ambiente.get(chave):
+            os.environ[chave] = str(ambiente[chave]).strip()
+
+
+def nome_experimento(nome: str) -> str:
+    """'fcte-campus-rag' -> '/Shared/fcte-campus-rag' no Databricks (ou a pasta de RAG_MLFLOW_PASTA)."""
+    pasta = os.environ.get('RAG_MLFLOW_PASTA', '').strip()
+    if not pasta and os.environ.get('MLFLOW_TRACKING_URI', '').strip().startswith('databricks'):
+        pasta = '/Shared'
+    return f"{pasta.rstrip('/')}/{nome}" if pasta and not nome.startswith('/') else nome
+
+
 def conteudo_ativo() -> bool:
     return os.environ.get('RAG_TRACE_CONTEUDO', '').strip().lower() in ('1', 'true', 'sim')
 
@@ -33,6 +79,7 @@ def iniciar() -> bool:
     global _mlflow, _ultima_tentativa
     if _mlflow is not None:
         return True
+    carregar_destino()
     uri = os.environ.get('MLFLOW_TRACKING_URI', '').strip()
     if not uri:
         return False
@@ -55,7 +102,7 @@ def iniciar() -> bool:
         return False
     try:
         mlflow.set_tracking_uri(uri)
-        mlflow.set_experiment(os.environ.get('RAG_MLFLOW_EXPERIMENT', 'fcte-campus-rag'))
+        mlflow.set_experiment(nome_experimento(os.environ.get('RAG_MLFLOW_EXPERIMENT', 'fcte-campus-rag')))
     except Exception as erro:  # servidor fora do ar, URI inválida, permissão
         log.warning('Telemetria desligada por enquanto (%s); tento de novo em %ss.', type(erro).__name__, int(_ESPERA_RELIGAR_S))
         return False
@@ -165,11 +212,11 @@ def marcar_trace(*, request_id: str, previous_request_id: str | None = None, mod
     if _mlflow is None or trace_atual() is None:
         return
     try:
-        metadados = {'requestId': request_id, 'modo': modo}
+        metadados = {'requestId': request_id, 'modo': modo, 'origem': origem_atual()}
         if previous_request_id:
             metadados['previousRequestId'] = previous_request_id
         _mlflow.update_current_trace(
-            client_request_id=request_id, tags={'modo': modo, **{k: str(v) for k, v in (tags or {}).items()}},
+            client_request_id=request_id, tags={'modo': modo, 'origem': origem_atual(), **{k: str(v) for k, v in (tags or {}).items()}},
             metadata=metadados,
             request_preview=pergunta[:300] if pergunta and conteudo_ativo() else None,
             response_preview=resposta[:300] if resposta and conteudo_ativo() else None)

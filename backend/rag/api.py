@@ -7,7 +7,7 @@ import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from dotenv import dotenv_values
 from fastapi import FastAPI, File, Form, UploadFile
@@ -138,6 +138,9 @@ def create_app(factory=criar_servico, *, acesso=None, grade=None):
         bloqueio = await acesso.proteger(request)
         if bloqueio is not None:
             return bloqueio
+        # Chamada com token (Coleta FCTE pelo túnel) ou sem (chat do site): vira a tag `origem` do trace.
+        integracao = request.url.path == '/perguntar' or bool(request.headers.get('authorization'))
+        telemetria.definir_origem('coleta-fcte' if integracao else 'site')
         resposta = await call_next(request)
         resposta.headers['Cache-Control'] = 'no-store' if request.url.path.startswith('/api/') or request.url.path == '/perguntar' else 'no-cache'
         resposta.headers['X-Content-Type-Options'] = 'nosniff'
@@ -178,8 +181,14 @@ def create_app(factory=criar_servico, *, acesso=None, grade=None):
             if servico is None:
                 raise FalhaGeracao('O RAG do Grupo 09 está indisponível.', 503)
             if entrada.contexto.navegacao is not None:
-                resultado = consultar_locais(entrada.contexto.navegacao, servico.config, servico.info['baseVersion'])
-                resultado['tempo_ms'] = int((time.monotonic() - inicio) * 1000)
+                # Localização/rota pedida pelo Coleta: também vira trace (antes só as perguntas documentais).
+                with telemetria.span('navegacao', 'RETRIEVER', entradas={'pedido': entrada.contexto.navegacao.model_dump(mode='json')}) as sp:
+                    resultado = consultar_locais(entrada.contexto.navegacao, servico.config, servico.info['baseVersion'])
+                    resultado['tempo_ms'] = int((time.monotonic() - inicio) * 1000)
+                    telemetria.marcar_trace(request_id=str(resultado.get('request_id') or uuid4()), modo='navegacao',
+                                            tags={'operacao': getattr(entrada.contexto.navegacao, 'operacao', '')},
+                                            pergunta=entrada.pergunta)
+                    sp.saidas({'locais': len((resultado.get('navegacao') or {}).get('locais') or []), 'status': resultado.get('status')})
                 return resultado
             anterior = entrada.contexto.previous_request_id
             resposta = _perguntar_documental(servico, entrada.pergunta, anterior=str(anterior) if anterior else None,
@@ -206,7 +215,14 @@ def create_app(factory=criar_servico, *, acesso=None, grade=None):
         if not vaga_grade.acquire(blocking=False):
             raise FalhaGeracao('Já há um documento sendo lido. Aguarde e tente novamente.', 429)
         try:
-            return app.state.grade(conteudo, pergunta)
+            # Leitura de grade como trace (tipo, tamanho e quantas turmas saíram; o arquivo nunca entra).
+            with telemetria.span('grade.leitura', 'CHAIN', atributos={'rag.grade.bytes': len(conteudo)}) as sp:
+                resposta = app.state.grade(conteudo, pergunta)
+                grade_lida = getattr(resposta, 'grade', None) or (resposta.get('grade') if isinstance(resposta, dict) else None)
+                turmas = getattr(grade_lida, 'turmas', None) if grade_lida is not None and not isinstance(grade_lida, dict) else (grade_lida or {}).get('turmas')
+                telemetria.marcar_trace(request_id=str(uuid4()), modo='grade', tags={'turmas': len(turmas or [])})
+                sp.saidas({'turmas': len(turmas or [])})
+            return resposta
         finally:
             vaga_grade.release()
 

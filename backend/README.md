@@ -180,6 +180,12 @@ Experimentos: `fcte-campus-rag` (traces do uso), `fcte-campus-avaliacao` (rodada
 multiagente nas perguntas documentais do chat e do Coleta. `multiagente.por_subconsulta: 3`
 configura o orçamento testado na busca. O grafo é opcional e está desativado em `busca.grafo.ativo`.
 
+**No Databricks** (MLflow gerenciado, por HTTPS; sem servidor próprio), no `backend/.env`:
+`MLFLOW_TRACKING_URI=databricks`, `DATABRICKS_HOST=https://<workspace>.cloud.databricks.com` e
+`DATABRICKS_TOKEN=<token pessoal>`. Os experimentos ficam em `/Shared/fcte-campus-*` (ou na pasta
+de `RAG_MLFLOW_PASTA`, ex.: `/Users/<email>`). Traces vão sozinhos com `npm run dev:rag`; as
+rodadas antigas sobem com `.venv/Scripts/python scripts/reimportar_mlflow.py`.
+
 Sem `MLFLOW_TRACKING_URI`, sem o pacote ou com o servidor desligado, a telemetria vira no-op
 e a API responde normalmente (testado). Pergunta, trechos, rascunhos e pareceres só entram no
 trace com `RAG_TRACE_CONTEUDO=1`; sem isso ficam IDs, contagens, decisões, tempos e tokens.
