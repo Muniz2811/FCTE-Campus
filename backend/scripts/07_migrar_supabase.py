@@ -63,7 +63,7 @@ def main():
                           'assinatura': manifesto['assinatura'], 'chroma_local_preservado': True},
                          ensure_ascii=False, indent=2))
         if not args.enviar and not args.preparar:
-            print('Nada enviado. Siga backend/supabase/README.md e repita com --enviar.')
+            print('Nada enviado. Siga https://muniz2811.github.io/residencia-grupo-9/entrega-final/supabase/ e repita com --enviar.')
         return 0
     except (ValueError, OSError, KeyError) as erro:
         print(f'Migração não concluída: {erro}', file=sys.stderr)

@@ -10,4 +10,4 @@
 - Modelos locais E5 e reranker com revisão fixa; Gemini apenas gera a resposta citada.
 - Pontuações de reranker/cosseno não são probabilidades de verdade. Avaliar cortes e registrar limitações.
 - O usuário prefere verificações existentes e avaliações reais; não criar testes redundantes ou muitos Markdown.
-- Usar README.md e RELATORIO_SEMANA_3_LLM_X_RAG.md para explicação/diagrama. Resultados medidos em avaliacao/resultados. Preservar registros históricos da pasta anterior; seus caminhos absolutos refletem a execução original.
+- Documentação, relatórios e diagramas ficam no repositório residencia-grupo-9 (https://muniz2811.github.io/residencia-grupo-9/); não recriar Markdown aqui. Resultados medidos em avaliacao/resultados. Preservar registros históricos da pasta anterior; seus caminhos absolutos refletem a execução original.

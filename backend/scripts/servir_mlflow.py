@@ -44,7 +44,7 @@ def com_schema(uri: str) -> str:
 
 def preparar_postgres(uri: str) -> None:
     """Confere que a conexão cai no schema `mlflow`. Não cria nada: o schema e o usuário
-    dedicado (mlflow_app, search_path = mlflow) são criados uma vez pelo SQL do README.
+    dedicado (mlflow_app, search_path = mlflow) são criados uma vez pelo SQL em https://muniz2811.github.io/residencia-grupo-9/entrega-final/referencia/ (seção do MLflow).
     O pooler do Supabase ignora `options=-csearch_path`, então quem garante o schema é o usuário."""
     import psycopg2
     with psycopg2.connect(uri) as conexao, conexao.cursor() as cursor:

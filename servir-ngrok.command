@@ -8,7 +8,7 @@ if [ "$(uname -s)" != Darwin ] || [ "$(uname -m)" != arm64 ]; then
   exit 1
 fi
 if [ ! -x backend/.venv/bin/python ] || ! command -v ngrok >/dev/null; then
-  printf 'Prepare backend/.venv e instale ngrok. Siga docs/servir-no-mac.md.\n'
+  printf 'Prepare backend/.venv e instale ngrok. Siga https://muniz2811.github.io/residencia-grupo-9/entrega-final/servir-no-notebook-ou-mac/\n'
   exit 1
 fi
 # Evita suspensão por ociosidade enquanto este processo estiver aberto.
