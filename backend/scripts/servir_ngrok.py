@@ -16,6 +16,10 @@ from dotenv import dotenv_values
 
 BACKEND = Path(__file__).resolve().parents[1]
 CAMPOS_BASE = ('GEMINI_API_KEY', 'GEMINI_MODEL', 'RAG_INDEX_BACKEND', 'SUPABASE_URL', 'SUPABASE_SECRET_KEY')
+# Telemetria (MLflow/Databricks): vai junto só se estiver preenchida no backend/.env. Sem isso o RAG
+# servido pelo túnel lia só o .env.ngrok e as perguntas do Coleta não viravam trace.
+CAMPOS_TELEMETRIA = ('MLFLOW_TRACKING_URI', 'DATABRICKS_HOST', 'DATABRICKS_TOKEN', 'RAG_MLFLOW_PASTA',
+                     'RAG_MLFLOW_EXPERIMENT', 'RAG_TRACE_CONTEUDO')
 
 
 def url_publica(valor):
@@ -47,6 +51,8 @@ def preparar_configuracao(url=None, arquivo=None, base=None):
     cfg = {n: os.environ.get(n) or valores.get(n) or '' for n in CAMPOS_BASE}
     if not cfg['GEMINI_API_KEY'].strip():
         raise ValueError('Preencha GEMINI_API_KEY em backend/.env antes de iniciar.')
+    cfg.update({n: (os.environ.get(n) or valores.get(n) or '').strip() for n in CAMPOS_TELEMETRIA
+                if (os.environ.get(n) or valores.get(n) or '').strip()})
     cfg['RAG_INDEX_BACKEND'] = cfg['RAG_INDEX_BACKEND'] or 'chroma'
     if cfg['RAG_INDEX_BACKEND'] not in {'chroma', 'supabase'}:
         raise ValueError('RAG_INDEX_BACKEND deve ser chroma ou supabase.')
