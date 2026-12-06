@@ -42,6 +42,15 @@ def gravar_privado(caminho, valores):
             f.write(f'{nome}="{texto}"\n')
 
 
+def achar_ngrok() -> str | None:
+    """ngrok no PATH ou, no Windows, onde o winget instala (o PATH só vale em terminais abertos depois)."""
+    achado = shutil.which('ngrok')
+    if achado or os.name != 'nt':
+        return achado
+    pacotes = Path(os.environ.get('LOCALAPPDATA', '')) / 'Microsoft' / 'WinGet' / 'Packages'
+    return next((str(p) for p in sorted(pacotes.glob('Ngrok.Ngrok_*/ngrok.exe'))), None)
+
+
 def preparar_configuracao(url=None, arquivo=None, base=None):
     arquivo = arquivo or BACKEND / '.env.ngrok'
     base = base or BACKEND / '.env'
@@ -119,9 +128,10 @@ def main():
         print(f'Configuração privada: {arquivo}\nVariáveis para importar no Render da coleta: {render}', flush=True)
         if args.configurar:
             return 0
-        ngrok = shutil.which('ngrok')
+        ngrok = achar_ngrok()
         if not ngrok:
-            raise RuntimeError('Instale ngrok: brew install ngrok. Depois configure o authtoken da conta.')
+            instalar = 'winget install --id Ngrok.Ngrok -e' if os.name == 'nt' else 'brew install ngrok'
+            raise RuntimeError(f'Instale ngrok: {instalar}. Depois configure o authtoken da conta.')
         # Nunca encerrar um servidor que já ocupa esta porta.
         with socket.socket() as teste:
             teste.bind(('127.0.0.1', args.port))
