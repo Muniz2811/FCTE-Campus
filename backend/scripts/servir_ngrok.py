@@ -56,7 +56,8 @@ def preparar_configuracao(url=None, arquivo=None, base=None):
     cfg['RAG_INDEX_BACKEND'] = cfg['RAG_INDEX_BACKEND'] or 'chroma'
     if cfg['RAG_INDEX_BACKEND'] not in {'chroma', 'supabase'}:
         raise ValueError('RAG_INDEX_BACKEND deve ser chroma ou supabase.')
-    token = os.environ.get('RAG_API_TOKEN') or existente.get('RAG_API_TOKEN') or secrets.token_urlsafe(48)
+    # Reaproveita o token já combinado com o Coleta (backend/.env ou .env.ngrok); só cria um novo se não houver.
+    token = os.environ.get('RAG_API_TOKEN') or valores.get('RAG_API_TOKEN') or secrets.token_urlsafe(48)
     if len(token) < 32 or not token.isascii() or any(c.isspace() for c in token):
         raise ValueError('RAG_API_TOKEN precisa ter 32+ caracteres ASCII, sem espaços.')
     cfg.update(RAG_PUBLIC_URL=publica, RAG_PROFILE='full', RAG_REQUIRE_AUTH='true', RAG_API_ONLY='true',

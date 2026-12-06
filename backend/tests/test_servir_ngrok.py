@@ -29,3 +29,13 @@ def test_tunel_sem_telemetria_continua_igual(tmp_path, monkeypatch):
     arquivo = tmp_path / '.env.ngrok'
     servir_ngrok.preparar_configuracao('https://exemplo.ngrok-free.app', arquivo, base)
     assert 'MLFLOW_TRACKING_URI' not in dotenv_values(arquivo)
+
+
+def test_tunel_reaproveita_o_token_do_env(tmp_path, monkeypatch):
+    for nome in servir_ngrok.CAMPOS_BASE + servir_ngrok.CAMPOS_TELEMETRIA + ('RAG_API_TOKEN',):
+        monkeypatch.delenv(nome, raising=False)
+    base = tmp_path / '.env'
+    base.write_text('GEMINI_API_KEY=chave-falsa\nRAG_API_TOKEN=' + 't' * 40 + '\n', encoding='utf-8')
+    arquivo = tmp_path / '.env.ngrok'
+    servir_ngrok.preparar_configuracao('https://exemplo.ngrok-free.app', arquivo, base)
+    assert dotenv_values(arquivo)['RAG_API_TOKEN'] == 't' * 40      # o mesmo que o Coleta já usa
