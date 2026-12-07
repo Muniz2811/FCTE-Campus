@@ -19,3 +19,4 @@ __pycache__/
 
 # Chunks de rascunho (fontes pendentes tratadas como aprovadas)
 data/chunks/chunks_rascunho*
+data/modo_ativo.json

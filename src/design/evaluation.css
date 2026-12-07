@@ -132,7 +132,7 @@
 @media (max-width: 1250px) { .quality-charts { grid-template-columns: 1fr; } .scenario-grid { grid-template-columns: 1fr 1fr; } .comparison-columns { gap: 14px; } }
 @media (max-width: 850px) {
   .chat-app { grid-template-rows: minmax(0, 1fr) auto; }
-  .mobile-navigation { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; background: #0b1c2e; padding: 5px 9px max(5px, env(safe-area-inset-bottom)); }
+  .mobile-navigation { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; background: #0b1c2e; padding: 5px 9px max(5px, env(safe-area-inset-bottom)); }
   .mobile-navigation button { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 52px; border-radius: 8px; font-size: 11px; color: #c0d0df; }
   .mobile-navigation button[aria-current] { color: #aaf7c5; background: #25444e; font-weight: 700; }
   .evaluation-page { padding-top: 25px; }
@@ -162,3 +162,20 @@
   .evaluation-page dl { font-size: 12px; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
   .live-flow span { padding-inline: 8px; font-size: 12px; }
 }
+
+/* Modo do RAG */
+.mode-options { border: 0; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.mode-option { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 16px 4px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.mode-options:disabled .mode-option { cursor: default; }
+.mode-option input { width: 18px; height: 18px; accent-color: var(--blue); }
+.mode-option[data-checked] { background: color-mix(in srgb, var(--blue) 6%, transparent); }
+.mode-text { display: grid; gap: 3px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.mode-text b { color: var(--ink); font-size: 15px; display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.mode-badge { display: inline-flex; gap: 3px; align-items: center; font-size: 11.5px; font-weight: 650; color: var(--green); }
+.mode-numbers { display: grid; grid-template-columns: auto auto; gap: 0 6px; align-items: baseline; text-align: right; font-size: 14px; }
+.mode-numbers small { color: var(--muted); font-size: 12px; text-align: left; }
+.mode-apply { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding-block: 22px; }
+.mode-apply label { display: inline-flex; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; min-height: 44px; color: var(--muted); }
+.mode-apply input { border: 0; outline: 0; background: transparent; min-width: 220px; font: inherit; color: var(--ink); }
+.mode-apply .text-button:disabled { opacity: .45; text-decoration: none; cursor: default; }
+@media (max-width: 640px) { .mode-option { grid-template-columns: auto 1fr; } .mode-numbers { grid-column: 2; text-align: left; } }

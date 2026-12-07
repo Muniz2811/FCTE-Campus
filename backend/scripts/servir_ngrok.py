@@ -1,5 +1,6 @@
 """Publica somente a integração do RAG do Mac por ngrok, mantendo o contrato existente."""
 import argparse
+import re
 import os
 from pathlib import Path
 import secrets
@@ -20,6 +21,9 @@ CAMPOS_BASE = ('GEMINI_API_KEY', 'GEMINI_MODEL', 'RAG_INDEX_BACKEND', 'SUPABASE_
 # servido pelo túnel lia só o .env.ngrok e as perguntas do Coleta não viravam trace.
 CAMPOS_TELEMETRIA = ('MLFLOW_TRACKING_URI', 'DATABRICKS_HOST', 'DATABRICKS_TOKEN', 'RAG_MLFLOW_PASTA',
                      'RAG_MLFLOW_EXPERIMENT', 'RAG_TRACE_CONTEUDO')
+# Site público opcional (VM com Caddy): RAG_SITE_PUBLICO=<domínio> abre o chat web nesse domínio; o /perguntar
+# continua exigindo o token. RAG_ADMIN_SENHA libera a troca do modo de resposta pelo painel do site.
+CAMPOS_SITE = ('RAG_ADMIN_SENHA',)
 
 
 def url_publica(valor):
@@ -62,6 +66,11 @@ def preparar_configuracao(url=None, arquivo=None, base=None):
         raise ValueError('Preencha GEMINI_API_KEY em backend/.env antes de iniciar.')
     cfg.update({n: (os.environ.get(n) or valores.get(n) or '').strip() for n in CAMPOS_TELEMETRIA
                 if (os.environ.get(n) or valores.get(n) or '').strip()})
+    cfg.update({n: (os.environ.get(n) or valores.get(n) or '').strip() for n in CAMPOS_SITE
+                if (os.environ.get(n) or valores.get(n) or '').strip()})
+    site = (os.environ.get('RAG_SITE_PUBLICO') or valores.get('RAG_SITE_PUBLICO') or '').strip().lower()
+    if site and not re.fullmatch(r'[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+', site):
+        raise ValueError('RAG_SITE_PUBLICO deve ser só o domínio do site (ex.: fcte-campus.northcentralus.cloudapp.azure.com).')
     cfg['RAG_INDEX_BACKEND'] = cfg['RAG_INDEX_BACKEND'] or 'chroma'
     if cfg['RAG_INDEX_BACKEND'] not in {'chroma', 'supabase'}:
         raise ValueError('RAG_INDEX_BACKEND deve ser chroma ou supabase.')
@@ -72,13 +81,16 @@ def preparar_configuracao(url=None, arquivo=None, base=None):
     cfg.update(RAG_PUBLIC_URL=publica, RAG_PROFILE='full', RAG_REQUIRE_AUTH='true', RAG_API_ONLY='true',
                RAG_API_TOKEN=token, RAG_ALLOWED_HOSTS=f'127.0.0.1,localhost,[::1],{urlsplit(publica).hostname}',
                RAG_ALLOWED_ORIGINS=publica)
+    if site:
+        cfg.update(RAG_SITE_PUBLICO=site, RAG_API_ONLY='false',
+                   RAG_ALLOWED_HOSTS=f"{cfg['RAG_ALLOWED_HOSTS']},{site}", RAG_ALLOWED_ORIGINS=f'{publica},https://{site}')
     gravar_privado(arquivo, cfg)
     destino = arquivo.with_name('.env.coleta-ngrok')
     gravar_privado(destino, {'G09_API_URL': publica, 'G09_API_TOKEN': token, 'G09_TIMEOUT_SECONDS': '120'})
     return cfg, arquivo, destino
 
 
-def aguardar_api(processo, porta, token):
+def aguardar_api(processo, porta, token, site_publico=False):
     limite = time.monotonic() + 600
     with httpx.Client(timeout=2, trust_env=False) as client:
         while time.monotonic() < limite:
@@ -97,8 +109,9 @@ def aguardar_api(processo, porta, token):
                 protegido = all(client.post(base + caminho, json={}).status_code == 401
                     and client.post(base + caminho, json={}, headers={'Authorization': f'Bearer {token}'}).status_code == 422
                     for caminho in consultas)
-                if not protegido or client.post(base + '/api/v1/chat', json={}).status_code != 404:
-                    raise RuntimeError('A API não confirmou o token e o modo somente integração; o túnel não será aberto.')
+                chat = client.post(base + '/api/v1/chat', json={}).status_code
+                if not protegido or (chat == 404) != (not site_publico):
+                    raise RuntimeError('A API não confirmou o token e o modo de acesso esperado; o túnel não será aberto.')
                 return info
             except (httpx.ConnectError, httpx.TimeoutException):
                 time.sleep(1)
@@ -144,7 +157,7 @@ def main():
             for comando in comandos:
                 subprocess.run([sys.executable, *comando], cwd=BACKEND, env=env, check=True)
         api = subprocess.Popen([sys.executable, 'scripts/servir.py', '--port', str(args.port)], cwd=BACKEND, env=env)
-        info = aguardar_api(api, args.port, cfg['RAG_API_TOKEN'])
+        info = aguardar_api(api, args.port, cfg['RAG_API_TOKEN'], cfg['RAG_API_ONLY'] == 'false')
         # A API já está pronta antes de abrir a conexão pública. Não inspecionar corpos/tokens no agente.
         tunel = subprocess.Popen([ngrok, 'http', f'http://127.0.0.1:{args.port}', '--url', cfg['RAG_PUBLIC_URL'],
                                   '--inspect=false', '--log=stdout'])

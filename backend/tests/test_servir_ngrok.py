@@ -39,3 +39,16 @@ def test_tunel_reaproveita_o_token_do_env(tmp_path, monkeypatch):
     arquivo = tmp_path / '.env.ngrok'
     servir_ngrok.preparar_configuracao('https://exemplo.ngrok-free.app', arquivo, base)
     assert dotenv_values(arquivo)['RAG_API_TOKEN'] == 't' * 40      # o mesmo que o Coleta já usa
+
+
+def test_site_publico_abre_o_chat_so_no_dominio_e_leva_a_senha(tmp_path, monkeypatch):
+    for nome in servir_ngrok.CAMPOS_BASE + servir_ngrok.CAMPOS_TELEMETRIA + servir_ngrok.CAMPOS_SITE + ('RAG_API_TOKEN', 'RAG_SITE_PUBLICO'):
+        monkeypatch.delenv(nome, raising=False)
+    base = tmp_path / '.env'
+    base.write_text('GEMINI_API_KEY=chave-falsa\nRAG_SITE_PUBLICO=fcte.exemplo.cloudapp.azure.com\nRAG_ADMIN_SENHA=s3nha\n', encoding='utf-8')
+    arquivo = tmp_path / '.env.ngrok'
+    servir_ngrok.preparar_configuracao('https://exemplo.ngrok-free.app', arquivo, base)
+    gerado = dotenv_values(arquivo)
+    assert gerado['RAG_API_ONLY'] == 'false' and gerado['RAG_REQUIRE_AUTH'] == 'true' and gerado['RAG_ADMIN_SENHA'] == 's3nha'
+    assert gerado['RAG_ALLOWED_HOSTS'].endswith(',fcte.exemplo.cloudapp.azure.com')
+    assert 'https://fcte.exemplo.cloudapp.azure.com' in gerado['RAG_ALLOWED_ORIGINS']

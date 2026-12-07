@@ -10,7 +10,7 @@ from typing import Literal
 from uuid import UUID, uuid4
 
 from dotenv import dotenv_values
-from fastapi import FastAPI, File, Form, UploadFile
+from fastapi import FastAPI, File, Form, Request, UploadFile
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
@@ -21,7 +21,7 @@ from rag.consulta.geracao import FalhaGeracao, GeradorGemini
 from rag.consulta.servico import ServicoRAG
 from rag.consulta.comparacao import Comparador, painel_historico
 from rag.consulta.multiagente import OrquestradorMultiagente
-from rag import telemetria
+from rag import modos, telemetria
 from rag.acesso import Acesso
 from rag.integracao import PerguntaIntegracao, RespostaIntegracao, resposta_integracao, indisponivel
 from rag.consulta.locais import consultar_locais
@@ -89,6 +89,9 @@ def create_app(factory=criar_servico, *, acesso=None, grade=None):
         except Exception as erro:
             logging.getLogger(__name__).error('Inicialização do RAG falhou: %s', type(erro).__name__)
             app.state.rag = None
+        if isinstance(getattr(app.state.rag, 'config', None), dict):
+            # Última escolha do painel de modos, se houver (só no perfil completo).
+            modos.restaurar(app.state.rag.config, getattr(app.state.rag, 'info', None))
         app.state.comparador = Comparador(app.state.rag) if app.state.rag is not None else None
         servico = app.state.rag
         if grade is not None:
@@ -156,6 +159,39 @@ def create_app(factory=criar_servico, *, acesso=None, grade=None):
         if servico is None:
             return JSONResponse({'status': 'unavailable', 'message': 'Não foi possível abrir o RAG. Confira o índice e o terminal do backend.'}, status_code=503)
         return servico.info
+
+    class TrocaModo(BaseModel):
+        model_config = ConfigDict(extra='forbid')
+        modo: str = Field(min_length=1, max_length=40)
+
+    @app.get('/api/v1/modo')
+    def modo_atual():
+        servico = app.state.rag
+        if servico is None:
+            raise FalhaGeracao('O RAG do Grupo 09 está indisponível.', 503)
+        return modos.descrever(servico.config)
+
+    @app.put('/api/v1/modo')
+    def trocar_modo(troca: TrocaModo, request: Request):
+        servico = app.state.rag
+        if servico is None:
+            raise FalhaGeracao('O RAG do Grupo 09 está indisponível.', 503)
+        if not modos.editavel(servico.config):
+            return JSONResponse({'detail': 'A troca de modo não está habilitada neste servidor.'}, status_code=403)
+        ok = modos.senha_confere(request.headers.get('x-admin-senha', ''), request.client.host if request.client else '?')
+        if ok is None:
+            return JSONResponse({'detail': 'Muitas tentativas. Aguarde um minuto.'}, status_code=429, headers={'Retry-After': '60'})
+        if not ok:
+            return JSONResponse({'detail': 'Senha incorreta.'}, status_code=401)
+        if troca.modo not in modos.MODOS:
+            return JSONResponse({'detail': 'Modo desconhecido.'}, status_code=422)
+        modos.aplicar(servico.config, troca.modo, servico.info)
+        try:
+            modos.salvar(troca.modo)
+        except OSError:
+            logging.getLogger(__name__).warning('Modo %s aplicado, mas não salvo em disco', troca.modo)
+        logging.getLogger(__name__).info('Modo de resposta alterado para %s', troca.modo)
+        return modos.descrever(servico.config)
 
     @app.post('/api/v1/chat')
     def chat(pergunta: Pergunta):

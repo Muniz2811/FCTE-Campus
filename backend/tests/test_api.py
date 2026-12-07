@@ -162,3 +162,35 @@ def test_deploy_exige_token_e_tentativas_invalidas_tem_limite(monkeypatch):
         assert r.status_code == 429 and r.headers['retry-after'] == '60'
         assert client.get('/api/v1/health').status_code == 200
         assert client.post('/api/v1/chat', json={'text': 'Onde?'}).status_code == 200
+
+
+def test_modo_de_resposta_troca_com_senha_salva_e_vale_no_reinicio(tmp_path, monkeypatch):
+    monkeypatch.setenv('RAG_MODO_ARQUIVO', str(tmp_path / 'modo.json'))
+    monkeypatch.setenv('RAG_ADMIN_SENHA', 'senha-de-teste')
+
+    def novo():
+        s = ServicoExemplo()
+        s.config = {'perfil': 'full', 'multiagente': {'padrao': True, 'por_subconsulta': 3}, 'busca': {'grafo': {'ativo': False}}}
+        s.info = dict(ServicoExemplo.info)
+        return s
+
+    servico = novo()
+    with TestClient(create_app(lambda: servico), base_url='http://localhost') as client:
+        estado = client.get('/api/v1/modo').json()
+        assert estado['ativo'] == 'multiagente_3' and estado['editavel'] and len(estado['modos']) == 5
+        assert client.put('/api/v1/modo', json={'modo': 'convencional'}).status_code == 401
+        assert client.put('/api/v1/modo', json={'modo': 'convencional'}, headers={'X-Admin-Senha': 'errada'}).status_code == 401
+        r = client.put('/api/v1/modo', json={'modo': 'convencional_grafo'}, headers={'X-Admin-Senha': 'senha-de-teste'})
+        assert r.status_code == 200 and r.json()['ativo'] == 'convencional_grafo'
+        assert servico.config['multiagente']['padrao'] is False and servico.config['busca']['grafo']['ativo'] is True
+        assert client.get('/api/v1/health').json()['defaultAnswerMode'] == 'convencional'
+        assert client.put('/api/v1/modo', json={'modo': 'inexistente'}, headers={'X-Admin-Senha': 'senha-de-teste'}).status_code == 422
+    # Reinício: a escolha salva volta a valer.
+    outro = novo()
+    with TestClient(create_app(lambda: outro), base_url='http://localhost') as client:
+        assert client.get('/api/v1/modo').json()['ativo'] == 'convencional_grafo'
+    # Sem senha configurada (ou no perfil light), ninguém troca.
+    monkeypatch.delenv('RAG_ADMIN_SENHA')
+    with TestClient(create_app(novo), base_url='http://localhost') as client:
+        assert client.get('/api/v1/modo').json()['editavel'] is False
+        assert client.put('/api/v1/modo', json={'modo': 'convencional'}, headers={'X-Admin-Senha': 'x'}).status_code == 403

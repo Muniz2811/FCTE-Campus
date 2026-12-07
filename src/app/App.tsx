@@ -12,6 +12,7 @@ import { SectionIcon, type SectionId } from '../design/SectionIcon';
 import { MetricsPanel } from '../evaluation/MetricsPanel';
 import { LiveComparison } from '../evaluation/LiveComparison';
 import { RouteExplainer } from '../evaluation/RouteExplainer';
+import { ModePanel } from '../evaluation/ModePanel';
 import type { Evaluation } from '../evaluation/model';
 
 export function App() {
@@ -39,8 +40,9 @@ export function App() {
     { id: 'grade', label: 'Minha grade', short: 'Grade' },
     { id: 'metrics', label: 'Métricas do RAG', short: 'Métricas' },
     { id: 'comparison', label: 'Comparar ao vivo', short: 'Comparar' },
-    { id: 'route', label: 'Como funciona', short: 'Fluxo' }] as const;
-  const skipTarget: Record<string, string> = { chat: '#campus-question', grade: '#grade-title', metrics: '#metrics-panel', comparison: '#comparison-question', route: '#route-panel' };
+    { id: 'route', label: 'Como funciona', short: 'Fluxo' },
+    { id: 'modo', label: 'Modo do RAG', short: 'Modo' }] as const;
+  const skipTarget: Record<string, string> = { chat: '#campus-question', grade: '#grade-title', metrics: '#metrics-panel', comparison: '#comparison-question', route: '#route-panel', modo: '#modo-panel' };
   const newConversation = () => {
     setTab('chat');
     chat.clear();
@@ -87,6 +89,7 @@ export function App() {
       <section className="workspace-view" hidden={tab !== 'metrics'} aria-label="Métricas do RAG"><MetricsPanel data={evaluation} error={evaluationError} reload={() => setRevision(v => v + 1)} /></section>
       <section className="workspace-view" hidden={tab !== 'comparison'} aria-label="Comparação ao vivo"><LiveComparison data={evaluation} /></section>
       <section className="workspace-view" hidden={tab !== 'route'} aria-label="Como funciona"><RouteExplainer /></section>
+      <section className="workspace-view" hidden={tab !== 'modo'} aria-label="Modo do RAG"><ModePanel active={tab === 'modo'} /></section>
     </main>
     <LiquidGlass as="nav" raio={22} className="mobile-navigation" aria-label="Seções">{navigation.map(({ id, label, short }) => <button key={id} aria-label={label} aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)}>
       {tab === id && <motion.span layoutId="mobile-selection" className="mobile-selection" aria-hidden="true" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}

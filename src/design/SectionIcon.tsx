@@ -1,6 +1,6 @@
-import { BarChart3, CalendarDays, FlaskConical, MessageCircle, Route } from 'lucide-react';
+import { BarChart3, CalendarDays, FlaskConical, MessageCircle, Route, SlidersHorizontal } from 'lucide-react';
 
-const icons = { chat: MessageCircle, grade: CalendarDays, metrics: BarChart3, comparison: FlaskConical, route: Route };
+const icons = { chat: MessageCircle, grade: CalendarDays, metrics: BarChart3, comparison: FlaskConical, route: Route, modo: SlidersHorizontal };
 export type SectionId = keyof typeof icons;
 
 export function SectionIcon({ section }: { section: SectionId }) {
