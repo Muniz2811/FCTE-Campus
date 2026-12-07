@@ -3,3 +3,4 @@ backend/data/** -text
 backend/avaliacao/** -text
 data/imports/** -text
 *.command text eol=lf
+*.sh text eol=lf
