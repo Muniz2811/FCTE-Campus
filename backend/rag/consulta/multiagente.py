@@ -23,7 +23,9 @@ from rag.armazenamento.manifesto import gravar_json
 from rag.config import caminho_projeto
 from rag.consulta.busca import buscar, grupo_de_fonte
 from rag.consulta.conversa import contexto_da_consulta, consulta_contextualizada
-from rag.consulta.geracao import ESPERAS_SOBRECARGA_S, FalhaGeracao, SaidaGerador, fonte_publica, resolver_resposta
+from rag.consulta.geracao import (ESPERAS_SOBRECARGA_S, MINIMO_NOVA_TENTATIVA_S, NOVAS_TENTATIVAS_TRAVADA,
+                                  TENTATIVA_GEMINI_S, FalhaGeracao,
+                                  SaidaGerador, fonte_publica, resolver_resposta)
 
 PROMPT_PESQUISADOR = """Voce e o Pesquisador do assistente da FCTE/UnB Gama.
 Planeje 1 a 3 subconsultas de busca para a pergunta, incluindo as partes de perguntas
@@ -155,17 +157,27 @@ class OrquestradorMultiagente:
                 'maxOutputTokens': cfg['max_output_tokens'], 'responseMimeType': 'application/json',
                 'responseJsonSchema': modelo.model_json_schema()}
         }
-        for espera in (*ESPERAS_SOBRECARGA_S, None):
+        # Uma chamada que normalmente leva 1-3 s às vezes fica pendurada no Google. Em vez de esperar
+        # o orçamento inteiro, cada tentativa tem no máximo TENTATIVA_GEMINI_S e é repetida enquanto sobrar tempo.
+        limite = time.monotonic() + timeout
+        esperas, travadas = iter(ESPERAS_SOBRECARGA_S), 0
+        while True:
+            falta = limite - time.monotonic()
             try:
                 resposta = gerador.cliente.post(
                     f'https://generativelanguage.googleapis.com/v1beta/models/{cfg["modelo"]}:generateContent',
-                    headers={'x-goog-api-key': gerador.chave}, json=corpo, timeout=timeout)
+                    headers={'x-goog-api-key': gerador.chave}, json=corpo, timeout=max(1.0, min(TENTATIVA_GEMINI_S, falta)))
             except httpx.TimeoutException:
+                travadas += 1
+                if travadas <= NOVAS_TENTATIVAS_TRAVADA and limite - time.monotonic() > MINIMO_NOVA_TENTATIVA_S:
+                    logging.getLogger(__name__).warning('Gemini sem resposta na etapa %s; nova tentativa', etapa)
+                    continue
                 raise FalhaGeracao(f'Tempo de Gemini esgotado na etapa {etapa}.', 504) from None
             except httpx.RequestError:
                 raise FalhaGeracao(f'Erro de conexao com Gemini na etapa {etapa}.', 503) from None
             # Sobrecarga do Google ("high demand") costuma passar em segundos: espera e repete.
-            if resposta.status_code != 503 or espera is None:
+            espera = next(esperas, None) if resposta.status_code == 503 else None
+            if espera is None:
                 break
             time.sleep(espera)
         if resposta.status_code == 429:

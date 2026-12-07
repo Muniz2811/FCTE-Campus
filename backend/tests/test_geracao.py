@@ -79,3 +79,29 @@ def test_sobrecarga_503_tenta_de_novo_e_cota_nao(monkeypatch):
         gerador.gerar('Pergunta', TRECHOS)
     assert len(sempre) == 3   # 1 + 2 novas tentativas, nunca em laço
     gerador.close()
+
+
+def test_chamada_pendurada_e_repetida_em_vez_de_esperar_o_timeout_inteiro():
+    """Gemini às vezes não responde; uma nova tentativa costuma voltar em segundos. No máximo 2 novas."""
+    ok = json.dumps({'status': 'insufficient', 'claims': [], 'message': 'Sem dados.'})
+    chamadas = []
+
+    def responder(request):
+        chamadas.append(request.extensions['timeout']['read'])
+        if len(chamadas) == 1:
+            raise httpx.ReadTimeout('sem resposta', request=request)
+        return httpx.Response(200, json={'candidates': [{'finishReason': 'STOP', 'content': {'parts': [{'text': ok}]}}]})
+    gerador = GeradorGemini({**CONFIG, 'timeout_s': 60}, 'chave-de-exemplo', transport=httpx.MockTransport(responder))
+    assert gerador.gerar('Pergunta', TRECHOS)['status'] == 'insufficient'
+    assert len(chamadas) == 2 and chamadas[0] <= 25   # cada tentativa tem teto próprio
+    gerador.close()
+
+    sempre = []
+    def travar(request):
+        sempre.append(1)
+        raise httpx.ReadTimeout('sem resposta', request=request)
+    gerador = GeradorGemini({**CONFIG, 'timeout_s': 60}, 'chave-de-exemplo', transport=httpx.MockTransport(travar))
+    with pytest.raises(FalhaGeracao) as exc:
+        gerador.gerar('Pergunta', TRECHOS)
+    assert exc.value.status == 504 and len(sempre) == 3   # 1 + 2 novas tentativas, nunca em laço
+    gerador.close()
