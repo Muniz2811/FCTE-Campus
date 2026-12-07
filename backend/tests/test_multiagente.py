@@ -214,3 +214,22 @@ def test_falha_ao_gravar_log_nao_derruba_resposta(svc,monkeypatch):
     assert res['auditLogSaved'] is False
     assert svc.vaga.acquire(blocking=False)
     svc.vaga.release()
+
+
+def test_sem_revisor_responde_com_duas_chamadas_e_mantem_a_validacao_de_citacoes(svc):
+    svc.config['multiagente'] = {'revisor': False}
+    agentes = []
+    def invocar(agent, *args):
+        agentes.append(agent)
+        if agent == 'pesquisador': return plano()
+        return saida(), {'totalTokenCount': 50}
+    res = OrquestradorMultiagente(svc, pesquisar=buscar, invocar=invocar).executar('Onde fica COSMOS?')
+    assert res['status'] == 'answered' and res['llmCalls'] == 2 and agentes == ['pesquisador', 'redator']
+    assert res['claims'][0]['sourceIds'] == ['c_cosmos']
+    # Citação inventada continua bloqueada mesmo sem o Revisor.
+    def inventar(agent, *args):
+        if agent == 'pesquisador': return plano()
+        return SaidaGerador.model_validate({'status': 'answered', 'message': '',
+            'claims': [{'text': 'Algo.', 'chunk_ids': ['c_inexistente']}]}), {}
+    with pytest.raises(FalhaGeracao):
+        OrquestradorMultiagente(svc, pesquisar=buscar, invocar=inventar).executar('Onde fica COSMOS?')

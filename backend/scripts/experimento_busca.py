@@ -76,9 +76,11 @@ def planejar(orq: OrquestradorMultiagente, pergunta: str) -> list[str]:
     return [pergunta]
 
 
-def rodar_braco(nome: str, braco: dict, lista: list[dict], planos: dict, servico) -> dict:
+def rodar_braco(nome: str, braco: dict, lista: list[dict], planos: dict, servico, reranker_candidatos: int | None = None) -> dict:
     config = deepcopy(servico.config)
     config['busca'].setdefault('grafo', {})['ativo'] = braco['grafo']
+    if reranker_candidatos:
+        config['busca']['reranker']['candidatos'] = reranker_candidatos
     limites = Limites(chunks=config['busca']['top_k'], max_por_fonte=config['busca']['max_por_fonte'],
                       por_subconsulta=braco.get('por_subconsulta', 0))
     linhas = []
@@ -116,7 +118,11 @@ def rodar_braco(nome: str, braco: dict, lista: list[dict], planos: dict, servico
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--planos', help='planos.json de uma rodada anterior (não chama o Gemini)')
+    parser.add_argument('--bracos', help='só estes braços, separados por vírgula (padrão: todos)')
+    parser.add_argument('--reranker-candidatos', help='quantos candidatos o reranker avalia, ex.: 30,20,15 (padrão: o do rag.yaml)')
     args = parser.parse_args()
+    bracos = {n: BRACOS[n] for n in (args.bracos.split(',') if args.bracos else BRACOS)}
+    variantes = [int(v) for v in args.reranker_candidatos.split(',')] if args.reranker_candidatos else [None]
     os.environ.setdefault('RAG_INDEX_BACKEND', 'chroma')
     from rag.api import criar_servico
     servico = criar_servico()
@@ -141,12 +147,13 @@ def main() -> int:
     resultados = {}
     pai = mlflow.start_run(run_name=pasta.name, tags={'tipo': 'experimento_busca', 'indice': servico.info['baseVersion']}) if mlflow else None
     try:
-        for nome, braco in BRACOS.items():
-            filho = mlflow.start_run(run_name=nome, nested=True, tags={'braco': nome}) if mlflow else None
+        for (base, braco), rc in ((b, v) for b in bracos.items() for v in variantes):
+            nome = f'{base}@rerank{rc}' if rc else base
+            filho = mlflow.start_run(run_name=nome, nested=True, tags={'braco': base}) if mlflow else None
             try:
-                resultados[nome] = rodar_braco(nome, braco, lista, planos, servico)
+                resultados[nome] = rodar_braco(nome, braco, lista, planos, servico, rc)
                 if mlflow:
-                    mlflow.log_params({'grafo': braco['grafo'], 'multiagente': braco['multi'],
+                    mlflow.log_params({'grafo': braco['grafo'], 'multiagente': braco['multi'], 'reranker_candidatos': rc or servico.config['busca']['reranker']['candidatos'],
                                        'por_subconsulta': braco.get('por_subconsulta', 0), 'casos': len(lista)})
                     mlflow.log_metrics({k.replace('.', '_'): v for k, v in resultados[nome]['resumo'].items()})
                     mlflow.log_dict(resultados[nome]['linhas'], 'por_pergunta.json')
@@ -154,8 +161,8 @@ def main() -> int:
                 if filho:
                     mlflow.end_run()
             r = resultados[nome]['resumo']
-            print(f"{nome:28s} hit {r['hit']:.0%}  recall {r['recall_medio']:.0%} "
-                  f"({r['evidencias_cobertas']}/{r['evidencias_esperadas']})  trechos {r['trechos_entregues_medio']:.1f}", flush=True)
+            print(f"{nome:40s} hit {r['hit']:.0%}  recall {r['recall_medio']:.0%} "
+                  f"({r['evidencias_cobertas']}/{r['evidencias_esperadas']})  trechos {r['trechos_entregues_medio']:.1f}  tempo {r['duracao_media_s']:.1f}s", flush=True)
         if mlflow:
             mlflow.log_artifact(str(pasta / 'planos.json'))
     finally:

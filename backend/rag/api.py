@@ -99,7 +99,7 @@ def create_app(factory=criar_servico, *, acesso=None, grade=None):
         elif servico is not None and hasattr(servico, 'gerador'):
             leitor = LeitorVisual(servico.config['geracao'], servico.gerador.chave)
             # Gerador próprio com timeout curto: uma chamada pendurada é repetida em vez de esperar 90 s.
-            gerador = GeradorGemini({**servico.config['geracao'], 'timeout_s': TIMEOUT_GERACAO_GRADE_S}, servico.gerador.chave)
+            gerador = GeradorGemini({**servico.config['geracao'], 'timeout_s': TIMEOUT_GERACAO_GRADE_S, 'duplicar_s': 0}, servico.gerador.chave)
             app.state.grade = lambda conteudo, pergunta: consultar_grade(conteudo, pergunta, leitor, gerador)
         else:
             app.state.grade = None

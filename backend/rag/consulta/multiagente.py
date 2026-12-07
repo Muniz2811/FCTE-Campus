@@ -23,9 +23,8 @@ from rag.armazenamento.manifesto import gravar_json
 from rag.config import caminho_projeto
 from rag.consulta.busca import buscar, grupo_de_fonte
 from rag.consulta.conversa import contexto_da_consulta, consulta_contextualizada
-from rag.consulta.geracao import (ESPERAS_SOBRECARGA_S, MINIMO_NOVA_TENTATIVA_S, NOVAS_TENTATIVAS_TRAVADA,
-                                  TENTATIVA_GEMINI_S, FalhaGeracao,
-                                  SaidaGerador, fonte_publica, resolver_resposta)
+from rag.consulta.geracao import (ESPERA_DUPLICAR_S, FalhaGeracao, SaidaGerador, chamar_gemini,
+                                  fonte_publica, resolver_resposta)
 
 PROMPT_PESQUISADOR = """Voce e o Pesquisador do assistente da FCTE/UnB Gama.
 Planeje 1 a 3 subconsultas de busca para a pergunta, incluindo as partes de perguntas
@@ -144,7 +143,13 @@ class OrquestradorMultiagente:
         self.invocar = invocar or self._gemini
 
     def _buscar(self, texto):
-        return buscar(texto, self.servico.config, modelo=self.servico.modelo,
+        config = self.servico.config
+        # Cada subconsulta roda o reranker; no multiagente 20 candidatos mantêm o recall de 30
+        # (experimento de 07/12/2026: 25/32 nos dois) e cortam ~1/3 do tempo. O convencional segue com 30.
+        n = config.get('multiagente', {}).get('reranker_candidatos')
+        if n and config.get('busca', {}).get('reranker'):
+            config = {**config, 'busca': {**config['busca'], 'reranker': {**config['busca']['reranker'], 'candidatos': int(n)}}}
+        return buscar(texto, config, modelo=self.servico.modelo,
                      base_lexical=self.servico.base_lexical)
 
     def _gemini(self, etapa, prompt, modelo, entrada, timeout):
@@ -157,29 +162,13 @@ class OrquestradorMultiagente:
                 'maxOutputTokens': cfg['max_output_tokens'], 'responseMimeType': 'application/json',
                 'responseJsonSchema': modelo.model_json_schema()}
         }
-        # Uma chamada que normalmente leva 1-3 s às vezes fica pendurada no Google. Em vez de esperar
-        # o orçamento inteiro, cada tentativa tem no máximo TENTATIVA_GEMINI_S e é repetida enquanto sobrar tempo.
-        limite = time.monotonic() + timeout
-        esperas, travadas = iter(ESPERAS_SOBRECARGA_S), 0
-        while True:
-            falta = limite - time.monotonic()
-            try:
-                resposta = gerador.cliente.post(
-                    f'https://generativelanguage.googleapis.com/v1beta/models/{cfg["modelo"]}:generateContent',
-                    headers={'x-goog-api-key': gerador.chave}, json=corpo, timeout=max(1.0, min(TENTATIVA_GEMINI_S, falta)))
-            except httpx.TimeoutException:
-                travadas += 1
-                if travadas <= NOVAS_TENTATIVAS_TRAVADA and limite - time.monotonic() > MINIMO_NOVA_TENTATIVA_S:
-                    logging.getLogger(__name__).warning('Gemini sem resposta na etapa %s; nova tentativa', etapa)
-                    continue
-                raise FalhaGeracao(f'Tempo de Gemini esgotado na etapa {etapa}.', 504) from None
-            except httpx.RequestError:
-                raise FalhaGeracao(f'Erro de conexao com Gemini na etapa {etapa}.', 503) from None
-            # Sobrecarga do Google ("high demand") costuma passar em segundos: espera e repete.
-            espera = next(esperas, None) if resposta.status_code == 503 else None
-            if espera is None:
-                break
-            time.sleep(espera)
+        try:
+            resposta = chamar_gemini(gerador.cliente, cfg['modelo'], gerador.chave, corpo, timeout,
+                                     duplicar_s=float(cfg.get('duplicar_s', ESPERA_DUPLICAR_S)), etapa=etapa)
+        except httpx.TimeoutException:
+            raise FalhaGeracao(f'Tempo de Gemini esgotado na etapa {etapa}.', 504) from None
+        except httpx.RequestError:
+            raise FalhaGeracao(f'Erro de conexao com Gemini na etapa {etapa}.', 503) from None
         if resposta.status_code == 429:
             raise FalhaGeracao('Cota Gemini atingida.', 429)
         if resposta.status_code in (400, 401, 403, 404):
@@ -390,7 +379,11 @@ class OrquestradorMultiagente:
                     return resultado
                 resposta = redigir()
                 pareceres = []
-                for rodada in range(2):
+                # Revisor opcional (multiagente.revisor): na avaliação não corrigiu nenhuma das 16 perguntas reais
+                # e custa uma chamada ao Gemini. Sem ele, a validação de citações do resolver continua valendo.
+                if not self.servico.config.get('multiagente', {}).get('revisor', True):
+                    log['decisaoFinal'] = 'insuficiente' if resposta['status'] == 'insufficient' else 'aprovado_sem_revisor'
+                for rodada in range(2 if self.servico.config.get('multiagente', {}).get('revisor', True) else 0):
                     parecer = etapa('revisor', 'revisar' if rodada == 0 else 'revisar_correcao',
                                     lambda: chamada('revisor', PROMPT_REVISOR, Parecer,
                                                     {**entrada, 'resposta': resposta}),

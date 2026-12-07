@@ -21,7 +21,7 @@ MODOS = {
     'convencional_grafo': {'rotulo': 'Convencional + grafo', 'multiagente': False, 'por_subconsulta': 0, 'grafo': True,
                            'recall': 67, 'tempo_s': 4.9, 'descricao': 'Convencional com o grafo de conhecimento propondo candidatos.'},
     'multiagente': {'rotulo': 'Multiagente', 'multiagente': True, 'por_subconsulta': 0, 'grafo': False,
-                    'recall': 83, 'tempo_s': 7.5, 'descricao': 'Pesquisador, Redator e Revisor; até 5 trechos no total.'},
+                    'recall': 83, 'tempo_s': 7.5, 'descricao': 'Pesquisador reformula a pergunta e o Redator responde; até 5 trechos no total.'},
     'multiagente_3': {'rotulo': 'Multiagente, 3 por subconsulta', 'multiagente': True, 'por_subconsulta': 3, 'grafo': False,
                       'recall': 85, 'tempo_s': 10.5, 'descricao': 'Cada subconsulta garante 3 trechos. Melhor recall medido.'},
     'multiagente_3_grafo': {'rotulo': 'Multiagente, 3 por subconsulta + grafo', 'multiagente': True, 'por_subconsulta': 3,

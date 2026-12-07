@@ -1,0 +1,2618 @@
+{
+  "relevancia": "automática: mesma fonte e >= 60% das palavras do trecho anotado (aproximação)",
+  "indice": "08cfb6d8392cee8b70ec2ccc6d0ce559ff55e1215ac37b75d9a9e3dd4ead18e1",
+  "bracos": {
+    "convencional@rerank30": {
+      "resumo": {
+        "casos": 26,
+        "hit": 0.7307692307692307,
+        "recall_medio": 0.6923076923076923,
+        "evidencias_cobertas": 20,
+        "evidencias_esperadas": 32,
+        "trechos_entregues_medio": 3.6538461538461537,
+        "duracao_media_s": 3.1708846153846153,
+        "recall.ambiguidade": 1.0,
+        "recall.composta": 1.0,
+        "recall.composta_entre_documentos": 0.0,
+        "recall.contexto": 1.0,
+        "recall.controle": 1.0,
+        "recall.direta": 1.0,
+        "recall.informacao_temporal_atribuida": 1.0,
+        "recall.localizacao": 0.5,
+        "recall.parafrase": 1.0,
+        "recall.premissa_incorreta": 0.75,
+        "recall.procedimento": 1.0,
+        "recall.servico": 1.0,
+        "recall.sigla": 1.0,
+        "recall.transporte_documental": 1.0,
+        "recall.vocabulario_coloquial": 0.08333333333333333
+      },
+      "linhas": [
+        {
+          "id": "Q01",
+          "conjunto": "gabarito",
+          "tipo": "direta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_aac4a0f9c1915629",
+            "c_f2c6f00293fae365",
+            "c_df45b0823ed5a0bc",
+            "c_cd613d115a6c619e"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 5.072
+        },
+        {
+          "id": "Q02",
+          "conjunto": "gabarito",
+          "tipo": "sigla",
+          "subconsultas": 1,
+          "entregues": [
+            "c_17c143d8f356bb40",
+            "c_f2c6f00293fae365",
+            "c_24f9103e83f4c292",
+            "c_86466a41ada2febd"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.886
+        },
+        {
+          "id": "Q03",
+          "conjunto": "gabarito",
+          "tipo": "sigla",
+          "subconsultas": 1,
+          "entregues": [
+            "c_f19c5bcd1a9644e4",
+            "c_f2c6f00293fae365",
+            "c_57e5cd8e62c33627",
+            "c_84847b7559c2bfb8",
+            "c_c6231193313d7044"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.338
+        },
+        {
+          "id": "Q04",
+          "conjunto": "gabarito",
+          "tipo": "parafrase",
+          "subconsultas": 1,
+          "entregues": [
+            "c_f265748057f104a4",
+            "c_af10b1eaf6720bff",
+            "c_45e04c73c85bdc29"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.305
+        },
+        {
+          "id": "Q05",
+          "conjunto": "gabarito",
+          "tipo": "localizacao",
+          "subconsultas": 1,
+          "entregues": [
+            "c_45e04c73c85bdc29",
+            "c_de56b753481683f4",
+            "c_c8a0b710c3c50b09",
+            "c_cce3adec306aa20f",
+            "c_17241a7563801760"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.064
+        },
+        {
+          "id": "Q06",
+          "conjunto": "gabarito",
+          "tipo": "parafrase",
+          "subconsultas": 1,
+          "entregues": [
+            "c_c8a0b710c3c50b09",
+            "c_1cfe0848c545f27c",
+            "c_17241a7563801760",
+            "c_5faca10e6e792b67",
+            "c_de56b753481683f4"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.884
+        },
+        {
+          "id": "Q07",
+          "conjunto": "gabarito",
+          "tipo": "servico",
+          "subconsultas": 1,
+          "entregues": [
+            "c_17241a7563801760",
+            "c_1cfe0848c545f27c",
+            "c_b83014a572f0a800",
+            "c_d18e321ba2d41ac7",
+            "c_f8ededb7adec2e05"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.983
+        },
+        {
+          "id": "Q08",
+          "conjunto": "gabarito",
+          "tipo": "procedimento",
+          "subconsultas": 1,
+          "entregues": [
+            "c_7487f9e90557b28d",
+            "c_17241a7563801760",
+            "c_1cfe0848c545f27c",
+            "c_b835d61f603ffe67",
+            "c_731826bb1c0cfdfc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.228
+        },
+        {
+          "id": "Q09",
+          "conjunto": "gabarito",
+          "tipo": "transporte_documental",
+          "subconsultas": 1,
+          "entregues": [
+            "c_a329b12b7f9edc9c",
+            "c_436a2249e7a6d0fb",
+            "c_a98948e2bed7c50a",
+            "c_651a8b71267b928b",
+            "c_2822bad93b05661e"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.837
+        },
+        {
+          "id": "Q10",
+          "conjunto": "gabarito",
+          "tipo": "informacao_temporal_atribuida",
+          "subconsultas": 1,
+          "entregues": [
+            "c_7487f9e90557b28d",
+            "c_1cfe0848c545f27c",
+            "c_17241a7563801760",
+            "c_de56b753481683f4",
+            "c_731826bb1c0cfdfc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.353
+        },
+        {
+          "id": "Q11",
+          "conjunto": "gabarito",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_b02ef99117607a36",
+            "c_824a3bb0b9f67d18",
+            "c_75606552bab0593d",
+            "c_8574eccbc342feec",
+            "c_df45b0823ed5a0bc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.573
+        },
+        {
+          "id": "Q12",
+          "conjunto": "gabarito",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_8cb463221ddf3664",
+            "c_fc29d654965f0843",
+            "c_731826bb1c0cfdfc",
+            "c_1cfe0848c545f27c",
+            "c_7487f9e90557b28d"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 0,
+          "duracao_s": 3.821
+        },
+        {
+          "id": "H01",
+          "conjunto": "conferencia_final",
+          "tipo": "composta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_f2c6f00293fae365",
+            "c_aac4a0f9c1915629",
+            "c_df45b0823ed5a0bc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.529
+        },
+        {
+          "id": "H02",
+          "conjunto": "conferencia_final",
+          "tipo": "composta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_de56b753481683f4",
+            "c_45e04c73c85bdc29",
+            "c_c8a0b710c3c50b09"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 2,
+          "duracao_s": 3.53
+        },
+        {
+          "id": "H03",
+          "conjunto": "conferencia_final",
+          "tipo": "ambiguidade",
+          "subconsultas": 1,
+          "entregues": [
+            "c_17c143d8f356bb40",
+            "c_24f9103e83f4c292",
+            "c_f2c6f00293fae365",
+            "c_cd638caa1b0d517e",
+            "c_5faca10e6e792b67"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.714
+        },
+        {
+          "id": "H04",
+          "conjunto": "conferencia_final",
+          "tipo": "contexto",
+          "subconsultas": 1,
+          "entregues": [
+            "c_de56b753481683f4",
+            "c_0cf9944816258a3e",
+            "c_c8a0b710c3c50b09"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.384
+        },
+        {
+          "id": "H05",
+          "conjunto": "conferencia_final",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_df45b0823ed5a0bc",
+            "c_aac4a0f9c1915629",
+            "c_2d85dbef5af80376",
+            "c_f2c6f00293fae365"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.622
+        },
+        {
+          "id": "H06",
+          "conjunto": "conferencia_final",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_d18e321ba2d41ac7",
+            "c_43e7f318fd4418e1",
+            "c_17241a7563801760",
+            "c_1cfe0848c545f27c",
+            "c_93fc76a773f4b9bc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.745
+        },
+        {
+          "id": "C01",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [
+            "c_98f9835e001f18ca",
+            "c_e3ea644175d74c19"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 2.679
+        },
+        {
+          "id": "C02",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [
+            "c_8ac96e59038fdc01"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 0,
+          "duracao_s": 2.389
+        },
+        {
+          "id": "C03",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 3.308
+        },
+        {
+          "id": "C04",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [
+            "c_1cfe0848c545f27c",
+            "c_c8a0b710c3c50b09",
+            "c_a98948e2bed7c50a",
+            "c_894669e8c696236f",
+            "c_17241a7563801760"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.778
+        },
+        {
+          "id": "C05",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 3.19
+        },
+        {
+          "id": "C06",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [
+            "c_17241a7563801760"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 3.527
+        },
+        {
+          "id": "C07",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "composta_entre_documentos",
+          "subconsultas": 1,
+          "entregues": [
+            "c_5d991e58cb719826",
+            "c_cabdb2d027b5c508",
+            "c_67bff220dfeab17f"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 0,
+          "duracao_s": 3.544
+        },
+        {
+          "id": "C08",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "controle",
+          "subconsultas": 1,
+          "entregues": [
+            "c_a417a3246ac00cdd"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.16
+        }
+      ]
+    },
+    "convencional@rerank20": {
+      "resumo": {
+        "casos": 26,
+        "hit": 0.6923076923076923,
+        "recall_medio": 0.6538461538461539,
+        "evidencias_cobertas": 19,
+        "evidencias_esperadas": 32,
+        "trechos_entregues_medio": 3.3846153846153846,
+        "duracao_media_s": 2.1283076923076925,
+        "recall.ambiguidade": 1.0,
+        "recall.composta": 1.0,
+        "recall.composta_entre_documentos": 0.0,
+        "recall.contexto": 1.0,
+        "recall.controle": 1.0,
+        "recall.direta": 1.0,
+        "recall.informacao_temporal_atribuida": 1.0,
+        "recall.localizacao": 0.5,
+        "recall.parafrase": 1.0,
+        "recall.premissa_incorreta": 0.5,
+        "recall.procedimento": 1.0,
+        "recall.servico": 1.0,
+        "recall.sigla": 1.0,
+        "recall.transporte_documental": 1.0,
+        "recall.vocabulario_coloquial": 0.08333333333333333
+      },
+      "linhas": [
+        {
+          "id": "Q01",
+          "conjunto": "gabarito",
+          "tipo": "direta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_aac4a0f9c1915629",
+            "c_f2c6f00293fae365",
+            "c_df45b0823ed5a0bc",
+            "c_cd613d115a6c619e"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.688
+        },
+        {
+          "id": "Q02",
+          "conjunto": "gabarito",
+          "tipo": "sigla",
+          "subconsultas": 1,
+          "entregues": [
+            "c_17c143d8f356bb40",
+            "c_f2c6f00293fae365",
+            "c_24f9103e83f4c292",
+            "c_86466a41ada2febd"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.85
+        },
+        {
+          "id": "Q03",
+          "conjunto": "gabarito",
+          "tipo": "sigla",
+          "subconsultas": 1,
+          "entregues": [
+            "c_f19c5bcd1a9644e4",
+            "c_f2c6f00293fae365",
+            "c_57e5cd8e62c33627",
+            "c_84847b7559c2bfb8"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.733
+        },
+        {
+          "id": "Q04",
+          "conjunto": "gabarito",
+          "tipo": "parafrase",
+          "subconsultas": 1,
+          "entregues": [
+            "c_f265748057f104a4",
+            "c_af10b1eaf6720bff",
+            "c_45e04c73c85bdc29"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 0.806
+        },
+        {
+          "id": "Q05",
+          "conjunto": "gabarito",
+          "tipo": "localizacao",
+          "subconsultas": 1,
+          "entregues": [
+            "c_45e04c73c85bdc29",
+            "c_de56b753481683f4",
+            "c_c8a0b710c3c50b09",
+            "c_17241a7563801760",
+            "c_cce3adec306aa20f"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.05
+        },
+        {
+          "id": "Q06",
+          "conjunto": "gabarito",
+          "tipo": "parafrase",
+          "subconsultas": 1,
+          "entregues": [
+            "c_c8a0b710c3c50b09",
+            "c_1cfe0848c545f27c",
+            "c_17241a7563801760",
+            "c_5faca10e6e792b67",
+            "c_de56b753481683f4"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.217
+        },
+        {
+          "id": "Q07",
+          "conjunto": "gabarito",
+          "tipo": "servico",
+          "subconsultas": 1,
+          "entregues": [
+            "c_17241a7563801760",
+            "c_1cfe0848c545f27c",
+            "c_b83014a572f0a800",
+            "c_d18e321ba2d41ac7",
+            "c_f8ededb7adec2e05"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.01
+        },
+        {
+          "id": "Q08",
+          "conjunto": "gabarito",
+          "tipo": "procedimento",
+          "subconsultas": 1,
+          "entregues": [
+            "c_7487f9e90557b28d",
+            "c_17241a7563801760",
+            "c_1cfe0848c545f27c",
+            "c_b835d61f603ffe67",
+            "c_731826bb1c0cfdfc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.906
+        },
+        {
+          "id": "Q09",
+          "conjunto": "gabarito",
+          "tipo": "transporte_documental",
+          "subconsultas": 1,
+          "entregues": [
+            "c_a329b12b7f9edc9c",
+            "c_436a2249e7a6d0fb",
+            "c_a98948e2bed7c50a",
+            "c_651a8b71267b928b",
+            "c_2822bad93b05661e"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.893
+        },
+        {
+          "id": "Q10",
+          "conjunto": "gabarito",
+          "tipo": "informacao_temporal_atribuida",
+          "subconsultas": 1,
+          "entregues": [
+            "c_7487f9e90557b28d",
+            "c_1cfe0848c545f27c",
+            "c_17241a7563801760",
+            "c_de56b753481683f4",
+            "c_731826bb1c0cfdfc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.971
+        },
+        {
+          "id": "Q11",
+          "conjunto": "gabarito",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_b02ef99117607a36",
+            "c_824a3bb0b9f67d18"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 1.308
+        },
+        {
+          "id": "Q12",
+          "conjunto": "gabarito",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_8cb463221ddf3664",
+            "c_fc29d654965f0843",
+            "c_731826bb1c0cfdfc",
+            "c_1cfe0848c545f27c",
+            "c_7487f9e90557b28d"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 0,
+          "duracao_s": 2.511
+        },
+        {
+          "id": "H01",
+          "conjunto": "conferencia_final",
+          "tipo": "composta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_f2c6f00293fae365",
+            "c_aac4a0f9c1915629",
+            "c_df45b0823ed5a0bc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.358
+        },
+        {
+          "id": "H02",
+          "conjunto": "conferencia_final",
+          "tipo": "composta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_de56b753481683f4",
+            "c_45e04c73c85bdc29",
+            "c_c8a0b710c3c50b09"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 2,
+          "duracao_s": 1.919
+        },
+        {
+          "id": "H03",
+          "conjunto": "conferencia_final",
+          "tipo": "ambiguidade",
+          "subconsultas": 1,
+          "entregues": [
+            "c_17c143d8f356bb40",
+            "c_24f9103e83f4c292",
+            "c_f2c6f00293fae365",
+            "c_cd638caa1b0d517e",
+            "c_5faca10e6e792b67"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.291
+        },
+        {
+          "id": "H04",
+          "conjunto": "conferencia_final",
+          "tipo": "contexto",
+          "subconsultas": 1,
+          "entregues": [
+            "c_de56b753481683f4",
+            "c_0cf9944816258a3e",
+            "c_c8a0b710c3c50b09"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.978
+        },
+        {
+          "id": "H05",
+          "conjunto": "conferencia_final",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_df45b0823ed5a0bc",
+            "c_aac4a0f9c1915629",
+            "c_2d85dbef5af80376",
+            "c_f2c6f00293fae365"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.147
+        },
+        {
+          "id": "H06",
+          "conjunto": "conferencia_final",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_d18e321ba2d41ac7",
+            "c_43e7f318fd4418e1",
+            "c_17241a7563801760",
+            "c_1cfe0848c545f27c"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.855
+        },
+        {
+          "id": "C01",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [
+            "c_98f9835e001f18ca",
+            "c_e3ea644175d74c19"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 1.701
+        },
+        {
+          "id": "C02",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 0,
+          "duracao_s": 1.752
+        },
+        {
+          "id": "C03",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 2.887
+        },
+        {
+          "id": "C04",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [
+            "c_1cfe0848c545f27c",
+            "c_c8a0b710c3c50b09",
+            "c_a98948e2bed7c50a",
+            "c_894669e8c696236f"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.269
+        },
+        {
+          "id": "C05",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 2.192
+        },
+        {
+          "id": "C06",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [
+            "c_17241a7563801760"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 2.335
+        },
+        {
+          "id": "C07",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "composta_entre_documentos",
+          "subconsultas": 1,
+          "entregues": [
+            "c_5d991e58cb719826",
+            "c_cabdb2d027b5c508",
+            "c_67bff220dfeab17f"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 0,
+          "duracao_s": 2.231
+        },
+        {
+          "id": "C08",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "controle",
+          "subconsultas": 1,
+          "entregues": [
+            "c_a417a3246ac00cdd"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.478
+        }
+      ]
+    },
+    "convencional@rerank15": {
+      "resumo": {
+        "casos": 26,
+        "hit": 0.6538461538461539,
+        "recall_medio": 0.6153846153846154,
+        "evidencias_cobertas": 18,
+        "evidencias_esperadas": 32,
+        "trechos_entregues_medio": 3.3076923076923075,
+        "duracao_media_s": 1.8771538461538462,
+        "recall.ambiguidade": 1.0,
+        "recall.composta": 1.0,
+        "recall.composta_entre_documentos": 0.0,
+        "recall.contexto": 0.0,
+        "recall.controle": 1.0,
+        "recall.direta": 1.0,
+        "recall.informacao_temporal_atribuida": 1.0,
+        "recall.localizacao": 0.5,
+        "recall.parafrase": 1.0,
+        "recall.premissa_incorreta": 0.5,
+        "recall.procedimento": 1.0,
+        "recall.servico": 1.0,
+        "recall.sigla": 1.0,
+        "recall.transporte_documental": 1.0,
+        "recall.vocabulario_coloquial": 0.08333333333333333
+      },
+      "linhas": [
+        {
+          "id": "Q01",
+          "conjunto": "gabarito",
+          "tipo": "direta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_aac4a0f9c1915629",
+            "c_f2c6f00293fae365",
+            "c_df45b0823ed5a0bc",
+            "c_cd613d115a6c619e"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.386
+        },
+        {
+          "id": "Q02",
+          "conjunto": "gabarito",
+          "tipo": "sigla",
+          "subconsultas": 1,
+          "entregues": [
+            "c_17c143d8f356bb40",
+            "c_f2c6f00293fae365",
+            "c_24f9103e83f4c292",
+            "c_86466a41ada2febd"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.568
+        },
+        {
+          "id": "Q03",
+          "conjunto": "gabarito",
+          "tipo": "sigla",
+          "subconsultas": 1,
+          "entregues": [
+            "c_f19c5bcd1a9644e4",
+            "c_f2c6f00293fae365",
+            "c_57e5cd8e62c33627",
+            "c_84847b7559c2bfb8"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.407
+        },
+        {
+          "id": "Q04",
+          "conjunto": "gabarito",
+          "tipo": "parafrase",
+          "subconsultas": 1,
+          "entregues": [
+            "c_f265748057f104a4",
+            "c_af10b1eaf6720bff",
+            "c_45e04c73c85bdc29"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 0.666
+        },
+        {
+          "id": "Q05",
+          "conjunto": "gabarito",
+          "tipo": "localizacao",
+          "subconsultas": 1,
+          "entregues": [
+            "c_45e04c73c85bdc29",
+            "c_de56b753481683f4",
+            "c_c8a0b710c3c50b09",
+            "c_17241a7563801760",
+            "c_cce3adec306aa20f"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.582
+        },
+        {
+          "id": "Q06",
+          "conjunto": "gabarito",
+          "tipo": "parafrase",
+          "subconsultas": 1,
+          "entregues": [
+            "c_c8a0b710c3c50b09",
+            "c_1cfe0848c545f27c",
+            "c_17241a7563801760",
+            "c_5faca10e6e792b67",
+            "c_de56b753481683f4"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.441
+        },
+        {
+          "id": "Q07",
+          "conjunto": "gabarito",
+          "tipo": "servico",
+          "subconsultas": 1,
+          "entregues": [
+            "c_17241a7563801760",
+            "c_1cfe0848c545f27c",
+            "c_b83014a572f0a800",
+            "c_d18e321ba2d41ac7",
+            "c_f8ededb7adec2e05"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.921
+        },
+        {
+          "id": "Q08",
+          "conjunto": "gabarito",
+          "tipo": "procedimento",
+          "subconsultas": 1,
+          "entregues": [
+            "c_7487f9e90557b28d",
+            "c_17241a7563801760",
+            "c_1cfe0848c545f27c",
+            "c_b835d61f603ffe67",
+            "c_731826bb1c0cfdfc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.59
+        },
+        {
+          "id": "Q09",
+          "conjunto": "gabarito",
+          "tipo": "transporte_documental",
+          "subconsultas": 1,
+          "entregues": [
+            "c_a329b12b7f9edc9c",
+            "c_436a2249e7a6d0fb",
+            "c_a98948e2bed7c50a",
+            "c_651a8b71267b928b",
+            "c_2822bad93b05661e"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.511
+        },
+        {
+          "id": "Q10",
+          "conjunto": "gabarito",
+          "tipo": "informacao_temporal_atribuida",
+          "subconsultas": 1,
+          "entregues": [
+            "c_7487f9e90557b28d",
+            "c_1cfe0848c545f27c",
+            "c_17241a7563801760",
+            "c_de56b753481683f4"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.553
+        },
+        {
+          "id": "Q11",
+          "conjunto": "gabarito",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_824a3bb0b9f67d18",
+            "c_b02ef99117607a36"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 0.875
+        },
+        {
+          "id": "Q12",
+          "conjunto": "gabarito",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_b4291ffa99d24b5f",
+            "c_8cb463221ddf3664",
+            "c_731826bb1c0cfdfc",
+            "c_1cfe0848c545f27c",
+            "c_7487f9e90557b28d"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 0,
+          "duracao_s": 1.797
+        },
+        {
+          "id": "H01",
+          "conjunto": "conferencia_final",
+          "tipo": "composta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_f2c6f00293fae365",
+            "c_aac4a0f9c1915629",
+            "c_df45b0823ed5a0bc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.811
+        },
+        {
+          "id": "H02",
+          "conjunto": "conferencia_final",
+          "tipo": "composta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_de56b753481683f4",
+            "c_45e04c73c85bdc29",
+            "c_c8a0b710c3c50b09"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 2,
+          "duracao_s": 1.978
+        },
+        {
+          "id": "H03",
+          "conjunto": "conferencia_final",
+          "tipo": "ambiguidade",
+          "subconsultas": 1,
+          "entregues": [
+            "c_17c143d8f356bb40",
+            "c_24f9103e83f4c292",
+            "c_f2c6f00293fae365",
+            "c_cd638caa1b0d517e",
+            "c_5faca10e6e792b67"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.733
+        },
+        {
+          "id": "H04",
+          "conjunto": "conferencia_final",
+          "tipo": "contexto",
+          "subconsultas": 1,
+          "entregues": [
+            "c_de56b753481683f4",
+            "c_0cf9944816258a3e"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 2.558
+        },
+        {
+          "id": "H05",
+          "conjunto": "conferencia_final",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_df45b0823ed5a0bc",
+            "c_aac4a0f9c1915629",
+            "c_2d85dbef5af80376",
+            "c_f2c6f00293fae365"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.121
+        },
+        {
+          "id": "H06",
+          "conjunto": "conferencia_final",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 1,
+          "entregues": [
+            "c_d18e321ba2d41ac7",
+            "c_43e7f318fd4418e1",
+            "c_17241a7563801760",
+            "c_1cfe0848c545f27c"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.057
+        },
+        {
+          "id": "C01",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [
+            "c_98f9835e001f18ca",
+            "c_c2d4e7125732847e"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 1.661
+        },
+        {
+          "id": "C02",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 0,
+          "duracao_s": 1.73
+        },
+        {
+          "id": "C03",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 2.452
+        },
+        {
+          "id": "C04",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [
+            "c_1cfe0848c545f27c",
+            "c_c8a0b710c3c50b09",
+            "c_a98948e2bed7c50a",
+            "c_894669e8c696236f"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 1,
+          "duracao_s": 1.965
+        },
+        {
+          "id": "C05",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 2.934
+        },
+        {
+          "id": "C06",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 1,
+          "entregues": [
+            "c_17241a7563801760"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 1.817
+        },
+        {
+          "id": "C07",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "composta_entre_documentos",
+          "subconsultas": 1,
+          "entregues": [
+            "c_5d991e58cb719826",
+            "c_cabdb2d027b5c508",
+            "c_67bff220dfeab17f"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 0,
+          "duracao_s": 2.637
+        },
+        {
+          "id": "C08",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "controle",
+          "subconsultas": 1,
+          "entregues": [
+            "c_a417a3246ac00cdd"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.055
+        }
+      ]
+    },
+    "multiagente+3porsub@rerank30": {
+      "resumo": {
+        "casos": 26,
+        "hit": 0.8846153846153846,
+        "recall_medio": 0.8461538461538461,
+        "evidencias_cobertas": 25,
+        "evidencias_esperadas": 32,
+        "trechos_entregues_medio": 6.038461538461538,
+        "duracao_media_s": 7.085538461538461,
+        "recall.ambiguidade": 1.0,
+        "recall.composta": 1.0,
+        "recall.composta_entre_documentos": 0.5,
+        "recall.contexto": 1.0,
+        "recall.controle": 1.0,
+        "recall.direta": 1.0,
+        "recall.informacao_temporal_atribuida": 1.0,
+        "recall.localizacao": 0.5,
+        "recall.parafrase": 1.0,
+        "recall.premissa_incorreta": 0.75,
+        "recall.procedimento": 1.0,
+        "recall.servico": 1.0,
+        "recall.sigla": 1.0,
+        "recall.transporte_documental": 1.0,
+        "recall.vocabulario_coloquial": 0.6666666666666666
+      },
+      "linhas": [
+        {
+          "id": "Q01",
+          "conjunto": "gabarito",
+          "tipo": "direta",
+          "subconsultas": 3,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_f2c6f00293fae365",
+            "c_df45b0823ed5a0bc",
+            "c_aac4a0f9c1915629",
+            "c_cd638caa1b0d517e"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 8.479
+        },
+        {
+          "id": "Q02",
+          "conjunto": "gabarito",
+          "tipo": "sigla",
+          "subconsultas": 2,
+          "entregues": [
+            "c_17c143d8f356bb40",
+            "c_24f9103e83f4c292",
+            "c_f2c6f00293fae365",
+            "c_c8a0b710c3c50b09",
+            "c_87b53807e864553c",
+            "c_df45b0823ed5a0bc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 5.202
+        },
+        {
+          "id": "Q03",
+          "conjunto": "gabarito",
+          "tipo": "sigla",
+          "subconsultas": 2,
+          "entregues": [
+            "c_f19c5bcd1a9644e4",
+            "c_57e5cd8e62c33627",
+            "c_84847b7559c2bfb8",
+            "c_f2c6f00293fae365",
+            "c_c8a0b710c3c50b09",
+            "c_d358c91019bb9877"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 4.344
+        },
+        {
+          "id": "Q04",
+          "conjunto": "gabarito",
+          "tipo": "parafrase",
+          "subconsultas": 2,
+          "entregues": [
+            "c_af10b1eaf6720bff",
+            "c_38179b5938368adb",
+            "c_45e04c73c85bdc29",
+            "c_17be0413d2f9b36a",
+            "c_8574eccbc342feec",
+            "c_89297cda3ce1be6c"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 6.445
+        },
+        {
+          "id": "Q05",
+          "conjunto": "gabarito",
+          "tipo": "localizacao",
+          "subconsultas": 2,
+          "entregues": [
+            "c_c8a0b710c3c50b09",
+            "c_2c3848a85b78f6d1",
+            "c_1cfe0848c545f27c",
+            "c_2fcb566b3469c273",
+            "c_45e04c73c85bdc29",
+            "c_17241a7563801760"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 1,
+          "duracao_s": 5.733
+        },
+        {
+          "id": "Q06",
+          "conjunto": "gabarito",
+          "tipo": "parafrase",
+          "subconsultas": 2,
+          "entregues": [
+            "c_c8a0b710c3c50b09",
+            "c_de56b753481683f4",
+            "c_5faca10e6e792b67",
+            "c_ce46e880e27ab7af",
+            "c_9abff880cb17c067",
+            "c_ff640f1875faa059"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 6.513
+        },
+        {
+          "id": "Q07",
+          "conjunto": "gabarito",
+          "tipo": "servico",
+          "subconsultas": 2,
+          "entregues": [
+            "c_1cfe0848c545f27c",
+            "c_d18e321ba2d41ac7",
+            "c_43e7f318fd4418e1",
+            "c_17241a7563801760",
+            "c_93fc76a773f4b9bc",
+            "c_b83014a572f0a800"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 7.588
+        },
+        {
+          "id": "Q08",
+          "conjunto": "gabarito",
+          "tipo": "procedimento",
+          "subconsultas": 2,
+          "entregues": [
+            "c_1cfe0848c545f27c",
+            "c_7487f9e90557b28d",
+            "c_17241a7563801760",
+            "c_b835d61f603ffe67",
+            "c_ff640f1875faa059",
+            "c_8219e096eca84ebf"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 6.994
+        },
+        {
+          "id": "Q09",
+          "conjunto": "gabarito",
+          "tipo": "transporte_documental",
+          "subconsultas": 2,
+          "entregues": [
+            "c_a329b12b7f9edc9c",
+            "c_a98948e2bed7c50a",
+            "c_651a8b71267b928b",
+            "c_436a2249e7a6d0fb",
+            "c_f9dc69f0d867cc2a",
+            "c_2ca840134bd85814"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 7.357
+        },
+        {
+          "id": "Q10",
+          "conjunto": "gabarito",
+          "tipo": "informacao_temporal_atribuida",
+          "subconsultas": 2,
+          "entregues": [
+            "c_1cfe0848c545f27c",
+            "c_7487f9e90557b28d",
+            "c_ff640f1875faa059",
+            "c_17241a7563801760",
+            "c_96bceb5f834a79e6",
+            "c_de56b753481683f4"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 7.365
+        },
+        {
+          "id": "Q11",
+          "conjunto": "gabarito",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_df45b0823ed5a0bc",
+            "c_f2c6f00293fae365",
+            "c_aac4a0f9c1915629",
+            "c_ce46e880e27ab7af",
+            "c_629af094586c5112"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 7.076
+        },
+        {
+          "id": "Q12",
+          "conjunto": "gabarito",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_c8a0b710c3c50b09",
+            "c_de56b753481683f4",
+            "c_17241a7563801760",
+            "c_1cfe0848c545f27c",
+            "c_ff640f1875faa059",
+            "c_47bbde49385fc6d0"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 0,
+          "duracao_s": 7.009
+        },
+        {
+          "id": "H01",
+          "conjunto": "conferencia_final",
+          "tipo": "composta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_f2c6f00293fae365",
+            "c_47bbde49385fc6d0",
+            "c_55ee7be5be11fb92",
+            "c_df45b0823ed5a0bc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 7.115
+        },
+        {
+          "id": "H02",
+          "conjunto": "conferencia_final",
+          "tipo": "composta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_c8a0b710c3c50b09",
+            "c_1cfe0848c545f27c",
+            "c_de56b753481683f4",
+            "c_45e04c73c85bdc29",
+            "c_4f61a103a89e0370",
+            "c_ff640f1875faa059"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 2,
+          "duracao_s": 6.814
+        },
+        {
+          "id": "H03",
+          "conjunto": "conferencia_final",
+          "tipo": "ambiguidade",
+          "subconsultas": 3,
+          "entregues": [
+            "c_17c143d8f356bb40",
+            "c_24f9103e83f4c292",
+            "c_f2c6f00293fae365",
+            "c_c8a0b710c3c50b09",
+            "c_1cfe0848c545f27c",
+            "c_87b53807e864553c",
+            "c_71c41fbd6b258f1b",
+            "c_bdf6877d01ab763b"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 9.489
+        },
+        {
+          "id": "H04",
+          "conjunto": "conferencia_final",
+          "tipo": "contexto",
+          "subconsultas": 2,
+          "entregues": [
+            "c_de56b753481683f4",
+            "c_c8a0b710c3c50b09",
+            "c_1cfe0848c545f27c",
+            "c_ff640f1875faa059",
+            "c_d6a2631ef4c0ed6a",
+            "c_f2c6f00293fae365"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 6.634
+        },
+        {
+          "id": "H05",
+          "conjunto": "conferencia_final",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_df45b0823ed5a0bc",
+            "c_f2c6f00293fae365",
+            "c_aac4a0f9c1915629",
+            "c_ce46e880e27ab7af"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 7.09
+        },
+        {
+          "id": "H06",
+          "conjunto": "conferencia_final",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_d18e321ba2d41ac7",
+            "c_ff640f1875faa059",
+            "c_731826bb1c0cfdfc",
+            "c_cd638caa1b0d517e",
+            "c_1cfe0848c545f27c",
+            "c_93fc76a773f4b9bc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 7.416
+        },
+        {
+          "id": "C01",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 2,
+          "entregues": [
+            "c_98f9835e001f18ca",
+            "c_c8a0b710c3c50b09",
+            "c_c9a4febf29098e4d",
+            "c_cc682c7a6e300856",
+            "c_ac6fec6c7fd2a429",
+            "c_ff640f1875faa059"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 6.154
+        },
+        {
+          "id": "C02",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 3,
+          "entregues": [
+            "c_d18e321ba2d41ac7",
+            "c_e629c8feb2d1575e",
+            "c_02bee2be0e28a57f",
+            "c_96bceb5f834a79e6",
+            "c_c8a0b710c3c50b09",
+            "c_a69a5079033b0985",
+            "c_8c56f1afbff2a357",
+            "c_60620abc461279dd"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 2,
+          "duracao_s": 9.458
+        },
+        {
+          "id": "C03",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 3,
+          "entregues": [
+            "c_f8e6104e2714ebb1",
+            "c_729881e9497a432e",
+            "c_46e9df9cfa852279",
+            "c_c2a4b9d9265f6636",
+            "c_394e8f8f5d839504",
+            "c_48cc0f864da3a07c",
+            "c_1cfe0848c545f27c",
+            "c_02bee2be0e28a57f"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 9.679
+        },
+        {
+          "id": "C04",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 2,
+          "entregues": [
+            "c_1cfe0848c545f27c",
+            "c_c8a0b710c3c50b09",
+            "c_ff640f1875faa059",
+            "c_98f9835e001f18ca",
+            "c_89297cda3ce1be6c",
+            "c_f9dc69f0d867cc2a"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 0,
+          "duracao_s": 7.153
+        },
+        {
+          "id": "C05",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 2,
+          "entregues": [
+            "c_db8cd3324fefd688",
+            "c_b9924985638fb5f9",
+            "c_cd638caa1b0d517e",
+            "c_8b347ac6195f3758",
+            "c_d535bb27a680df4c"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 6.477
+        },
+        {
+          "id": "C06",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 2,
+          "entregues": [
+            "c_17241a7563801760",
+            "c_f8ededb7adec2e05",
+            "c_b835d61f603ffe67",
+            "c_c8a0b710c3c50b09",
+            "c_1cfe0848c545f27c"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 6.858
+        },
+        {
+          "id": "C07",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "composta_entre_documentos",
+          "subconsultas": 2,
+          "entregues": [
+            "c_de56b753481683f4",
+            "c_cabdb2d027b5c508",
+            "c_c8a0b710c3c50b09",
+            "c_93fc76a773f4b9bc",
+            "c_1cfe0848c545f27c",
+            "c_49cc2046784b3f14"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 1,
+          "duracao_s": 7.146
+        },
+        {
+          "id": "C08",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "controle",
+          "subconsultas": 2,
+          "entregues": [
+            "c_a417a3246ac00cdd",
+            "c_d535bb27a680df4c",
+            "c_df61e15d7cef4083",
+            "c_de979fa54eca509a",
+            "c_cabdb2d027b5c508",
+            "c_c8a0b710c3c50b09"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 6.636
+        }
+      ]
+    },
+    "multiagente+3porsub@rerank20": {
+      "resumo": {
+        "casos": 26,
+        "hit": 0.8846153846153846,
+        "recall_medio": 0.8461538461538461,
+        "evidencias_cobertas": 25,
+        "evidencias_esperadas": 32,
+        "trechos_entregues_medio": 6,
+        "duracao_media_s": 4.798923076923077,
+        "recall.ambiguidade": 1.0,
+        "recall.composta": 1.0,
+        "recall.composta_entre_documentos": 0.5,
+        "recall.contexto": 1.0,
+        "recall.controle": 1.0,
+        "recall.direta": 1.0,
+        "recall.informacao_temporal_atribuida": 1.0,
+        "recall.localizacao": 0.5,
+        "recall.parafrase": 1.0,
+        "recall.premissa_incorreta": 0.75,
+        "recall.procedimento": 1.0,
+        "recall.servico": 1.0,
+        "recall.sigla": 1.0,
+        "recall.transporte_documental": 1.0,
+        "recall.vocabulario_coloquial": 0.6666666666666666
+      },
+      "linhas": [
+        {
+          "id": "Q01",
+          "conjunto": "gabarito",
+          "tipo": "direta",
+          "subconsultas": 3,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_f2c6f00293fae365",
+            "c_df45b0823ed5a0bc",
+            "c_aac4a0f9c1915629",
+            "c_cd638caa1b0d517e"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 5.807
+        },
+        {
+          "id": "Q02",
+          "conjunto": "gabarito",
+          "tipo": "sigla",
+          "subconsultas": 2,
+          "entregues": [
+            "c_17c143d8f356bb40",
+            "c_24f9103e83f4c292",
+            "c_f2c6f00293fae365",
+            "c_c8a0b710c3c50b09",
+            "c_87b53807e864553c",
+            "c_df45b0823ed5a0bc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.393
+        },
+        {
+          "id": "Q03",
+          "conjunto": "gabarito",
+          "tipo": "sigla",
+          "subconsultas": 2,
+          "entregues": [
+            "c_f19c5bcd1a9644e4",
+            "c_57e5cd8e62c33627",
+            "c_84847b7559c2bfb8",
+            "c_f2c6f00293fae365",
+            "c_d358c91019bb9877",
+            "c_c8a0b710c3c50b09"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.034
+        },
+        {
+          "id": "Q04",
+          "conjunto": "gabarito",
+          "tipo": "parafrase",
+          "subconsultas": 2,
+          "entregues": [
+            "c_af10b1eaf6720bff",
+            "c_38179b5938368adb",
+            "c_45e04c73c85bdc29",
+            "c_8574eccbc342feec",
+            "c_32b8141f503f9d25",
+            "c_89297cda3ce1be6c"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.638
+        },
+        {
+          "id": "Q05",
+          "conjunto": "gabarito",
+          "tipo": "localizacao",
+          "subconsultas": 2,
+          "entregues": [
+            "c_c8a0b710c3c50b09",
+            "c_2c3848a85b78f6d1",
+            "c_1cfe0848c545f27c",
+            "c_2fcb566b3469c273",
+            "c_45e04c73c85bdc29",
+            "c_17241a7563801760"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.82
+        },
+        {
+          "id": "Q06",
+          "conjunto": "gabarito",
+          "tipo": "parafrase",
+          "subconsultas": 2,
+          "entregues": [
+            "c_c8a0b710c3c50b09",
+            "c_de56b753481683f4",
+            "c_ce46e880e27ab7af",
+            "c_5faca10e6e792b67",
+            "c_9abff880cb17c067",
+            "c_ff640f1875faa059"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.884
+        },
+        {
+          "id": "Q07",
+          "conjunto": "gabarito",
+          "tipo": "servico",
+          "subconsultas": 2,
+          "entregues": [
+            "c_1cfe0848c545f27c",
+            "c_d18e321ba2d41ac7",
+            "c_43e7f318fd4418e1",
+            "c_17241a7563801760",
+            "c_93fc76a773f4b9bc",
+            "c_b835d61f603ffe67"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 5.483
+        },
+        {
+          "id": "Q08",
+          "conjunto": "gabarito",
+          "tipo": "procedimento",
+          "subconsultas": 2,
+          "entregues": [
+            "c_1cfe0848c545f27c",
+            "c_7487f9e90557b28d",
+            "c_17241a7563801760",
+            "c_b835d61f603ffe67",
+            "c_ff640f1875faa059",
+            "c_8219e096eca84ebf"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 4.76
+        },
+        {
+          "id": "Q09",
+          "conjunto": "gabarito",
+          "tipo": "transporte_documental",
+          "subconsultas": 2,
+          "entregues": [
+            "c_a329b12b7f9edc9c",
+            "c_a98948e2bed7c50a",
+            "c_651a8b71267b928b",
+            "c_436a2249e7a6d0fb",
+            "c_f9dc69f0d867cc2a"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 5.548
+        },
+        {
+          "id": "Q10",
+          "conjunto": "gabarito",
+          "tipo": "informacao_temporal_atribuida",
+          "subconsultas": 2,
+          "entregues": [
+            "c_1cfe0848c545f27c",
+            "c_7487f9e90557b28d",
+            "c_ff640f1875faa059",
+            "c_17241a7563801760",
+            "c_96bceb5f834a79e6",
+            "c_de56b753481683f4"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 4.391
+        },
+        {
+          "id": "Q11",
+          "conjunto": "gabarito",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_df45b0823ed5a0bc",
+            "c_f2c6f00293fae365",
+            "c_aac4a0f9c1915629",
+            "c_ce46e880e27ab7af",
+            "c_629af094586c5112"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 5.095
+        },
+        {
+          "id": "Q12",
+          "conjunto": "gabarito",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_c8a0b710c3c50b09",
+            "c_de56b753481683f4",
+            "c_17241a7563801760",
+            "c_1cfe0848c545f27c",
+            "c_ff640f1875faa059",
+            "c_47bbde49385fc6d0"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 0,
+          "duracao_s": 4.88
+        },
+        {
+          "id": "H01",
+          "conjunto": "conferencia_final",
+          "tipo": "composta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_f2c6f00293fae365",
+            "c_47bbde49385fc6d0",
+            "c_55ee7be5be11fb92",
+            "c_df45b0823ed5a0bc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 5.658
+        },
+        {
+          "id": "H02",
+          "conjunto": "conferencia_final",
+          "tipo": "composta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_c8a0b710c3c50b09",
+            "c_1cfe0848c545f27c",
+            "c_de56b753481683f4",
+            "c_45e04c73c85bdc29",
+            "c_17241a7563801760",
+            "c_ff640f1875faa059"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 2,
+          "duracao_s": 3.931
+        },
+        {
+          "id": "H03",
+          "conjunto": "conferencia_final",
+          "tipo": "ambiguidade",
+          "subconsultas": 3,
+          "entregues": [
+            "c_17c143d8f356bb40",
+            "c_24f9103e83f4c292",
+            "c_f2c6f00293fae365",
+            "c_c8a0b710c3c50b09",
+            "c_1cfe0848c545f27c",
+            "c_87b53807e864553c",
+            "c_71c41fbd6b258f1b",
+            "c_bdf6877d01ab763b"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 6.327
+        },
+        {
+          "id": "H04",
+          "conjunto": "conferencia_final",
+          "tipo": "contexto",
+          "subconsultas": 2,
+          "entregues": [
+            "c_de56b753481683f4",
+            "c_c8a0b710c3c50b09",
+            "c_1cfe0848c545f27c",
+            "c_ff640f1875faa059",
+            "c_d6a2631ef4c0ed6a",
+            "c_f2c6f00293fae365"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 5.128
+        },
+        {
+          "id": "H05",
+          "conjunto": "conferencia_final",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_df45b0823ed5a0bc",
+            "c_f2c6f00293fae365",
+            "c_aac4a0f9c1915629",
+            "c_ce46e880e27ab7af"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 4.419
+        },
+        {
+          "id": "H06",
+          "conjunto": "conferencia_final",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_d18e321ba2d41ac7",
+            "c_ff640f1875faa059",
+            "c_731826bb1c0cfdfc",
+            "c_cd638caa1b0d517e",
+            "c_1cfe0848c545f27c",
+            "c_93fc76a773f4b9bc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 4.727
+        },
+        {
+          "id": "C01",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 2,
+          "entregues": [
+            "c_98f9835e001f18ca",
+            "c_c8a0b710c3c50b09",
+            "c_c9a4febf29098e4d",
+            "c_cc682c7a6e300856",
+            "c_ac6fec6c7fd2a429",
+            "c_ff640f1875faa059"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 4.349
+        },
+        {
+          "id": "C02",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 3,
+          "entregues": [
+            "c_d18e321ba2d41ac7",
+            "c_c8a0b710c3c50b09",
+            "c_02bee2be0e28a57f",
+            "c_96bceb5f834a79e6",
+            "c_e629c8feb2d1575e",
+            "c_a69a5079033b0985",
+            "c_60620abc461279dd",
+            "c_8c56f1afbff2a357"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 2,
+          "duracao_s": 6.511
+        },
+        {
+          "id": "C03",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 3,
+          "entregues": [
+            "c_f8e6104e2714ebb1",
+            "c_729881e9497a432e",
+            "c_46e9df9cfa852279",
+            "c_c2a4b9d9265f6636",
+            "c_394e8f8f5d839504",
+            "c_48cc0f864da3a07c",
+            "c_1cfe0848c545f27c",
+            "c_02bee2be0e28a57f"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 5.911
+        },
+        {
+          "id": "C04",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 2,
+          "entregues": [
+            "c_1cfe0848c545f27c",
+            "c_c8a0b710c3c50b09",
+            "c_ff640f1875faa059",
+            "c_ac6fec6c7fd2a429",
+            "c_89297cda3ce1be6c",
+            "c_98f9835e001f18ca"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 0,
+          "duracao_s": 5.257
+        },
+        {
+          "id": "C05",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 2,
+          "entregues": [
+            "c_db8cd3324fefd688",
+            "c_b9924985638fb5f9",
+            "c_cd638caa1b0d517e",
+            "c_d535bb27a680df4c",
+            "c_8b347ac6195f3758"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 4.822
+        },
+        {
+          "id": "C06",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 2,
+          "entregues": [
+            "c_17241a7563801760",
+            "c_f8ededb7adec2e05",
+            "c_b835d61f603ffe67",
+            "c_c8a0b710c3c50b09",
+            "c_1cfe0848c545f27c"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 4.904
+        },
+        {
+          "id": "C07",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "composta_entre_documentos",
+          "subconsultas": 2,
+          "entregues": [
+            "c_de56b753481683f4",
+            "c_cabdb2d027b5c508",
+            "c_c8a0b710c3c50b09",
+            "c_93fc76a773f4b9bc",
+            "c_1cfe0848c545f27c",
+            "c_49cc2046784b3f14"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 1,
+          "duracao_s": 5.198
+        },
+        {
+          "id": "C08",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "controle",
+          "subconsultas": 2,
+          "entregues": [
+            "c_a417a3246ac00cdd",
+            "c_d535bb27a680df4c",
+            "c_df61e15d7cef4083",
+            "c_de979fa54eca509a",
+            "c_c8a0b710c3c50b09",
+            "c_cbeb680293d80ae7"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 4.897
+        }
+      ]
+    },
+    "multiagente+3porsub@rerank15": {
+      "resumo": {
+        "casos": 26,
+        "hit": 0.8846153846153846,
+        "recall_medio": 0.8269230769230769,
+        "evidencias_cobertas": 24,
+        "evidencias_esperadas": 32,
+        "trechos_entregues_medio": 5.923076923076923,
+        "duracao_media_s": 3.987423076923077,
+        "recall.ambiguidade": 1.0,
+        "recall.composta": 1.0,
+        "recall.composta_entre_documentos": 0.5,
+        "recall.contexto": 1.0,
+        "recall.controle": 1.0,
+        "recall.direta": 1.0,
+        "recall.informacao_temporal_atribuida": 1.0,
+        "recall.localizacao": 0.5,
+        "recall.parafrase": 1.0,
+        "recall.premissa_incorreta": 0.75,
+        "recall.procedimento": 1.0,
+        "recall.servico": 1.0,
+        "recall.sigla": 1.0,
+        "recall.transporte_documental": 1.0,
+        "recall.vocabulario_coloquial": 0.5833333333333334
+      },
+      "linhas": [
+        {
+          "id": "Q01",
+          "conjunto": "gabarito",
+          "tipo": "direta",
+          "subconsultas": 3,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_f2c6f00293fae365",
+            "c_df45b0823ed5a0bc",
+            "c_aac4a0f9c1915629",
+            "c_87b53807e864553c"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 5.349
+        },
+        {
+          "id": "Q02",
+          "conjunto": "gabarito",
+          "tipo": "sigla",
+          "subconsultas": 2,
+          "entregues": [
+            "c_17c143d8f356bb40",
+            "c_24f9103e83f4c292",
+            "c_f2c6f00293fae365",
+            "c_c8a0b710c3c50b09",
+            "c_87b53807e864553c",
+            "c_df45b0823ed5a0bc"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.471
+        },
+        {
+          "id": "Q03",
+          "conjunto": "gabarito",
+          "tipo": "sigla",
+          "subconsultas": 2,
+          "entregues": [
+            "c_f19c5bcd1a9644e4",
+            "c_57e5cd8e62c33627",
+            "c_84847b7559c2bfb8",
+            "c_f2c6f00293fae365",
+            "c_d358c91019bb9877"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.587
+        },
+        {
+          "id": "Q04",
+          "conjunto": "gabarito",
+          "tipo": "parafrase",
+          "subconsultas": 2,
+          "entregues": [
+            "c_af10b1eaf6720bff",
+            "c_38179b5938368adb",
+            "c_32b8141f503f9d25",
+            "c_8574eccbc342feec",
+            "c_45e04c73c85bdc29",
+            "c_89297cda3ce1be6c"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.755
+        },
+        {
+          "id": "Q05",
+          "conjunto": "gabarito",
+          "tipo": "localizacao",
+          "subconsultas": 2,
+          "entregues": [
+            "c_c8a0b710c3c50b09",
+            "c_2c3848a85b78f6d1",
+            "c_1cfe0848c545f27c",
+            "c_2fcb566b3469c273",
+            "c_45e04c73c85bdc29",
+            "c_17241a7563801760"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 1,
+          "duracao_s": 2.243
+        },
+        {
+          "id": "Q06",
+          "conjunto": "gabarito",
+          "tipo": "parafrase",
+          "subconsultas": 2,
+          "entregues": [
+            "c_c8a0b710c3c50b09",
+            "c_de56b753481683f4",
+            "c_ce46e880e27ab7af",
+            "c_5faca10e6e792b67",
+            "c_9abff880cb17c067",
+            "c_ff640f1875faa059"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.732
+        },
+        {
+          "id": "Q07",
+          "conjunto": "gabarito",
+          "tipo": "servico",
+          "subconsultas": 2,
+          "entregues": [
+            "c_1cfe0848c545f27c",
+            "c_d18e321ba2d41ac7",
+            "c_43e7f318fd4418e1",
+            "c_17241a7563801760",
+            "c_93fc76a773f4b9bc",
+            "c_b835d61f603ffe67"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 4.046
+        },
+        {
+          "id": "Q08",
+          "conjunto": "gabarito",
+          "tipo": "procedimento",
+          "subconsultas": 2,
+          "entregues": [
+            "c_1cfe0848c545f27c",
+            "c_7487f9e90557b28d",
+            "c_17241a7563801760",
+            "c_b835d61f603ffe67",
+            "c_ff640f1875faa059",
+            "c_8219e096eca84ebf"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.81
+        },
+        {
+          "id": "Q09",
+          "conjunto": "gabarito",
+          "tipo": "transporte_documental",
+          "subconsultas": 2,
+          "entregues": [
+            "c_a329b12b7f9edc9c",
+            "c_a98948e2bed7c50a",
+            "c_651a8b71267b928b",
+            "c_436a2249e7a6d0fb",
+            "c_f9dc69f0d867cc2a"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.692
+        },
+        {
+          "id": "Q10",
+          "conjunto": "gabarito",
+          "tipo": "informacao_temporal_atribuida",
+          "subconsultas": 2,
+          "entregues": [
+            "c_1cfe0848c545f27c",
+            "c_7487f9e90557b28d",
+            "c_ff640f1875faa059",
+            "c_17241a7563801760",
+            "c_96bceb5f834a79e6",
+            "c_de56b753481683f4"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 4.011
+        },
+        {
+          "id": "Q11",
+          "conjunto": "gabarito",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_df45b0823ed5a0bc",
+            "c_f2c6f00293fae365",
+            "c_aac4a0f9c1915629",
+            "c_ce46e880e27ab7af",
+            "c_2d85dbef5af80376"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.095
+        },
+        {
+          "id": "Q12",
+          "conjunto": "gabarito",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_c8a0b710c3c50b09",
+            "c_de56b753481683f4",
+            "c_17241a7563801760",
+            "c_1cfe0848c545f27c",
+            "c_ff640f1875faa059",
+            "c_47bbde49385fc6d0"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 0,
+          "duracao_s": 3.821
+        },
+        {
+          "id": "H01",
+          "conjunto": "conferencia_final",
+          "tipo": "composta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_f2c6f00293fae365",
+            "c_47bbde49385fc6d0",
+            "c_55ee7be5be11fb92"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 4.46
+        },
+        {
+          "id": "H02",
+          "conjunto": "conferencia_final",
+          "tipo": "composta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_c8a0b710c3c50b09",
+            "c_1cfe0848c545f27c",
+            "c_de56b753481683f4",
+            "c_45e04c73c85bdc29",
+            "c_17241a7563801760",
+            "c_ff640f1875faa059"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 2,
+          "duracao_s": 3.67
+        },
+        {
+          "id": "H03",
+          "conjunto": "conferencia_final",
+          "tipo": "ambiguidade",
+          "subconsultas": 3,
+          "entregues": [
+            "c_17c143d8f356bb40",
+            "c_24f9103e83f4c292",
+            "c_f2c6f00293fae365",
+            "c_c8a0b710c3c50b09",
+            "c_1cfe0848c545f27c",
+            "c_87b53807e864553c",
+            "c_b55623e922e38bd6",
+            "c_bdf6877d01ab763b"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 5.742
+        },
+        {
+          "id": "H04",
+          "conjunto": "conferencia_final",
+          "tipo": "contexto",
+          "subconsultas": 2,
+          "entregues": [
+            "c_de56b753481683f4",
+            "c_c8a0b710c3c50b09",
+            "c_1cfe0848c545f27c",
+            "c_ff640f1875faa059",
+            "c_d6a2631ef4c0ed6a",
+            "c_ce46e880e27ab7af"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 4.003
+        },
+        {
+          "id": "H05",
+          "conjunto": "conferencia_final",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_aa9f05d804321c68",
+            "c_df45b0823ed5a0bc",
+            "c_f2c6f00293fae365",
+            "c_aac4a0f9c1915629",
+            "c_ce46e880e27ab7af"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.497
+        },
+        {
+          "id": "H06",
+          "conjunto": "conferencia_final",
+          "tipo": "premissa_incorreta",
+          "subconsultas": 2,
+          "entregues": [
+            "c_d18e321ba2d41ac7",
+            "c_ff640f1875faa059",
+            "c_731826bb1c0cfdfc",
+            "c_cd638caa1b0d517e",
+            "c_93fc76a773f4b9bc",
+            "c_c8a0b710c3c50b09"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.822
+        },
+        {
+          "id": "C01",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 2,
+          "entregues": [
+            "c_98f9835e001f18ca",
+            "c_c8a0b710c3c50b09",
+            "c_c9a4febf29098e4d",
+            "c_cc682c7a6e300856",
+            "c_ac6fec6c7fd2a429",
+            "c_ff640f1875faa059"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 0,
+          "duracao_s": 3.439
+        },
+        {
+          "id": "C02",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 3,
+          "entregues": [
+            "c_d18e321ba2d41ac7",
+            "c_c8a0b710c3c50b09",
+            "c_02bee2be0e28a57f",
+            "c_96bceb5f834a79e6",
+            "c_e629c8feb2d1575e",
+            "c_60620abc461279dd",
+            "c_f9dc69f0d867cc2a",
+            "c_87b53807e864553c"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 1,
+          "duracao_s": 4.895
+        },
+        {
+          "id": "C03",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 3,
+          "entregues": [
+            "c_f8e6104e2714ebb1",
+            "c_729881e9497a432e",
+            "c_46e9df9cfa852279",
+            "c_c2a4b9d9265f6636",
+            "c_394e8f8f5d839504",
+            "c_48cc0f864da3a07c",
+            "c_1cfe0848c545f27c",
+            "c_02bee2be0e28a57f"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 5.747
+        },
+        {
+          "id": "C04",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 2,
+          "entregues": [
+            "c_1cfe0848c545f27c",
+            "c_c8a0b710c3c50b09",
+            "c_ff640f1875faa059",
+            "c_ac6fec6c7fd2a429",
+            "c_89297cda3ce1be6c",
+            "c_d358c91019bb9877"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 0,
+          "duracao_s": 5.688
+        },
+        {
+          "id": "C05",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 2,
+          "entregues": [
+            "c_cd638caa1b0d517e",
+            "c_b9924985638fb5f9",
+            "c_db8cd3324fefd688",
+            "c_8b347ac6195f3758",
+            "c_d535bb27a680df4c"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 4.901
+        },
+        {
+          "id": "C06",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "vocabulario_coloquial",
+          "subconsultas": 2,
+          "entregues": [
+            "c_17241a7563801760",
+            "c_f8ededb7adec2e05",
+            "c_b835d61f603ffe67",
+            "c_c8a0b710c3c50b09",
+            "c_1cfe0848c545f27c"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.794
+        },
+        {
+          "id": "C07",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "composta_entre_documentos",
+          "subconsultas": 2,
+          "entregues": [
+            "c_de56b753481683f4",
+            "c_cabdb2d027b5c508",
+            "c_c8a0b710c3c50b09",
+            "c_93fc76a773f4b9bc",
+            "c_1cfe0848c545f27c",
+            "c_49cc2046784b3f14"
+          ],
+          "evidencias_esperadas": 2,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.753
+        },
+        {
+          "id": "C08",
+          "conjunto": "conferencia_coloquial",
+          "tipo": "controle",
+          "subconsultas": 2,
+          "entregues": [
+            "c_a417a3246ac00cdd",
+            "c_d535bb27a680df4c",
+            "c_df61e15d7cef4083",
+            "c_de979fa54eca509a",
+            "c_c8a0b710c3c50b09",
+            "c_cbeb680293d80ae7"
+          ],
+          "evidencias_esperadas": 1,
+          "evidencias_cobertas": 1,
+          "duracao_s": 3.65
+        }
+      ]
+    }
+  }
+}

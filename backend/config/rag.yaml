@@ -169,6 +169,11 @@ busca:
 multiagente:
   padrao: true
   por_subconsulta: 3
+  # Revisor desligado: na avaliação não corrigiu nenhuma das 16 perguntas reais e custava 1 a 9 s por resposta.
+  revisor: false
+  # Candidatos do reranker por subconsulta (o convencional usa busca.reranker.candidatos = 30).
+  # 20 manteve o recall de 30 (25/32) no experimento de 07/12/2026; 15 perdeu uma evidência.
+  reranker_candidatos: 20
 geracao:
   provedor: gemini
   modelo: gemini-3.5-flash-lite

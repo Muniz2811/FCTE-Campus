@@ -105,3 +105,30 @@ def test_chamada_pendurada_e_repetida_em_vez_de_esperar_o_timeout_inteiro():
         gerador.gerar('Pergunta', TRECHOS)
     assert exc.value.status == 504 and len(sempre) == 3   # 1 + 2 novas tentativas, nunca em laço
     gerador.close()
+
+
+def test_chamada_lenta_ganha_copia_e_vale_a_primeira_que_responder():
+    """Fila do Gemini: se a primeira não volta logo, uma cópia é disparada e a mais rápida vence."""
+    import threading
+    import time as tempo
+    from rag.consulta.geracao import chamar_gemini
+    ok = json.dumps({'status': 'insufficient', 'claims': [], 'message': 'Sem dados.'})
+    chamadas, trava = [], threading.Lock()
+
+    def responder(_request):
+        with trava:
+            chamadas.append(1)
+            ordem = len(chamadas)
+        if ordem == 1:
+            tempo.sleep(0.6)   # a primeira "fica na fila"
+            return httpx.Response(200, json={'marca': 'lenta'})
+        return httpx.Response(200, json={'marca': 'rapida', 'candidates': [{'finishReason': 'STOP', 'content': {'parts': [{'text': ok}]}}]})
+    with httpx.Client(transport=httpx.MockTransport(responder)) as cliente:
+        inicio = tempo.perf_counter()
+        r = chamar_gemini(cliente, 'gemini-exemplo', 'chave', {}, 10, duplicar_s=0.1)
+        assert r.json()['marca'] == 'rapida' and tempo.perf_counter() - inicio < 0.5 and len(chamadas) == 2
+    # Resposta rápida: nenhuma cópia.
+    rapidas = []
+    with httpx.Client(transport=httpx.MockTransport(lambda _r: rapidas.append(1) or httpx.Response(200, json={}))) as cliente:
+        chamar_gemini(cliente, 'gemini-exemplo', 'chave', {}, 10, duplicar_s=1)
+    assert len(rapidas) == 1
