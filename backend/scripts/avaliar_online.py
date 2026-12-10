@@ -40,7 +40,7 @@ def perguntar(cliente: httpx.Client, url: str, token: str, texto: str, tentativa
     for tentativa in range(tentativas):
         try:
             r = cliente.post(f"{url.rstrip('/')}/perguntar", json={'pergunta': texto},
-                             headers={'Authorization': f'Bearer {token}'})
+                             headers={'Authorization': f'Bearer {token}', 'X-RAG-Avaliacao': '1'})
             if r.status_code in (401, 403):
                 raise SystemExit('Token recusado pela API (RAG_API_TOKEN).')
             corpo = r.json()

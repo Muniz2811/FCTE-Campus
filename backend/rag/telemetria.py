@@ -138,10 +138,12 @@ def uso_tokens(uso: dict | None) -> dict:
             'thoughtsTokenCount': 'gen_ai.usage.reasoning_tokens', 'totalTokenCount': 'gen_ai.usage.total_tokens'}
     attrs: dict[str, Any] = {destino: int(uso[origem]) for origem, destino in mapa.items() if origem in uso}
     attrs['gen_ai.usage.reportado'] = True
-    # Formato que a UI do MLflow soma por trace.
+    # Formato que a UI do MLflow soma por trace e usa no custo. O Gemini cobra o raciocínio
+    # (thoughtsTokenCount) como saída: entra em output_tokens, senão o custo sai subestimado.
     if 'promptTokenCount' in uso or 'candidatesTokenCount' in uso:
+        saida = int(uso.get('candidatesTokenCount', 0)) + int(uso.get('thoughtsTokenCount', 0))
         attrs['mlflow.chat.tokenUsage'] = {'input_tokens': int(uso.get('promptTokenCount', 0)),
-                                           'output_tokens': int(uso.get('candidatesTokenCount', 0)),
+                                           'output_tokens': saida,
                                            'total_tokens': int(uso.get('totalTokenCount', 0))}
     return attrs
 
@@ -180,9 +182,15 @@ def span(nome: str, tipo: str = 'UNKNOWN', *, atributos: dict | None = None, ent
     if not ativa():
         yield _Span()
         return
+    attrs = {k: v for k, v in (atributos or {}).items() if v is not None}
+    # Chamada a LLM: modelo e provedor nas chaves do MLflow. Com o Databricks, quem calcula o custo
+    # (mlflow.llm.cost, somado em mlflow.trace.cost) é o cliente, a partir delas e dos tokens; sem
+    # elas o custo não aparece. O servidor MLflow local calculava sozinho ao gravar.
+    if attrs.get('gen_ai.request.model') and attrs.get('gen_ai.system'):
+        attrs.setdefault('mlflow.llm.model', attrs['gen_ai.request.model'])
+        attrs.setdefault('mlflow.llm.provider', attrs['gen_ai.system'])
     try:
-        gerenciador = _mlflow.start_span(name=nome, span_type=tipo,
-                                         attributes={k: v for k, v in (atributos or {}).items() if v is not None})
+        gerenciador = _mlflow.start_span(name=nome, span_type=tipo, attributes=attrs)
         real = gerenciador.__enter__()
     except Exception as erro:
         log.debug('Telemetria: span %s não abriu (%s)', nome, type(erro).__name__)

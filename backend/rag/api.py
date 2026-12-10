@@ -165,7 +165,10 @@ def create_app(factory=criar_servico, *, acesso=None, grade=None):
             return bloqueio
         # Chamada com token (Coleta FCTE pelo túnel) ou sem (chat do site): vira a tag `origem` do trace.
         integracao = request.url.path == '/perguntar' or bool(request.headers.get('authorization'))
-        telemetria.definir_origem('coleta-fcte' if integracao else 'site')
+        # A avaliação automática (scripts/avaliar_online.py, com o mesmo token) vira origem própria,
+        # para não se misturar ao uso real no monitoramento (scripts/monitorar_traces.py).
+        avaliacao = integracao and request.headers.get('x-rag-avaliacao') == '1'
+        telemetria.definir_origem('avaliacao' if avaliacao else 'coleta-fcte' if integracao else 'site')
         resposta = await call_next(request)
         resposta.headers['Cache-Control'] = 'no-store' if request.url.path.startswith('/api/') or request.url.path == '/perguntar' else 'no-cache'
         resposta.headers['X-Content-Type-Options'] = 'nosniff'

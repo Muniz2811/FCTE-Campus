@@ -1,5 +1,6 @@
 # Avaliação online completa (31 perguntas anotadas) contra a API publicada: monitora deriva do
 # Gemini, da base e da latência mesmo sem deploy. Toda segunda às 9h (Brasília) e sob demanda.
+# Antes, resume os traces reais da semana (latência p50/p95/p99, tokens e custo) no MLflow.
 # Gasta ~31 chamadas do Gemini. Resultado no resumo da execução, como artefato e no MLflow.
 name: Avaliação online do RAG
 
@@ -38,6 +39,9 @@ jobs:
       - run: python -m pip install httpx==0.28.1 mlflow-skinny==3.17.2
       - name: Conferir que a API responde
         run: curl -s --max-time 120 "$RAG_URL/api/v1/health" > /dev/null || true
+      - name: Resumo da semana (traces reais, sem a avaliação)
+        continue-on-error: true
+        run: python scripts/monitorar_traces.py --dias 7
       - name: Avaliar
         run: |
           extra=""
