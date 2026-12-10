@@ -158,7 +158,9 @@ def create_app(factory=criar_servico, *, acesso=None, grade=None):
         servico = app.state.rag
         if servico is None:
             return JSONResponse({'status': 'unavailable', 'message': 'Não foi possível abrir o RAG. Confira o índice e o terminal do backend.'}, status_code=503)
-        return servico.info
+        # Commit no ar (Render: RENDER_GIT_COMMIT; outros: GIT_SHA): o CD confere que o deploy subiu a versão testada.
+        commit = (os.environ.get('RENDER_GIT_COMMIT') or os.environ.get('GIT_SHA') or '').strip()[:40]
+        return {**servico.info, 'codeVersion': commit or None}
 
     class TrocaModo(BaseModel):
         model_config = ConfigDict(extra='forbid')

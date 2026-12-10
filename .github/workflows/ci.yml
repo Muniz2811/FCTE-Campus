@@ -1,0 +1,152 @@
+# CI do FCTE Campus (RAG + PWA). Roda em todo push e PR; nada aqui gasta cota do Gemini.
+#   backend   testes do RAG em 3.12 (a imagem do Render) e 3.13 (o ambiente local)
+#   rag       integridade catálogo/chunks/gabarito + portão de recuperação (BM25, hit@k/recall/MRR)
+#   frontend  typecheck, vitest e build do PWA
+#   imagem    build da imagem Docker do perfil light (a que vai para o Render), sem publicar
+#   seguranca segredos no histórico (gitleaks) e dependências com falha conhecida
+# O CD (cd.yml) só faz deploy quando este workflow passa no main.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Testes e portões não leem backend/.env nem mandam traces.
+  MLFLOW_TRACKING_URI: ""
+  RAG_TRACE_CONTEUDO: "0"
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  backend:
+    name: Testes do backend (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Dependências (sem torch/transformers; os testes não carregam modelos)
+        run: |
+          grep -vE '^(torch|sentence-transformers|transformers)==' requirements.txt > /tmp/requirements-ci.txt
+          python -m pip install -r /tmp/requirements-ci.txt ruff==0.8.4
+      - name: Lint (erros de sintaxe e nomes indefinidos)
+        run: ruff check --select E9,F63,F7,F82 --output-format=github rag scripts tests
+      - name: Testes
+        run: python -m pytest -q --junitxml=/tmp/pytest.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pytest-${{ matrix.python }}
+          path: /tmp/pytest.xml
+
+  rag:
+    name: Dados e qualidade da recuperação
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Dependências
+        run: |
+          grep -vE '^(torch|sentence-transformers|transformers)==' requirements.txt > /tmp/requirements-ci.txt
+          python -m pip install -r /tmp/requirements-ci.txt
+      - name: Catálogo de fontes
+        run: python scripts/03_validar_catalogo.py
+      - name: Integridade catálogo / chunks / gabarito
+        run: python scripts/conferir_dados_ci.py
+      - name: Portão de recuperação (avaliacao/limiares_ci.json)
+        env:
+          # No main, registra a rodada no MLflow/Databricks se os segredos existirem.
+          MLFLOW_TRACKING_URI: ${{ github.ref == 'refs/heads/main' && secrets.MLFLOW_TRACKING_URI || '' }}
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: python scripts/avaliar_recuperacao_ci.py --saida /tmp/recuperacao --mlflow
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recuperacao
+          path: /tmp/recuperacao
+
+  frontend:
+    name: PWA (typecheck, testes, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  imagem:
+    name: Imagem Docker (perfil light)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build (sem publicar); o próprio Dockerfile confere que o perfil light abre
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          build-args: RAG_PROFILE=light
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  seguranca:
+    name: Segurança
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Segredos no código e no histórico (bloqueia)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependências Python com falha conhecida (só avisa)
+        continue-on-error: true
+        run: |
+          python -m pip install pip-audit==2.7.3
+          grep -vE '^(torch|sentence-transformers|transformers)==' backend/requirements.txt > /tmp/requirements-ci.txt
+          pip-audit -r backend/requirements-api.txt -r /tmp/requirements-ci.txt --progress-spinner off
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dependências do PWA (bloqueia em high/critical)
+        run: npm audit --omit=dev --audit-level=high

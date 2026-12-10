@@ -1,0 +1,71 @@
+# CD: deploy no Render só depois do CI verde no main, e verificação do que subiu.
+#   1. dispara o deploy pelo Deploy Hook (segredo RENDER_DEPLOY_HOOK_URL);
+#   2. espera o /api/v1/health responder com o commit testado (codeVersion = RENDER_GIT_COMMIT);
+#   3. smoke test: 5 perguntas do gabarito contra a API publicada (portão online, gasta 5 chamadas).
+# No Render, desligue o Auto-Deploy do serviço: assim nada sobe sem passar pelo CI.
+# Sem RENDER_DEPLOY_HOOK_URL o passo 1 é pulado (útil enquanto o Auto-Deploy estiver ligado).
+name: CD
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cd-render
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: producao
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+      RAG_URL: ${{ vars.RAG_URL || 'https://fcte-campus.onrender.com' }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SHA }}
+      - name: Disparar deploy no Render
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "Sem RENDER_DEPLOY_HOOK_URL: deploy pelo Auto-Deploy do Render."; exit 0; fi
+          # A URL do hook já traz ?key=...; o commit vai como parâmetro extra.
+          case "$HOOK" in *\?*) sep='&' ;; *) sep='?' ;; esac
+          curl -fsS -X POST "${HOOK}${sep}ref=${SHA}" > /dev/null
+          echo "Deploy de $SHA pedido ao Render."
+      - name: Esperar o commit testado no ar
+        run: |
+          for i in $(seq 1 60); do
+            corpo=$(curl -fsS --max-time 60 "$RAG_URL/api/v1/health" || true)
+            no_ar=$(echo "$corpo" | python -c "import sys,json; print((json.load(sys.stdin).get('codeVersion') or ''))" 2>/dev/null || true)
+            if [ "$no_ar" = "$SHA" ]; then echo "No ar: $no_ar"; echo "$corpo" | python -m json.tool; exit 0; fi
+            echo "Aguardando ($i/60): no ar '${no_ar:-?}', esperado $SHA"
+            sleep 20
+          done
+          echo "O commit $SHA não apareceu no /api/v1/health em 20 min." >&2
+          exit 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Smoke test (5 perguntas do gabarito)
+        working-directory: backend
+        env:
+          RAG_API_TOKEN: ${{ secrets.RAG_API_TOKEN }}
+        run: |
+          python -m pip install httpx==0.28.1
+          python scripts/avaliar_online.py --limite 5 --saida /tmp/smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-${{ env.SHA }}
+          path: /tmp/smoke

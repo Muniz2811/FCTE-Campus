@@ -1,0 +1,29 @@
+{
+  "descricao": "Portão de recuperação do CI (scripts/avaliar_recuperacao_ci.py): BM25 sobre o corpus versionado, perguntas com evidência anotada. Os mínimos são a linha de base aprovada menos a tolerância. Para subir ou baixar, rode com --atualizar-linha-base num PR e justifique a mudança.",
+  "tolerancia": 0.02,
+  "minimos": {
+    "hit_at_k": 0.634,
+    "recall_medio": 0.595,
+    "mrr": 0.475
+  },
+  "linha_base": {
+    "casos": 26,
+    "hit_at_k": 0.6538,
+    "recall_medio": 0.6154,
+    "mrr": 0.4949,
+    "assinatura_corpus": "ci-41eac97b5dec"
+  },
+  "evidencias_nao_literais": {
+    "gabarito/Q05:DOC-006": "Nota do avaliador (\"evidência parcial apenas da biblioteca\"), não citação literal da fonte."
+  },
+  "online": {
+    "descricao": "Portão da avaliação online (scripts/avaliar_online.py) na API publicada. rastreabilidade e ausencia seguem as metas_piloto do gabarito; fonte_correta e latência são provisórias até a primeira rodada completa.",
+    "minimos": {
+      "disponibilidade": 0.9,
+      "rastreabilidade": 1.0,
+      "ausencia": 1.0,
+      "fonte_correta": 0.5
+    },
+    "latencia_p95_ms_maximo": 60000
+  }
+}

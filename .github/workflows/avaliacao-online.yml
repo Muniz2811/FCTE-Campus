@@ -1,0 +1,50 @@
+# Avaliação online completa (31 perguntas anotadas) contra a API publicada: monitora deriva do
+# Gemini, da base e da latência mesmo sem deploy. Toda segunda às 9h (Brasília) e sob demanda.
+# Gasta ~31 chamadas do Gemini. Resultado no resumo da execução, como artefato e no MLflow.
+name: Avaliação online do RAG
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+    inputs:
+      limite:
+        description: "Só as N primeiras perguntas (vazio = todas)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  avaliar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: producao
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      RAG_URL: ${{ vars.RAG_URL || 'https://fcte-campus.onrender.com' }}
+      RAG_API_TOKEN: ${{ secrets.RAG_API_TOKEN }}
+      MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install httpx==0.28.1 mlflow-skinny==3.17.2
+      - name: Acordar o serviço (Render free dorme)
+        run: curl -s --max-time 120 "$RAG_URL/api/v1/health" > /dev/null || true
+      - name: Avaliar
+        run: |
+          extra=""
+          if [ -n "${{ inputs.limite }}" ]; then extra="--limite ${{ inputs.limite }}"; fi
+          python scripts/avaliar_online.py $extra --saida /tmp/online --mlflow
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: avaliacao-online
+          path: /tmp/online
