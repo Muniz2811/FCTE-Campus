@@ -99,7 +99,8 @@ def registrar_mlflow(resultado: dict) -> None:
     if not os.environ.get('MLFLOW_TRACKING_URI'):
         return
     import mlflow
-    mlflow.set_experiment(os.environ.get('MLFLOW_EXPERIMENT_CI', 'fcte-campus-ci'))
+    from rag.telemetria import nome_experimento   # /Shared/... no Databricks
+    mlflow.set_experiment(nome_experimento(os.environ.get('MLFLOW_EXPERIMENT_CI', 'fcte-campus-ci')))
     with mlflow.start_run(run_name=f"ci-recuperacao-{os.environ.get('GITHUB_SHA', 'local')[:7]}"):
         mlflow.set_tags({'tipo': 'recuperacao_ci', 'metodo': 'bm25', 'git_sha': os.environ.get('GITHUB_SHA', ''),
                          'assinatura_corpus': resultado['assinatura_corpus']})

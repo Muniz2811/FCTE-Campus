@@ -115,7 +115,10 @@ def registrar_mlflow(resultado: dict) -> None:
     if not os.environ.get('MLFLOW_TRACKING_URI'):
         return
     import mlflow
-    mlflow.set_experiment(os.environ.get('MLFLOW_EXPERIMENT_CI', 'fcte-campus-ci'))
+    nome = os.environ.get('MLFLOW_EXPERIMENT_CI', 'fcte-campus-ci')
+    # Mesma regra de rag.telemetria.nome_experimento: no Databricks o experimento precisa de caminho absoluto.
+    pasta = os.environ.get('RAG_MLFLOW_PASTA', '').strip() or ('/Shared' if os.environ['MLFLOW_TRACKING_URI'].startswith('databricks') else '')
+    mlflow.set_experiment(f"{pasta.rstrip('/')}/{nome}" if pasta and not nome.startswith('/') else nome)
     with mlflow.start_run(run_name=f"online-{os.environ.get('GITHUB_SHA', 'local')[:7]}"):
         mlflow.set_tags({'tipo': 'avaliacao_online', 'url': resultado['url'], 'git_sha': os.environ.get('GITHUB_SHA', ''),
                          'base_version': resultado['base_version'] or ''})
