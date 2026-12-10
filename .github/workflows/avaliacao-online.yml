@@ -52,3 +52,45 @@ jobs:
         with:
           name: avaliacao-online
           path: /tmp/online
+
+  # RUmo (Grupo 04): mesmo Databricks, sistema independente. Só leitura dos traces deles e
+  # perguntas-ouro (repositório público) na API publicada, pelo contrato /perguntar.
+  # Registra em /Shared/rumo-ci. Não bloqueia nada: é monitoramento do parceiro.
+  rumo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    environment: producao
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      RUMO_URL: ${{ vars.RUMO_URL }}
+      RUMO_API_TOKEN: ${{ secrets.RUMO_API_TOKEN }}
+      MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Perguntas-ouro do RUmo (repositório público do Grupo 04)
+        uses: actions/checkout@v4
+        with:
+          repository: maykonjuso/residencia-grupo-4
+          path: rumo
+          sparse-checkout: rag/avaliacao/perguntas
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install httpx==0.28.1 mlflow-skinny==3.17.2
+      - name: Resumo da semana do RUmo (traces reais, custo pelo preço da Groq)
+        continue-on-error: true
+        # gpt-oss-20b na Groq: US$ 0,075 / 0,30 por milhão de tokens (docs da Groq, dez/2026).
+        run: >
+          python scripts/monitorar_traces.py --dias 7 --traces rumo-rag --saida rumo-ci
+          --preco-entrada ${{ vars.RUMO_PRECO_ENTRADA || '0.075' }} --preco-saida ${{ vars.RUMO_PRECO_SAIDA || '0.30' }}
+      - name: Avaliação online do RUmo (32 perguntas-ouro)
+        run: |
+          extra=""
+          if [ -n "${{ inputs.limite }}" ]; then extra="--limite ${{ inputs.limite }}"; fi
+          python scripts/avaliar_online_rumo.py ../rumo/rag/avaliacao/perguntas/perguntas_ouro.jsonl $extra --mlflow

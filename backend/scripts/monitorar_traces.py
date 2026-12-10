@@ -10,7 +10,12 @@ um trace sozinho não tem:
   calculados pela mesma tabela de preços do MLflow, a partir do modelo e dos tokens).
 O custo de cada pergunta, ao vivo, já vai no próprio trace (rag/telemetria.py).
 
-Uso: python scripts/monitorar_traces.py [--dias 7] [--sem-registrar]
+Serve também para outro RAG no mesmo Databricks (ex.: o RUmo, do Grupo 04): --traces rumo-rag
+--saida rumo-ci --preco-entrada 0.075 --preco-saida 0.30 (US$ por milhão de tokens; para modelos
+que a tabela do MLflow não conhece, como o gpt-oss-20b na Groq).
+
+Uso: python scripts/monitorar_traces.py [--dias 7] [--traces nome] [--saida nome]
+     [--preco-entrada X --preco-saida Y] [--sem-registrar]
 """
 from __future__ import annotations
 
@@ -52,6 +57,9 @@ def ler_traces(cliente, exp_id: str, desde_ms: int) -> list:
             return saida
 
 
+PRECOS: tuple[float, float] | None = None   # (entrada, saída) em US$ por milhão de tokens
+
+
 def custo_de(t) -> float | None:
     meta = t.info.trace_metadata
     if meta.get('mlflow.trace.cost'):
@@ -59,6 +67,8 @@ def custo_de(t) -> float | None:
     uso = json.loads(meta['mlflow.trace.tokenUsage']) if meta.get('mlflow.trace.tokenUsage') else None
     if not uso:
         return None
+    if PRECOS:
+        return (int(uso.get('input_tokens', 0)) * PRECOS[0] + int(uso.get('output_tokens', 0)) * PRECOS[1]) / 1e6
     from mlflow.tracing.utils import calculate_cost_by_model_and_token_usage
     calc = calculate_cost_by_model_and_token_usage(os.environ.get('GEMINI_MODEL', MODELO_PADRAO), uso, 'gemini')
     return float(calc['total_cost']) if calc else None
@@ -103,15 +113,22 @@ def main() -> int:
         sys.stdout.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--dias', type=int, default=7)
+    parser.add_argument('--traces', default=os.environ.get('RAG_MLFLOW_EXPERIMENT', 'fcte-campus-rag'), help='experimento dos traces')
+    parser.add_argument('--saida', default=os.environ.get('MLFLOW_EXPERIMENT_CI', 'fcte-campus-ci'), help='experimento onde registrar')
+    parser.add_argument('--preco-entrada', type=float, help='US$ por milhão de tokens de entrada (traces sem custo)')
+    parser.add_argument('--preco-saida', type=float, help='US$ por milhão de tokens de saída (traces sem custo)')
     parser.add_argument('--sem-registrar', action='store_true', help='só imprime, não cria run no MLflow')
     args = parser.parse_args()
+    global PRECOS
+    if args.preco_entrada is not None and args.preco_saida is not None:
+        PRECOS = (args.preco_entrada, args.preco_saida)
     if not os.environ.get('MLFLOW_TRACKING_URI'):
         print('Defina MLFLOW_TRACKING_URI (e DATABRICKS_HOST/DATABRICKS_TOKEN no Databricks).')
         return 2
     import mlflow
     from mlflow import MlflowClient
     cliente = MlflowClient()
-    exp = cliente.get_experiment_by_name(experimento(os.environ.get('RAG_MLFLOW_EXPERIMENT', 'fcte-campus-rag')))
+    exp = cliente.get_experiment_by_name(experimento(args.traces))
     if exp is None:
         print('Experimento de traces não encontrado.')
         return 1
@@ -119,13 +136,13 @@ def main() -> int:
     # Só uso real: fora as perguntas da avaliação automática (origem 'avaliacao').
     traces = [t for t in ler_traces(cliente, exp.experiment_id, desde) if t.info.tags.get('origem') != 'avaliacao']
     metricas = resumir(traces)
-    resumo = markdown(metricas, args.dias)
+    resumo = markdown(metricas, args.dias).replace('### Traces reais do RAG', f'### Traces reais · {args.traces}')
     print(resumo)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
             f.write(resumo)
     if not args.sem_registrar:
-        mlflow.set_experiment(experimento(os.environ.get('MLFLOW_EXPERIMENT_CI', 'fcte-campus-ci')))
+        mlflow.set_experiment(experimento(args.saida))
         with mlflow.start_run(run_name=f"monitor-traces-{time.strftime('%Y-%m-%d')}"):
             mlflow.set_tags({'tipo': 'monitor_traces', 'dias': str(args.dias), 'experimento_traces': exp.name})
             mlflow.log_metrics({k: float(v) for k, v in metricas.items() if v is not None})
