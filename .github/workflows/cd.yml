@@ -1,9 +1,11 @@
-# CD: deploy no Render só depois do CI verde no main, e verificação do que subiu.
-#   1. dispara o deploy pelo Deploy Hook (segredo RENDER_DEPLOY_HOOK_URL);
-#   2. espera o /api/v1/health responder com o commit testado (codeVersion = RENDER_GIT_COMMIT);
-#   3. smoke test: 5 perguntas do gabarito contra a API publicada (portão online, gasta 5 chamadas).
-# No Render, desligue o Auto-Deploy do serviço: assim nada sobe sem passar pelo CI.
-# Sem RENDER_DEPLOY_HOOK_URL o passo 1 é pulado (útil enquanto o Auto-Deploy estiver ligado).
+# CD: deploy na VM do Azure (RAG completo, serviço fcte-rag atrás do Caddy) só depois do CI
+# verde no main, e verificação do que subiu.
+#   1. SSH com uma chave exclusiva do Actions, presa na VM ao ~/deploy-fcte.sh
+#      (scripts/deploy-vm.sh): ela só entrega o commit; a VM faz fetch, checkout, pip/índice se
+#      preciso, restart e volta sozinha ao commit anterior se o /health não subir;
+#   2. confere de fora (Caddy/HTTPS) que o /api/v1/health mostra o commit testado (codeVersion);
+#   3. smoke test: 5 perguntas do gabarito na API publicada (gasta 5 chamadas do Gemini).
+# Segredos: VM_SSH_KEY, VM_HOST, VM_KNOWN_HOSTS, RAG_API_TOKEN. Variável: RAG_URL.
 name: CD
 
 on:
@@ -17,7 +19,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: cd-render
+  group: cd-vm
   cancel-in-progress: false
 
 jobs:
@@ -28,31 +30,34 @@ jobs:
     environment: producao
     env:
       SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
-      RAG_URL: ${{ vars.RAG_URL || 'https://fcte-campus.onrender.com' }}
+      RAG_URL: ${{ vars.RAG_URL }}
       PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.SHA }}
-      - name: Disparar deploy no Render
+      - name: Deploy na VM (SSH restrito ao script de deploy)
         env:
-          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          VM_SSH_KEY: ${{ secrets.VM_SSH_KEY }}
+          VM_HOST: ${{ secrets.VM_HOST }}
+          VM_KNOWN_HOSTS: ${{ secrets.VM_KNOWN_HOSTS }}
         run: |
-          if [ -z "$HOOK" ]; then echo "Sem RENDER_DEPLOY_HOOK_URL: deploy pelo Auto-Deploy do Render."; exit 0; fi
-          # A URL do hook já traz ?key=...; o commit vai como parâmetro extra.
-          case "$HOOK" in *\?*) sep='&' ;; *) sep='?' ;; esac
-          curl -fsS -X POST "${HOOK}${sep}ref=${SHA}" > /dev/null
-          echo "Deploy de $SHA pedido ao Render."
-      - name: Esperar o commit testado no ar
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VM_SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$VM_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # O comando é ignorado pela VM (command= no authorized_keys); só o commit é lido.
+          ssh -i ~/.ssh/deploy -o StrictHostKeyChecking=yes -o BatchMode=yes -o ServerAliveInterval=30 \
+            "$VM_HOST" "$SHA"
+      - name: Conferir o commit no ar (pela URL pública)
         run: |
-          for i in $(seq 1 60); do
-            corpo=$(curl -fsS --max-time 60 "$RAG_URL/api/v1/health" || true)
-            no_ar=$(echo "$corpo" | python -c "import sys,json; print((json.load(sys.stdin).get('codeVersion') or ''))" 2>/dev/null || true)
-            if [ "$no_ar" = "$SHA" ]; then echo "No ar: $no_ar"; echo "$corpo" | python -m json.tool; exit 0; fi
-            echo "Aguardando ($i/60): no ar '${no_ar:-?}', esperado $SHA"
-            sleep 20
+          for i in $(seq 1 30); do
+            corpo=$(curl -fsS --max-time 30 "$RAG_URL/api/v1/health" || true)
+            no_ar=$(echo "$corpo" | python -c "import sys,json; print(json.load(sys.stdin).get('codeVersion') or '')" 2>/dev/null || true)
+            if [ "$no_ar" = "$SHA" ]; then echo "No ar: $no_ar"; exit 0; fi
+            echo "Aguardando ($i/30): no ar '${no_ar:-?}', esperado $SHA"
+            sleep 10
           done
-          echo "O commit $SHA não apareceu no /api/v1/health em 20 min." >&2
+          echo "O commit $SHA não apareceu em $RAG_URL/api/v1/health." >&2
           exit 1
       - uses: actions/setup-python@v5
         with:
@@ -62,10 +67,13 @@ jobs:
         env:
           RAG_API_TOKEN: ${{ secrets.RAG_API_TOKEN }}
         run: |
-          python -m pip install httpx==0.28.1
+          python -m pip install -q httpx==0.28.1
           python scripts/avaliar_online.py --limite 5 --saida /tmp/smoke
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: smoke-${{ env.SHA }}
           path: /tmp/smoke
+      - name: Apagar a chave do runner
+        if: always()
+        run: rm -f ~/.ssh/deploy

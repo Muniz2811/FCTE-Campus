@@ -76,6 +76,28 @@ def _perguntar_documental(servico, texto, place_id=None, anterior=None, *, max_t
     return resposta
 
 
+def versao_do_codigo() -> str | None:
+    """Commit em execução: RENDER_GIT_COMMIT/GIT_SHA ou, na VM, o HEAD do próprio checkout (sem chamar o git)."""
+    commit = (os.environ.get('RENDER_GIT_COMMIT') or os.environ.get('GIT_SHA') or '').strip()
+    if not commit:
+        try:
+            git = Path(caminho_projeto('..')).resolve() / '.git'
+            head = (git / 'HEAD').read_text(encoding='utf-8').strip()
+            if head.startswith('ref: '):
+                ref = head[5:]
+                arquivo = git / ref
+                if arquivo.is_file():
+                    commit = arquivo.read_text(encoding='utf-8').strip()
+                else:   # ref compactada em packed-refs
+                    linhas = (git / 'packed-refs').read_text(encoding='utf-8').splitlines()
+                    commit = next((l.split()[0] for l in linhas if l.endswith(' ' + ref)), '')
+            else:
+                commit = head
+        except OSError:
+            commit = ''
+    return commit[:40] if len(commit) >= 7 and all(c in '0123456789abcdef' for c in commit.lower()) else None
+
+
 def create_app(factory=criar_servico, *, acesso=None, grade=None):
     """`grade(conteudo, pergunta)` é injetável em testes; por padrão usa o leitor visual e o gerador do serviço."""
     acesso = acesso if acesso is not None else Acesso.do_ambiente()
@@ -158,9 +180,8 @@ def create_app(factory=criar_servico, *, acesso=None, grade=None):
         servico = app.state.rag
         if servico is None:
             return JSONResponse({'status': 'unavailable', 'message': 'Não foi possível abrir o RAG. Confira o índice e o terminal do backend.'}, status_code=503)
-        # Commit no ar (Render: RENDER_GIT_COMMIT; outros: GIT_SHA): o CD confere que o deploy subiu a versão testada.
-        commit = (os.environ.get('RENDER_GIT_COMMIT') or os.environ.get('GIT_SHA') or '').strip()[:40]
-        return {**servico.info, 'codeVersion': commit or None}
+        # Commit no ar: o CD confere que o deploy subiu a versão testada.
+        return {**servico.info, 'codeVersion': versao_do_codigo()}
 
     class TrocaModo(BaseModel):
         model_config = ConfigDict(extra='forbid')
