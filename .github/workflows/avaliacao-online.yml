@@ -94,3 +94,44 @@ jobs:
           extra=""
           if [ -n "${{ inputs.limite }}" ]; then extra="--limite ${{ inputs.limite }}"; fi
           python scripts/avaliar_online_rumo.py ../rumo/rag/avaliacao/perguntas/perguntas_ouro.jsonl $extra --mlflow
+
+  # Drift: compara a rodada desta semana com a média das anteriores (fcte-campus-ci e rumo-ci).
+  # Desvio acima dos limites (scripts/detectar_drift.py) -> abre ou comenta a issue de alerta.
+  drift:
+    needs: [avaliar, rumo]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      MLFLOW_TRACKING_URI: ${{ secrets.MLFLOW_TRACKING_URI }}
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install mlflow-skinny==3.17.2
+      - name: Detectar drift e alertar
+        run: |
+          drift=0
+          python scripts/detectar_drift.py --experimento fcte-campus-ci --saida /tmp/drift-fcte.md || drift=1
+          python scripts/detectar_drift.py --experimento rumo-ci --saida /tmp/drift-rumo.md || drift=1
+          if [ "$drift" = "1" ]; then
+            gh label create alerta --color D93F0B --description "Alerta automático (saúde ou drift)" 2>/dev/null || true
+            titulo="Drift detectado na avaliação semanal"
+            corpo="$(cat /tmp/drift-fcte.md /tmp/drift-rumo.md)
+
+          Execução: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            aberta=$(gh issue list --label alerta --state open --search "in:title \"$titulo\"" --json number -q '.[0].number')
+            if [ -n "$aberta" ]; then gh issue comment "$aberta" --body "$corpo"; else gh issue create --title "$titulo" --label alerta --body "$corpo"; fi
+          fi

@@ -1,0 +1,67 @@
+# Alerta de disponibilidade: confere os três serviços a cada 30 min. Fora do ar duas vezes
+# seguidas na mesma checagem -> abre (ou comenta) uma issue com o rótulo "alerta"; voltou ->
+# comenta e fecha. O GitHub notifica quem acompanha o repositório (e-mail/app).
+#   RAG completo (VM Azure, Grupo 09)   sempre
+#   RUmo (VM Azure, Grupo 04)           sempre
+#   Coleta (Render free)                só das 06h às 20h (seg-sáb), como o manter-acordado:
+#                                       fora disso ele dorme de propósito e acordar gasta as
+#                                       horas gratuitas do Render.
+name: Saúde dos serviços
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+concurrency:
+  group: saude
+  cancel-in-progress: false
+
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    strategy:
+      fail-fast: false
+      matrix:
+        servico:
+          - {nome: "RAG FCTE Campus", url: "https://fcte-campus.northcentralus.cloudapp.azure.com/api/v1/health", sempre: true}
+          - {nome: "RUmo", url: "https://rumo-api-fcte.chilecentral.cloudapp.azure.com/saude", sempre: true}
+          - {nome: "Coleta FCTE", url: "https://coleta-fcte.onrender.com/health", sempre: false}
+    steps:
+      - name: Conferir ${{ matrix.servico.nome }}
+        id: checagem
+        run: |
+          hora=$(TZ=America/Sao_Paulo date +%H); dia=$(TZ=America/Sao_Paulo date +%u)
+          if [ "${{ matrix.servico.sempre }}" != "true" ] && { [ "$hora" -lt 6 ] || [ "$hora" -ge 20 ] || [ "$dia" -eq 7 ]; }; then
+            echo "fora da janela do ${{ matrix.servico.nome }}"; echo "estado=pulado" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          for tentativa in 1 2; do
+            codigo=$(curl -s -o /dev/null -w "%{http_code}" --max-time 90 "${{ matrix.servico.url }}" || echo 000)
+            [ "$codigo" = "200" ] && { echo "estado=ok" >> "$GITHUB_OUTPUT"; echo "ok ($codigo)"; exit 0; }
+            echo "tentativa $tentativa: HTTP $codigo"; sleep 60
+          done
+          echo "estado=fora" >> "$GITHUB_OUTPUT"; echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
+      - name: Abrir, comentar ou fechar o alerta
+        if: steps.checagem.outputs.estado != 'pulado'
+        run: |
+          titulo="Fora do ar: ${{ matrix.servico.nome }}"
+          gh label create alerta --color D93F0B --description "Alerta automático (saúde ou drift)" 2>/dev/null || true
+          aberta=$(gh issue list --label alerta --state open --search "in:title \"$titulo\"" --json number -q '.[0].number')
+          agora=$(TZ=America/Sao_Paulo date '+%d/%m %H:%M')
+          if [ "${{ steps.checagem.outputs.estado }}" = "fora" ]; then
+            corpo="$agora: ${{ matrix.servico.url }} respondeu HTTP ${{ steps.checagem.outputs.codigo }} em duas tentativas (1 min de intervalo)."
+            if [ -n "$aberta" ]; then gh issue comment "$aberta" --body "$corpo"
+            else gh issue create --title "$titulo" --label alerta --body "$corpo
+
+          Aberta pelo workflow *Saúde dos serviços*. Fecha sozinha quando o serviço voltar."; fi
+            exit 1
+          elif [ -n "$aberta" ]; then
+            gh issue comment "$aberta" --body "$agora: voltou (HTTP 200)." && gh issue close "$aberta"
+          fi
