@@ -1,0 +1,105 @@
+{
+  "semestre": "2025.1",
+  "turmas": [
+    {
+      "codigoComponente": "FGA0109",
+      "nomeComponente": "FUNDAMENTOS DE SISTEMAS EMBARCADOS",
+      "cargaHoraria": 60,
+      "turma": "Turma 01",
+      "localTextoOriginal": "FCTE - MOCAP",
+      "situacaoOriginal": "AGUARDANDO PROCESSAMENTO",
+      "encontros": [
+        {
+          "dia": "ter",
+          "inicio": "14:00",
+          "fim": "15:50"
+        },
+        {
+          "dia": "qui",
+          "inicio": "14:00",
+          "fim": "15:50"
+        }
+      ]
+    },
+    {
+      "codigoComponente": "FGA0210",
+      "nomeComponente": "PARADIGMAS DE PROGRAMAÇÃO",
+      "cargaHoraria": 60,
+      "turma": "Turma 01",
+      "localTextoOriginal": "FCTE - S2",
+      "situacaoOriginal": "AGUARDANDO PROCESSAMENTO",
+      "encontros": [
+        {
+          "dia": "ter",
+          "inicio": "18:00",
+          "fim": "19:50"
+        },
+        {
+          "dia": "qui",
+          "inicio": "18:00",
+          "fim": "19:50"
+        }
+      ]
+    },
+    {
+      "codigoComponente": "FGA0244",
+      "nomeComponente": "PROGRAMAÇÃO PARA SISTEMAS PARALELOS E DISTRIBUÍDOS",
+      "cargaHoraria": 60,
+      "turma": "Turma 01",
+      "localTextoOriginal": "FCTE - S10 / MOCAP",
+      "situacaoOriginal": "AGUARDANDO PROCESSAMENTO",
+      "encontros": [
+        {
+          "dia": "seg",
+          "inicio": "14:00",
+          "fim": "15:50"
+        },
+        {
+          "dia": "qua",
+          "inicio": "14:00",
+          "fim": "15:50"
+        }
+      ]
+    },
+    {
+      "codigoComponente": "FGA0083",
+      "nomeComponente": "APRENDIZADO DE MÁQUINA",
+      "cargaHoraria": 60,
+      "turma": "Turma 01",
+      "localTextoOriginal": "FCTE - I2",
+      "situacaoOriginal": "AGUARDANDO PROCESSAMENTO",
+      "encontros": [
+        {
+          "dia": "seg",
+          "inicio": "08:00",
+          "fim": "09:50"
+        },
+        {
+          "dia": "qua",
+          "inicio": "08:00",
+          "fim": "09:50"
+        }
+      ]
+    },
+    {
+      "codigoComponente": "FGA0242",
+      "nomeComponente": "TÉCNICAS DE PROGRAMAÇÃO EM PLATAFORMAS EMERGENTES",
+      "cargaHoraria": 60,
+      "turma": "Turma 01",
+      "localTextoOriginal": "FCTE - S10",
+      "situacaoOriginal": "AGUARDANDO PROCESSAMENTO",
+      "encontros": [
+        {
+          "dia": "seg",
+          "inicio": "16:00",
+          "fim": "17:50"
+        },
+        {
+          "dia": "qua",
+          "inicio": "16:00",
+          "fim": "17:50"
+        }
+      ]
+    }
+  ]
+}

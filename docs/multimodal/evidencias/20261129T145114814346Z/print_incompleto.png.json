@@ -1,0 +1,309 @@
+{
+  "grade": {
+    "versaoContrato": "1",
+    "semestre": "2025.1",
+    "curso": null,
+    "origem": "imagem",
+    "turmas": [
+      {
+        "codigoComponente": "FGA0109",
+        "nomeComponente": "FUNDAMENTOS DE SISTEMAS EMBARCADOS",
+        "cargaHoraria": 60,
+        "turma": "Turma 01",
+        "situacaoOriginal": "AGUARDANDO",
+        "encontros": [],
+        "localTextoOriginal": "FCTE - MOCAP",
+        "locaisDeclarados": [
+          {
+            "textoOriginal": "FCTE - MOCAP",
+            "situacao": "declarado",
+            "codigo": "MOCAP",
+            "nome": null
+          }
+        ],
+        "vinculoEncontrosLocais": "nao_informado",
+        "evidencias": [
+          {
+            "tipo": "tabela",
+            "referencia": "Turmas selecionadas",
+            "pagina": 1,
+            "textoOriginal": null
+          }
+        ],
+        "conhecimentoDaBase": [],
+        "localizacoes": [
+          {
+            "textoOriginal": "FCTE - MOCAP",
+            "predio": "UED",
+            "andar": null,
+            "nivel": null,
+            "ambienteId": null,
+            "evidencia": "texto",
+            "precisao": "predio",
+            "fonte": {
+              "identificador": "DOC-006",
+              "titulo": "Laboratórios de ensino",
+              "versaoFonte": "2026-11-11",
+              "assunto": "Laboratórios de ensino"
+            },
+            "limitacoes": null
+          }
+        ],
+        "pendencias": [
+          {
+            "codigo": "situacao_aguardando_processamento",
+            "mensagem": "A matrícula nesta turma ainda aguarda processamento.",
+            "codigoComponente": "FGA0109"
+          }
+        ]
+      },
+      {
+        "codigoComponente": "FGA0210",
+        "nomeComponente": "PARADIGMAS DE PROGRAMAÇÃO",
+        "cargaHoraria": 60,
+        "turma": "Turma 01",
+        "situacaoOriginal": "AGUARDANDO",
+        "encontros": [],
+        "localTextoOriginal": "FCTE - S2",
+        "locaisDeclarados": [
+          {
+            "textoOriginal": "FCTE - S2",
+            "situacao": "declarado",
+            "codigo": "S2",
+            "nome": null
+          }
+        ],
+        "vinculoEncontrosLocais": "nao_informado",
+        "evidencias": [
+          {
+            "tipo": "tabela",
+            "referencia": "Turmas selecionadas",
+            "pagina": 1,
+            "textoOriginal": null
+          }
+        ],
+        "conhecimentoDaBase": [],
+        "localizacoes": [
+          {
+            "textoOriginal": "FCTE - S2",
+            "predio": "UAC",
+            "andar": "Superior",
+            "nivel": 1,
+            "ambienteId": "S-004",
+            "evidencia": "mapa",
+            "precisao": "ambiente",
+            "fonte": {
+              "identificador": "MAP-UAC-1",
+              "titulo": "Mapeamento interno da UAC — Superior",
+              "versaoFonte": "2026-11-16-f3edd273",
+              "assunto": "S2 (S-004)"
+            },
+            "limitacoes": "Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota."
+          }
+        ],
+        "pendencias": [
+          {
+            "codigo": "situacao_aguardando_processamento",
+            "mensagem": "A matrícula nesta turma ainda aguarda processamento.",
+            "codigoComponente": "FGA0210"
+          }
+        ]
+      },
+      {
+        "codigoComponente": "FGA0244",
+        "nomeComponente": "PROGRAMAÇÃO PARA SISTEMAS PARALELOS E DISTRIBUÍDOS",
+        "cargaHoraria": 60,
+        "turma": "Turma 01",
+        "situacaoOriginal": "AGUARDANDO PROCESSAME",
+        "encontros": [],
+        "localTextoOriginal": "FCTE - S10 / MOCAP",
+        "locaisDeclarados": [
+          {
+            "textoOriginal": "FCTE - S10",
+            "situacao": "declarado",
+            "codigo": "S10",
+            "nome": null
+          },
+          {
+            "textoOriginal": "MOCAP",
+            "situacao": "declarado",
+            "codigo": "MOCAP",
+            "nome": null
+          }
+        ],
+        "vinculoEncontrosLocais": "nao_informado",
+        "evidencias": [
+          {
+            "tipo": "tabela",
+            "referencia": "Turmas selecionadas",
+            "pagina": 1,
+            "textoOriginal": null
+          }
+        ],
+        "conhecimentoDaBase": [],
+        "localizacoes": [
+          {
+            "textoOriginal": "FCTE - S10",
+            "predio": "UAC",
+            "andar": "Superior",
+            "nivel": 1,
+            "ambienteId": "S-029",
+            "evidencia": "mapa",
+            "precisao": "ambiente",
+            "fonte": {
+              "identificador": "MAP-UAC-1",
+              "titulo": "Mapeamento interno da UAC — Superior",
+              "versaoFonte": "2026-11-16-f3edd273",
+              "assunto": "S10 (S-029)"
+            },
+            "limitacoes": "Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota."
+          },
+          {
+            "textoOriginal": "MOCAP",
+            "predio": "UED",
+            "andar": null,
+            "nivel": null,
+            "ambienteId": null,
+            "evidencia": "texto",
+            "precisao": "predio",
+            "fonte": {
+              "identificador": "DOC-006",
+              "titulo": "Laboratórios de ensino",
+              "versaoFonte": "2026-11-11",
+              "assunto": "Laboratórios de ensino"
+            },
+            "limitacoes": null
+          }
+        ],
+        "pendencias": [
+          {
+            "codigo": "leitura_incerta",
+            "mensagem": "A linha desta turma está parcialmente ilegível; confira o documento.",
+            "codigoComponente": "FGA0244"
+          },
+          {
+            "codigo": "situacao_aguardando_processamento",
+            "mensagem": "A matrícula nesta turma ainda aguarda processamento.",
+            "codigoComponente": "FGA0244"
+          }
+        ]
+      },
+      {
+        "codigoComponente": "FGA0083",
+        "nomeComponente": "APRENDIZADO DE MÁQUINA",
+        "cargaHoraria": 60,
+        "turma": "Turma 01",
+        "situacaoOriginal": "AGUARDANDO",
+        "encontros": [],
+        "localTextoOriginal": "FCTE - I2",
+        "locaisDeclarados": [
+          {
+            "textoOriginal": "FCTE - I2",
+            "situacao": "declarado",
+            "codigo": "I2",
+            "nome": null
+          }
+        ],
+        "vinculoEncontrosLocais": "nao_informado",
+        "evidencias": [
+          {
+            "tipo": "tabela",
+            "referencia": "Turmas selecionadas",
+            "pagina": 1,
+            "textoOriginal": null
+          }
+        ],
+        "conhecimentoDaBase": [],
+        "localizacoes": [
+          {
+            "textoOriginal": "FCTE - I2",
+            "predio": "UAC",
+            "andar": "Térreo",
+            "nivel": 0,
+            "ambienteId": "T-001",
+            "evidencia": "mapa",
+            "precisao": "ambiente",
+            "fonte": {
+              "identificador": "MAP-UAC-0",
+              "titulo": "Mapeamento interno da UAC — Térreo",
+              "versaoFonte": "2026-11-16-a454c6d2",
+              "assunto": "I2 (T-001)"
+            },
+            "limitacoes": "Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota."
+          }
+        ],
+        "pendencias": [
+          {
+            "codigo": "situacao_aguardando_processamento",
+            "mensagem": "A matrícula nesta turma ainda aguarda processamento.",
+            "codigoComponente": "FGA0083"
+          }
+        ]
+      },
+      {
+        "codigoComponente": "FGA0242",
+        "nomeComponente": "TÉCNICAS DE PROGRAMAÇÃO EM PLATAFORMAS EMERGENTES",
+        "cargaHoraria": 60,
+        "turma": "Turma 01",
+        "situacaoOriginal": "AGUARDANDO",
+        "encontros": [],
+        "localTextoOriginal": "FCTE - S10",
+        "locaisDeclarados": [
+          {
+            "textoOriginal": "FCTE - S10",
+            "situacao": "declarado",
+            "codigo": "S10",
+            "nome": null
+          }
+        ],
+        "vinculoEncontrosLocais": "nao_informado",
+        "evidencias": [
+          {
+            "tipo": "tabela",
+            "referencia": "Turmas selecionadas",
+            "pagina": 1,
+            "textoOriginal": null
+          }
+        ],
+        "conhecimentoDaBase": [],
+        "localizacoes": [
+          {
+            "textoOriginal": "FCTE - S10",
+            "predio": "UAC",
+            "andar": "Superior",
+            "nivel": 1,
+            "ambienteId": "S-029",
+            "evidencia": "mapa",
+            "precisao": "ambiente",
+            "fonte": {
+              "identificador": "MAP-UAC-1",
+              "titulo": "Mapeamento interno da UAC — Superior",
+              "versaoFonte": "2026-11-16-f3edd273",
+              "assunto": "S10 (S-029)"
+            },
+            "limitacoes": "Inventário do mapa da equipe, derivado de plantas e correções locais; não é confirmação de uso atual em campo. Posições e proximidades são aproximadas. Não confirma acesso liberado, ocupação, funcionamento ou acessibilidade de uma rota."
+          }
+        ],
+        "pendencias": [
+          {
+            "codigo": "situacao_aguardando_processamento",
+            "mensagem": "A matrícula nesta turma ainda aguarda processamento.",
+            "codigoComponente": "FGA0242"
+          }
+        ]
+      }
+    ],
+    "pendencias": [
+      {
+        "codigo": "tabela_ausente",
+        "mensagem": "A grade semanal não aparece no arquivo.",
+        "codigoComponente": null
+      }
+    ]
+  },
+  "pergunta": "Quais aulas tenho na quarta e onde ficam as salas?",
+  "resposta": "Os trechos recuperados contêm os locais dos componentes curriculares, mas não informam quais aulas ocorrem especificamente na quarta-feira, pois a grade semanal não aparece nos arquivos de comprovante de matrícula.",
+  "respostaStatus": "insuficiente",
+  "citacoes": [],
+  "fontes": []
+}

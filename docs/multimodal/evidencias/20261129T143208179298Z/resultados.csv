@@ -1,0 +1,5 @@
+caso,status_http,campos_acertos,campos_total,locais_com_fonte_acertos,locais_total,pendencias_acertos,pendencias_total,turmas_retornadas,resposta_status,origem,erro
+grade_texto.pdf,200,1,22,0,3,0,5,0,insuficiente,pdf_visual,
+grade_visual.pdf,200,1,22,0,3,0,5,0,insuficiente,pdf_visual,
+print_completo.png,200,1,22,0,3,0,5,0,insuficiente,imagem,
+print_incompleto.png,200,4,22,0,3,1,5,0,insuficiente,imagem,
